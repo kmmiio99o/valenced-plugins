@@ -25,6 +25,8 @@ export interface CustomRpcStorage {
 	/** Header shown above details in the rich presence. */
 	applicationName: string
 	activityType: ActivityType
+	/** Required by Discord to treat a type-1 activity as a stream. */
+	streamUrl: string
 	details: string
 	state: string
 	/**
@@ -53,6 +55,7 @@ export type Activity = {
 	application_id?: string
 	flags: number
 	type: number
+	url?: string
 	details?: string
 	state?: string
 	status_display_type?: number

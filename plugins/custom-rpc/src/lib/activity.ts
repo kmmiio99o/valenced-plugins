@@ -152,6 +152,14 @@ export async function buildActivity(
 		type: s.activityType,
 	}
 
+	if (
+		s.activityType === 1 &&
+		/^https?:\/\/(?:www\.)?(?:twitch\.tv\/.+|youtube\.com\/watch\?v=)/.test(
+			s.streamUrl.trim(),
+		)
+	)
+		activity.url = s.streamUrl.trim()
+
 	if (s.clientId) {
 		activity.application_id = s.clientId
 	}

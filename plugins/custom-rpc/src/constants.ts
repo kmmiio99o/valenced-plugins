@@ -37,6 +37,7 @@ export const DEFAULTS: CustomRpcStorage = {
 	clientId: '',
 	applicationName: DEFAULT_NAME,
 	activityType: 0,
+	streamUrl: '',
 	details: '',
 	state: '',
 	showTimestamp: false,

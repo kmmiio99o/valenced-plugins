@@ -119,6 +119,16 @@ export default function Settings({
 							trailing={<TableRow.Arrow />}
 							onPress={openActivityTypePicker}
 						/>
+						{s.activityType === 1 ? (
+							<TextInputRow
+								label="Stream URL"
+								value={s.streamUrl}
+								onChange={v => set({ streamUrl: v })}
+								placeholder="https://twitch.tv/... or YouTube video URL"
+								subLabel="Discord requires a Twitch channel or YouTube video URL to show the streaming indicator."
+								commitOnBlur
+							/>
+						) : null}
 						<TextInputRow
 							label="Details"
 							value={s.details}
