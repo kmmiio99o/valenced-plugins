@@ -141,6 +141,21 @@ function buildAssets(s: CustomRpcStorage): Promise<ActivityAssets> {
 let seededTimestamp = false
 let activityRevision = 0
 
+function getStreamingUrl(value: string): string | undefined {
+	const url = value.trim()
+	if (/^https?:\/\/(?:www\.)?twitch\.tv\/.+/.test(url)) return url
+
+	const youtubeVideoId =
+		/^https?:\/\/(?:(?:www|m)\.)?youtube\.com\/(?:watch\?(?:.*&)?v=|(?:shorts|live|embed)\/)([A-Za-z0-9_-]+)/i.exec(
+			url,
+		)?.[1] ??
+		/^https?:\/\/(?:www\.)?youtu\.be\/([A-Za-z0-9_-]+)/i.exec(url)?.[1]
+
+	return youtubeVideoId
+		? `https://youtube.com/watch?v=${youtubeVideoId}`
+		: undefined
+}
+
 export async function buildActivity(
 	s: CustomRpcStorage = getSettings(),
 ): Promise<Activity | null> {
@@ -152,13 +167,10 @@ export async function buildActivity(
 		type: s.activityType,
 	}
 
-	if (
-		s.activityType === 1 &&
-		/^https?:\/\/(?:www\.)?(?:twitch\.tv\/.+|youtube\.com\/watch\?v=)/.test(
-			s.streamUrl.trim(),
-		)
-	)
-		activity.url = s.streamUrl.trim()
+	if (s.activityType === 1) {
+		const streamUrl = getStreamingUrl(s.streamUrl)
+		if (streamUrl) activity.url = streamUrl
+	}
 
 	if (s.clientId) {
 		activity.application_id = s.clientId

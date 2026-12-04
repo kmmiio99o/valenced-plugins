@@ -126,7 +126,7 @@ export default function Settings({
 								onChange={v => set({ streamUrl: v })}
 								placeholder="https://twitch.tv/... or YouTube video URL"
 								subLabel="Discord requires a Twitch channel or YouTube video URL to show the streaming indicator."
-								commitOnBlur
+								debounceMs={350}
 							/>
 						) : null}
 						<TextInputRow
