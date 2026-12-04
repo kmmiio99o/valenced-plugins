@@ -12,9 +12,11 @@ export default plugin<{ jsonStorage: CustomRpcStorage }>({
 		load: true,
 		default: DEFAULTS,
 	},
-	start({ cleanup, jsonStorage }) {
+	async start({ cleanup, jsonStorage }) {
 		setStorage(jsonStorage)
 		pluginState.pluginStopped = false
+		if (!jsonStorage.loaded) await jsonStorage.get()
+		if (pluginState.pluginStopped) return
 
 		cleanup(onSettingsModulesLoaded(() => cleanup(registerImagePages())))
 
@@ -30,22 +32,18 @@ export default plugin<{ jsonStorage: CustomRpcStorage }>({
 		maybePromptActivityBlocked()
 
 		cleanup(
-			jsonStorage.subscribe(() => {
-				if (!getSettings().enabled) {
+			jsonStorage.subscribe(update => {
+				if (!(update.enabled ?? getSettings().enabled)) {
 					clearActivity()
 				} else {
 					applyActivity()
 				}
 			}),
 		)
-
-		cleanup(() => {
-			// Clear first: `sendRequest` refuses to dispatch once the plugin is
-			// marked stopped, so raising the flag before this would leave the
-			// activity stuck on the profile.
-			clearActivity()
-			pluginState.pluginStopped = true
-		})
+	},
+	stop() {
+		pluginState.pluginStopped = true
+		clearActivity()
 	},
 	SettingsComponent: Settings,
 })

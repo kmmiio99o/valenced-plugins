@@ -15,16 +15,21 @@ function getAssetManager() {
 
 export function clearActivity() {
 	activityRevision += 1
-	return sendRequest(null)
+	sendRequest(null)
+	Dispatcher.dispatch({
+		type: 'RPC_APP_DISCONNECTED',
+		socketId: SOCKET_ID,
+		application: { id: null },
+		reason: {
+			application: { id: null },
+			source: { type: null },
+		},
+	})
 }
 
 export function sendRequest(activity: Activity | null) {
-	// `clearActivity` routes back through here, so recursing after the plugin has
-	// stopped would blow the stack. The stop-time clear is dispatched by the
-	// cleanup handler *before* the flag is raised, so simply refusing here does
-	// not strand the activity on the profile.
-	if (pluginState.pluginStopped) return
 	if (activity && !getSettings().enabled) activity = null
+	if (pluginState.pluginStopped && activity !== null) return
 
 	Dispatcher.dispatch({
 		type: 'LOCAL_ACTIVITY_UPDATE',
