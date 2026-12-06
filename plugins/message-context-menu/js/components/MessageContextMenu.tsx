@@ -153,7 +153,7 @@ export default function MessageContextMenu({
 				)
 			: undefined
 	const hasReactionBar = header != null
-	const attachedHeight = hasReactionBar ? reactionSize.height : 0
+	const attachedHeight = hasReactionBar ? reactionSize.height + 8 : 0
 	const edgeInset = Math.min(
 		Math.max(0, contextMenuConstants?.CONTEXT_MENU_EDGE_OFFSET ?? 0),
 		viewportWidth / 2,
@@ -304,6 +304,7 @@ export default function MessageContextMenu({
 					top: placement.top,
 					transformOrigin,
 					transform: [{ scale }],
+					gap: hasReactionBar ? 8 : 0,
 					width: viewportWidth,
 				}}
 			>

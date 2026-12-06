@@ -33,6 +33,7 @@ export default function ActionGroups({
 				setContentHeight(measuredHeight)
 				onContentSizeChange(measuredWidth, measuredHeight)
 			}}
+			contentContainerStyle={{ gap: 8 }}
 			onLayout={({
 				nativeEvent,
 			}: {
