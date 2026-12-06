@@ -1,5 +1,4 @@
-import { BottomSheet as Gorhom } from '@valenced/externals/gorhom'
-import { React } from '@valenced/react'
+import { React, ReactNative } from '@valenced/react'
 import type { ReactNode } from 'react'
 
 interface Props {
@@ -15,13 +14,13 @@ export default function ActionGroups({
 	maxWidth,
 	onContentSizeChange,
 }: Props) {
-	const { BottomSheetScrollView } = Gorhom
+	const { ScrollView } = ReactNative
 	const [contentHeight, setContentHeight] = React.useState<number>()
 	const height =
 		contentHeight == null ? maxHeight : Math.min(contentHeight, maxHeight)
 
 	return (
-		<BottomSheetScrollView
+		<ScrollView
 			bounces={false}
 			keyboardShouldPersistTaps="always"
 			onContentSizeChange={(measuredWidth: number, measuredHeight: number) => {
@@ -49,6 +48,6 @@ export default function ActionGroups({
 			style={{ height, maxHeight, maxWidth, width: '100%' }}
 		>
 			{children}
-		</BottomSheetScrollView>
+		</ScrollView>
 	)
 }

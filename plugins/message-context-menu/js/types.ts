@@ -1,49 +1,34 @@
-import type { ComponentType, ReactNode } from 'react'
+import type { ComponentType, Context, ReactNode } from 'react'
 
 export interface MessageOrigin {
 	x: number
 	y: number
 }
 
-export interface ActionSheetActionCreators {
-	hideActionSheet(key?: string): void
-	hideAllActionSheets(): void
+export interface ActionSheetTransitionContext {
+	transitionState: 'visible' | 'exiting' | 'exited'
+	close(): void
+	onLeave(): void
+}
+
+export interface ActionSheetContextModule {
+	default: Context<ActionSheetTransitionContext | null>
 }
 
 export interface MessageContextMenuProps {
 	children: ReactNode
 	header?: ReactNode
 	origin?: MessageOrigin
-	sheetExpansion: SheetExpansionSignal
-	actionSheetActionCreators: ActionSheetActionCreators
-}
-
-export interface SheetExpansionSignal {
-	subscribe(listener: () => void): () => void
-	expand(): void
-	reset(): void
+	actionSheetTransitionContext: Context<ActionSheetTransitionContext | null>
 }
 
 export interface ActionSheetProps {
 	children?: ReactNode
 	header?: ReactNode
-	backdropOpacity?: number
-	backgroundStyles?: object
-	bodyStyles?: object
-	contentStyles?: object
-	handleDisabled?: boolean
-	onExpand?: () => void
-	scrollable?: boolean
-	showGradient?: boolean
-	startExpanded?: boolean
 }
 
 export interface ActionSheetModule {
 	ActionSheet: ComponentType<ActionSheetProps>
-}
-
-export interface ActionSheetActionCreatorsModule {
-	default: ActionSheetActionCreators
 }
 
 export interface ActionSheetStoreModule {

@@ -4,17 +4,17 @@ import MessageContextMenu from '../components/MessageContextMenu'
 import { getLongPressOrigin } from './patches/longPressOrigin'
 import type { ComponentType, ReactElement, ReactNode } from 'react'
 import type {
+	ActionSheetContextModule,
 	ActionSheetModule,
 	ActionSheetProps,
 	ElementProps,
 	MessageContextMenuProps,
-	SheetExpansionSignal,
 } from '../types'
 
 const ACTION_SHEET_PATH =
 	'design/components/Sheet/native/ActionSheet.native.tsx'
-const LOG_PREFIX = '[MessageContextMenu]'
-
+const ACTION_SHEET_CONTEXT_PATH =
+	'modules/action_sheet/native/ActionSheetContext.tsx'
 function describeNodeType(node: ReactNode): string {
 	if (!React.isValidElement(node)) return node == null ? 'empty' : typeof node
 	if (typeof node.type === 'string') return node.type
@@ -31,39 +31,12 @@ function describeChildren(children: ReactNode) {
 	}
 }
 
-function createSheetExpansionSignal(): SheetExpansionSignal {
-	let expanded = false
-	const listeners = new Set<() => void>()
-
-	return {
-		subscribe(listener) {
-			if (expanded) {
-				listener()
-				return () => {}
-			}
-			listeners.add(listener)
-			return () => listeners.delete(listener)
-		},
-		expand() {
-			if (expanded) return
-			expanded = true
-			listeners.forEach(listener => listener())
-		},
-		reset() {
-			expanded = false
-		},
-	}
-}
-
-const sheetExpansion = createSheetExpansionSignal()
+const LOG_PREFIX = '[MessageContextMenu]'
 
 function replaceInTree(
 	node: ReactNode,
 	actionSheetType: ComponentType<ActionSheetProps>,
-	props: Omit<
-		MessageContextMenuProps,
-		'children' | 'header' | 'sheetExpansion'
-	>,
+	props: Omit<MessageContextMenuProps, 'children' | 'header'>,
 	onMatch: () => void,
 ): ReactNode {
 	if (Array.isArray(node))
@@ -75,32 +48,14 @@ function replaceInTree(
 	if (node.type === actionSheetType) {
 		onMatch()
 		const sheet = node as ReactElement<ActionSheetProps>
-		console.log(LOG_PREFIX, 'action sheet matched', {
+		console.log(LOG_PREFIX, 'action sheet replaced', {
 			headerPresent: sheet.props.header != null,
 			children: describeChildren(sheet.props.children),
 		})
-		const menu = React.createElement(MessageContextMenu, {
+		return React.createElement(MessageContextMenu, {
 			...props,
 			children: sheet.props.children,
 			header: sheet.props.header,
-			sheetExpansion,
-		})
-		return React.cloneElement(sheet, {
-			...sheet.props,
-			backdropOpacity: 0,
-			backgroundStyles: { backgroundColor: 'transparent' },
-			bodyStyles: { flex: 1 },
-			contentStyles: { flex: 1, paddingHorizontal: 0 },
-			handleDisabled: true,
-			header: null,
-			onExpand: () => {
-				sheet.props.onExpand?.()
-				sheetExpansion.expand()
-			},
-			scrollable: true,
-			showGradient: false,
-			startExpanded: true,
-			children: menu,
 		})
 	}
 
@@ -119,12 +74,19 @@ function replaceInTree(
 export function replaceActionSheetTree(
 	result: unknown,
 	originalProps: unknown,
-	actionSheetActionCreators: MessageContextMenuProps['actionSheetActionCreators'],
 ) {
 	const [actionSheetModule] =
 		lookupModuleWithImportedPath<ActionSheetModule>(ACTION_SHEET_PATH)
+	const [actionSheetContext] =
+		lookupModuleWithImportedPath<ActionSheetContextModule>(
+			ACTION_SHEET_CONTEXT_PATH,
+		)
 	if (!actionSheetModule?.ActionSheet) {
 		console.warn(LOG_PREFIX, 'ActionSheet module not found')
+		return result
+	}
+	if (!actionSheetContext?.default) {
+		console.warn(LOG_PREFIX, 'ActionSheet transition context not found')
 		return result
 	}
 
@@ -139,7 +101,7 @@ export function replaceActionSheetTree(
 	const replaced = replaceInTree(
 		result as ReactNode,
 		actionSheetModule.ActionSheet,
-		{ origin, actionSheetActionCreators },
+		{ origin, actionSheetTransitionContext: actionSheetContext.default },
 		() => {
 			matchCount++
 		},

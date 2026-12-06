@@ -93,10 +93,14 @@ export default function MessageContextMenu({
 	children,
 	header,
 	origin,
-	sheetExpansion,
-	actionSheetActionCreators,
+	actionSheetTransitionContext,
 }: MessageContextMenuProps) {
 	const { Animated, BackHandler, Pressable, StyleSheet, View } = ReactNative
+	const transitionContext = React.useContext(actionSheetTransitionContext)
+	if (transitionContext == null)
+		throw new Error(
+			'MessageContextMenu must be rendered inside an action sheet',
+		)
 	const [contextMenuConstants] =
 		lookupModuleWithImportedPath<ContextMenuConstants>(
 			CONTEXT_MENU_CONSTANTS_PATH,
@@ -119,9 +123,8 @@ export default function MessageContextMenu({
 		[Animated, animation],
 	)
 	const closing = React.useRef(false)
+	const leaveCompleted = React.useRef(false)
 	const [dismissed, setDismissed] = React.useState(false)
-	const [closingMenu, setClosingMenu] = React.useState(false)
-	const [sheetExpanded, setSheetExpanded] = React.useState(false)
 	const [rootFrame, setRootFrame] = React.useState<{
 		x: number
 		y: number
@@ -203,20 +206,25 @@ export default function MessageContextMenu({
 		(action?: () => void) => {
 			if (closing.current) return
 			closing.current = true
-			setClosingMenu(true)
-			springTo(0).start(({ finished }) => {
-				if (!finished) return
-				setDismissed(true)
-				sheetExpansion.reset()
-				actionSheetActionCreators.hideAllActionSheets()
-				action?.()
-			})
+			setDismissed(true)
+			transitionContext.close()
+			action?.()
 		},
-		[actionSheetActionCreators, sheetExpansion, springTo],
+		[transitionContext, transitionContext.close],
 	)
 
 	React.useEffect(() => {
-		if (!sheetExpanded) return
+		if (
+			transitionContext.transitionState !== 'exiting' ||
+			leaveCompleted.current
+		)
+			return
+		leaveCompleted.current = true
+		transitionContext.onLeave()
+	}, [transitionContext])
+
+	React.useEffect(() => {
+		if (!rootFrame) return
 		const transition = springTo(1)
 		console.log(LOG_PREFIX, 'menu opening', {
 			origin: origin
@@ -243,7 +251,7 @@ export default function MessageContextMenu({
 		})
 		transition.start()
 		return () => transition.stop()
-	}, [sheetExpanded, springTo])
+	}, [rootFrame, springTo])
 
 	React.useEffect(() => {
 		if (contextMenuConstants && tableRowConstants) return
@@ -252,26 +260,6 @@ export default function MessageContextMenu({
 			tableRowConstantsAvailable: tableRowConstants != null,
 		})
 	}, [contextMenuConstants, tableRowConstants])
-
-	React.useEffect(() => {
-		const unsubscribe = sheetExpansion.subscribe(() => {
-			closing.current = false
-			animation.setValue(0)
-			rootRef.current?.measureInWindow((x, y, width, height) => {
-				console.log(LOG_PREFIX, 'root measured', {
-					x: Math.round(x),
-					y: Math.round(y),
-					width: Math.round(width),
-					height: Math.round(height),
-				})
-				setRootFrame({ x, y, width, height })
-			})
-			setDismissed(false)
-			setClosingMenu(false)
-			setSheetExpanded(true)
-		})
-		return unsubscribe
-	}, [animation, sheetExpansion])
 
 	React.useEffect(() => {
 		if (dismissed) return
@@ -292,16 +280,12 @@ export default function MessageContextMenu({
 			accessibilityViewIsModal
 			onAccessibilityEscape={() => dismiss()}
 			collapsable={false}
-			pointerEvents={sheetExpanded && !closingMenu ? 'auto' : 'none'}
 			ref={rootRef}
-			onLayout={({ nativeEvent }) => {
-				setRootFrame(previous => ({
-					x: previous?.x ?? 0,
-					y: previous?.y ?? 0,
-					width: nativeEvent.layout.width,
-					height: nativeEvent.layout.height,
-				}))
-			}}
+			onLayout={() =>
+				rootRef.current?.measureInWindow((x, y, width, height) =>
+					setRootFrame({ x, y, width, height }),
+				)
+			}
 			style={{ height: windowHeight, width: windowWidth }}
 		>
 			<Pressable
