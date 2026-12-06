@@ -45,6 +45,7 @@ type ChannelNameProps = {
 function patchGuildTagNicknameTruncation() {
 	return beforeJSX(View, args => {
 		const [type, props, key] = args
+		if (props.style == null) return args
 		const style = StyleSheet.flatten(props.style)
 		if (
 			style?.flexDirection === 'row' &&

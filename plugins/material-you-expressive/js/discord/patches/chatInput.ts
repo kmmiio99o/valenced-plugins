@@ -299,15 +299,20 @@ export function patchChatInput() {
 	)
 	const unpatchComposer = beforeJSX(View, args => {
 		const [type, props, key] = args
-		const nativeStyle = StyleSheet.flatten(props.style)
 		if (
-			!nativeStyle ||
 			typeof props.onStartShouldSetResponder !== 'function' ||
+			!isNodeArray(props.children) ||
+			props.style == null
+		)
+			return args
+
+		const nativeStyle = StyleSheet.flatten(props.style)
+		if (!nativeStyle) return args
+		if (
 			nativeStyle.flexDirection !== 'column' ||
 			nativeStyle.overflow !== 'hidden' ||
 			nativeStyle.borderWidth == null ||
-			nativeStyle.backgroundColor == null ||
-			!isNodeArray(props.children)
+			nativeStyle.backgroundColor == null
 		)
 			return args
 

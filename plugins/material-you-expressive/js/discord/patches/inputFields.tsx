@@ -71,6 +71,7 @@ export function patchInputFields(restores: Restore[]) {
 	restores.push(
 		beforeJSX(View, args => {
 			const [, props, key] = args
+			if (props.style == null) return args
 			const style = StyleSheet.flatten(props.style)
 			const isFieldContainer =
 				style?.flexDirection === 'row' &&

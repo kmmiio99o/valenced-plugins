@@ -120,6 +120,7 @@ function patchTabStyles(restores: Restore[]) {
 	restores.push(
 		beforeJSX(View, args => {
 			const [type, props, key] = args
+			if (props.style == null) return args
 			const style = StyleSheet.flatten(props.style)
 
 			if (
@@ -233,6 +234,7 @@ function patchSegmentedGroupSurface(restores: Restore[]) {
 	restores.push(
 		beforeJSX(View, args => {
 			const [, props, key] = args
+			if (props.style == null) return args
 			const style = StyleSheet.flatten(props.style)
 			const tableRowGroupSurface =
 				style?.overflow === 'hidden' &&
@@ -263,7 +265,7 @@ export function patchNamedComponents(
 	const patches = NamedComponents.filter(([feature]) => settings[feature]).map(
 		([, name, wrap]) => patchComponentByName(name, wrap, restores, reportError),
 	)
-	patchSegmentedGroupSurface(restores)
+	if (settings.expressiveGroups) patchSegmentedGroupSurface(restores)
 	if (settings.expressiveGroups) {
 		patches.push(patchActionSheetRowGroup(restores, reportError))
 	}

@@ -33,6 +33,7 @@ internal class AvatarShapes(
     private var enabled = initiallyEnabled
     @Volatile
     private var avatarViewId = 0
+    private var attachedAvatarCount = 0
 
     init {
         val setMessage = dexFinder.findMethod {
@@ -54,31 +55,50 @@ internal class AvatarShapes(
                     .firstOrNull { it.id == id } ?: return
                 avatarViewId = id
                 synchronized(avatarStates) {
-                    val state = avatarStates.getOrPut(avatar) {
-                        AvatarState(
-                            avatar.scaleX,
-                            avatar.scaleY,
-                            avatar.outlineProvider,
-                            avatar.clipToOutline,
-                        )
+                    val state = avatarStates[avatar] ?: AvatarState(
+                        avatar.scaleX,
+                        avatar.scaleY,
+                        avatar.outlineProvider,
+                        avatar.clipToOutline,
+                    ).also { state ->
+                        avatarStates[avatar] = state
+                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                            val listener =
+                                object : View.OnAttachStateChangeListener {
+                                    override fun onViewAttachedToWindow(view: View) {
+                                        synchronized(avatarStates) {
+                                            onAvatarAttached(state)
+                                        }
+                                    }
+
+                                    override fun onViewDetachedFromWindow(view: View) {
+                                        synchronized(avatarStates) {
+                                            onAvatarDetached(state)
+                                        }
+                                    }
+                                }
+                            state.attachListener = listener
+                            avatar.addOnAttachStateChangeListener(listener)
+                            if (avatar.isAttachedToWindow) onAvatarAttached(state)
+                        }
                     }
                     applyShape(avatar)
                 }
             }
         })
-
-        if (enabled && Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            installDrawHook()
-        }
     }
 
     fun setEnabled(value: Boolean) {
         if (enabled == value) return
         enabled = value
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            if (value) installDrawHook() else removeDrawHook()
-        }
         synchronized(avatarStates) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                if (value && attachedAvatarCount > 0) {
+                    installDrawHook()
+                } else {
+                    removeDrawHook()
+                }
+            }
             avatarStates.forEach { (view, state) ->
                 if (value) applyShape(view) else restoreShape(view, state)
             }
@@ -90,8 +110,12 @@ internal class AvatarShapes(
         for (unhook in unhooks) unhook.unhook()
         unhooks.clear()
         synchronized(avatarStates) {
-            avatarStates.forEach { (view, state) -> restoreShape(view, state) }
+            avatarStates.forEach { (view, state) ->
+                state.attachListener?.let(view::removeOnAttachStateChangeListener)
+                restoreShape(view, state)
+            }
             avatarStates.clear()
+            attachedAvatarCount = 0
         }
     }
 
@@ -124,6 +148,22 @@ internal class AvatarShapes(
         drawUnhook = null
     }
 
+    private fun onAvatarAttached(state: AvatarState) {
+        if (state.isAttached) return
+        state.isAttached = true
+        attachedAvatarCount++
+        if (enabled && Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            installDrawHook()
+        }
+    }
+
+    private fun onAvatarDetached(state: AvatarState) {
+        if (!state.isAttached) return
+        state.isAttached = false
+        attachedAvatarCount--
+        if (attachedAvatarCount == 0) removeDrawHook()
+    }
+
     private fun applyShape(view: View) {
         view.scaleX = AVATAR_SCALE
         view.scaleY = AVATAR_SCALE
@@ -152,7 +192,10 @@ internal class AvatarShapes(
         val outlineProvider: ViewOutlineProvider?,
         val clipToOutline: Boolean,
         val clipPath: ClipPath = ClipPath(),
-    )
+    ) {
+        var isAttached = false
+        var attachListener: View.OnAttachStateChangeListener? = null
+    }
 
     private class ClipPath {
         private var width = 0
@@ -170,9 +213,11 @@ internal class AvatarShapes(
     }
 
     private object Cookie : ViewOutlineProvider() {
+        private val clipPath = ClipPath()
+
         override fun getOutline(view: View, outline: Outline) {
             if (view.width == 0 || view.height == 0) return
-            outline.setPath(createPath(view.width.toFloat(), view.height.toFloat()))
+            outline.setPath(clipPath.path(view.width, view.height))
         }
     }
 
