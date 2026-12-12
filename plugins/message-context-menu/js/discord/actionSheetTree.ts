@@ -74,7 +74,7 @@ function replaceInTree(
 export function replaceActionSheetTree(
 	result: unknown,
 	originalProps: unknown,
-) {
+): ReactNode {
 	const [actionSheetModule] =
 		lookupModuleWithImportedPath<ActionSheetModule>(ACTION_SHEET_PATH)
 	const [actionSheetContext] =
@@ -83,11 +83,11 @@ export function replaceActionSheetTree(
 		)
 	if (!actionSheetModule?.ActionSheet) {
 		console.warn(LOG_PREFIX, 'ActionSheet module not found')
-		return result
+		return result as ReactNode
 	}
 	if (!actionSheetContext?.default) {
 		console.warn(LOG_PREFIX, 'ActionSheet transition context not found')
-		return result
+		return result as ReactNode
 	}
 
 	const longPressProps = originalProps as {
@@ -111,4 +111,25 @@ export function replaceActionSheetTree(
 			messageIdAvailable: typeof messageId === 'string',
 		})
 	return replaced
+}
+
+function DeferredActionSheetTreeReplacement({
+	children,
+	originalProps,
+}: {
+	children?: ReactNode
+	originalProps: unknown
+}) {
+	return replaceActionSheetTree(children, originalProps)
+}
+
+export function deferActionSheetTreeReplacement(
+	result: unknown,
+	originalProps: unknown,
+) {
+	return React.createElement(
+		DeferredActionSheetTreeReplacement,
+		{ originalProps },
+		result as ReactNode,
+	)
 }

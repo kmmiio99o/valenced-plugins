@@ -1,6 +1,6 @@
 import { getModuleWithImportedPath } from '@valenced/discord/utils/modules/finders'
 import { instead } from '@valenced/patcher'
-import { replaceActionSheetTree } from '../actionSheetTree'
+import { deferActionSheetTreeReplacement } from '../actionSheetTree'
 import { installLongPressOriginCapture } from './longPressOrigin'
 import { installReactionButtonBackgroundPatch } from './reactionButtonBackground'
 import type { LongPressSheetModule } from '../../types'
@@ -25,7 +25,7 @@ export function installLongPressMenu(
 						'default',
 						function (args, original) {
 							const result = Reflect.apply(original, this, args)
-							return replaceActionSheetTree(result, args[0])
+							return deferActionSheetTreeReplacement(result, args[0])
 						},
 					),
 				)
