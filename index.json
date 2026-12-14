@@ -38,7 +38,7 @@
       "author": "kmmiio99o",
       "icon": "GameControllerIcon",
       "channels": {
-        "latest": "1.1.1"
+        "latest": "1.1.2"
       },
       "versions": {
         "1.0.0": {
@@ -71,6 +71,19 @@
           "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.custom.rpc@1.1.1.zip",
           "sha256": "402bd8802fe7089098cc7cf3970d1c27afb11fb518dad5a64a677c4188dbc466",
           "size": 13076,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.1.2": {
+          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.custom.rpc@1.1.2.zip",
+          "sha256": "a4c16743e190bd5c15dc08db7ed4d73bc75d3d46d1dbfbae423b0399abeb8e82",
+          "size": 13397,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
