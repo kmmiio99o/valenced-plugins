@@ -13,7 +13,7 @@ import {
 } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { ComponentType, ReactElement, ReactNode, Ref } from 'react'
-import type { StyleProp, ViewStyle } from 'react-native'
+import type { LayoutChangeEvent, StyleProp, ViewStyle } from 'react-native'
 
 type PressableOpacityModule = {
 	PressableOpacity: ComponentType<any>
@@ -21,6 +21,7 @@ type PressableOpacityModule = {
 
 interface ComposerProps {
 	children?: ReactNode
+	onLayout?: (event: LayoutChangeEvent) => void
 	style?: StyleProp<ViewStyle>
 }
 
@@ -86,6 +87,7 @@ interface ComposerRowProps {
 	backgroundColor: ViewStyle['backgroundColor']
 	horizontalPadding: number
 	verticalPadding: number
+	contextContent?: ReactNode[]
 }
 
 const SendControl = forwardRef<SendButtonHandle, SendControlProps>(
@@ -148,6 +150,7 @@ function ComposerRow({
 	backgroundColor,
 	horizontalPadding,
 	verticalPadding,
+	contextContent,
 }: ComposerRowProps) {
 	const sendControlSize = getSendControlSize(verticalPadding)
 	const [hasMeasuredComposer, setHasMeasuredComposer] = useState(false)
@@ -155,6 +158,14 @@ function ComposerRow({
 		(_, index) => index !== sendIndex,
 	)
 	const contents = cloneElement(node, {
+		onLayout: event => {
+			node.props.onLayout?.(event)
+			const height = event.nativeEvent.layout.height + verticalPadding * 2
+			if (height > 0) {
+				measuredSingleLineChatInputHeight ??= height
+				if (!hasMeasuredComposer) setHasMeasuredComposer(true)
+			}
+		},
 		style: [
 			node.props.style,
 			{
@@ -168,13 +179,6 @@ function ComposerRow({
 	const composer = createElement(
 		View,
 		{
-			onLayout: ({ nativeEvent }) => {
-				const { height } = nativeEvent.layout
-				if (height > 0) {
-					measuredSingleLineChatInputHeight ??= height
-					if (!hasMeasuredComposer) setHasMeasuredComposer(true)
-				}
-			},
 			style: [
 				styles.composer,
 				{
@@ -187,6 +191,7 @@ function ComposerRow({
 				},
 			],
 		},
+		contextContent,
 		contents,
 	)
 	const control = createElement(SendControl, {
@@ -235,6 +240,7 @@ function elementTypeName(node: unknown): string | undefined {
 function restyleMainContents(
 	node: ReactNode,
 	backgroundColor: ViewStyle['backgroundColor'],
+	contextContent?: ReactNode[],
 ): ReactNode {
 	if (!isValidElement<ComposerProps>(node) || !isNodeArray(node.props.children))
 		return node
@@ -268,13 +274,44 @@ function restyleMainContents(
 		backgroundColor,
 		horizontalPadding,
 		verticalPadding,
+		contextContent,
 	})
 }
 
 export function patchChatInput() {
+	const mobileTokens = Tokens.default.modules.mobile
 	const verticalPadding =
-		Tokens.default.modules.mobile.CHAT_INPUT_FLOATING_CONTENT_PADDING_VERTICAL
+		mobileTokens.CHAT_INPUT_FLOATING_CONTENT_PADDING_VERTICAL
 	const sendButtonRestores: Array<() => void> = []
+	const unpatchContextBar = beforeJSX(View, args => {
+		const [type, props, key] = args
+		const style = StyleSheet.flatten(props.style)
+		if (
+			style?.flexDirection === 'row' &&
+			style.alignItems === 'center' &&
+			style.overflow === 'hidden' &&
+			style.paddingHorizontal ===
+				mobileTokens.CHAT_INPUT_CONTEXT_BAR_PADDING_HORIZONTAL &&
+			style.paddingVertical ===
+				mobileTokens.CHAT_INPUT_CONTEXT_BAR_PADDING_VERTICAL
+		)
+			return [
+				type,
+				{
+					...props,
+					style: [
+						props.style,
+						{
+							paddingHorizontal:
+								mobileTokens.CHAT_INPUT_FLOATING_CONTENT_PADDING_HORIZONTAL,
+						},
+					],
+				},
+				key,
+			]
+
+		return args
+	})
 	const unpatchSendButton = getModules(
 		withProps<PressableOpacityModule>('PressableOpacity'),
 		exports => {
@@ -316,9 +353,35 @@ export function patchChatInput() {
 		)
 			return args
 
+		const contextBarIndex = props.children.findIndex(
+			child => elementTypeName(child) === 'ChatInputContextBar',
+		)
+		const composerIndex = props.children.findIndex(child => {
+			if (
+				!isValidElement<ComposerProps>(child) ||
+				!isNodeArray(child.props.children)
+			)
+				return false
+			const style = StyleSheet.flatten(child.props.style)
+			return (
+				style?.flexDirection === 'row' &&
+				style.alignItems === 'flex-end' &&
+				child.props.children.some(isSendButton)
+			)
+		})
+		const contextContent =
+			contextBarIndex >= 0 && composerIndex > contextBarIndex
+				? props.children.slice(contextBarIndex, composerIndex)
+				: undefined
 		let foundComposer = false
-		const children = props.children.map(child => {
-			const restyled = restyleMainContents(child, nativeStyle.backgroundColor)
+		const children = props.children.map((child, index) => {
+			if (contextContent && index >= contextBarIndex && index < composerIndex)
+				return null
+			const restyled = restyleMainContents(
+				child,
+				nativeStyle.backgroundColor,
+				contextContent,
+			)
 			foundComposer ||= restyled !== child
 			return restyled
 		})
@@ -335,5 +398,6 @@ export function patchChatInput() {
 		unpatchSendButton()
 		sendButtonRestores.forEach(restore => restore())
 		unpatchComposer()
+		unpatchContextBar()
 	}
 }
