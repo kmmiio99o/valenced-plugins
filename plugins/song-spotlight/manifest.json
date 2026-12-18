@@ -8,7 +8,7 @@
 		"nexpid <853550207039832084> (https://github.com/nexpid/RevengePlugins \"Original plugin\")"
 	],
 	"icon": "MusicIcon",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"dependencies": {
 		"valenced.api": {
 			"version": ">=1 <2"

@@ -18,14 +18,12 @@ interface ProfileSectionOptions {
 }
 
 interface ActiveIndexState {
-	activeIndex: {
-		get(): number
-		setActiveIndex(
-			index: number,
-			hapticFeedback?: boolean,
-			immediate?: boolean,
-		): void
-	}
+	activeIndex: { get(): number }
+	setActiveIndex(
+		index: number,
+		hapticFeedback?: boolean,
+		immediate?: boolean,
+	): void
 }
 
 interface ProfileSectionResult {
@@ -98,12 +96,7 @@ export function installProfileTabs(cleanup: (unpatch: () => void) => void) {
 								result.handleTabChange(index)
 							},
 							restoreActiveIndex(state: ActiveIndexState) {
-								if (selected) {
-									if (state.activeIndex.get() !== songTabIndex) {
-										state.activeIndex.setActiveIndex(songTabIndex, false, true)
-									}
-									return
-								}
+								if (selected) return
 								result.restoreActiveIndex(state)
 							},
 						}
