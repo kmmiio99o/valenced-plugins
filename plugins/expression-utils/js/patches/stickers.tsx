@@ -1,7 +1,13 @@
+import TableRowAssetIcon from '@valenced/components/TableRowAssetIcon'
 import { getModuleWithImportedPath } from '@valenced/discord/utils/modules/finders'
 import { onModuleFinishedImporting } from '@valenced/discord/utils/modules/metro/subscriptions'
 import { initializeStickerDetailSheet, modules } from '../common'
-import { appendAction, findReactNode, patchFunction } from './reactTree'
+import { createStickerActionRows } from '../components/actions/StickerActions'
+import {
+	findReactNode,
+	insertRowsIntoActionSheetGroup,
+	patchFunction,
+} from './reactTree'
 import type { FC } from 'react'
 import type { StickerNode } from '../types'
 
@@ -16,20 +22,28 @@ interface StickerPickerProps {
 type AddCleanup = (cleanup: () => void) => void
 type ReportError = (error: unknown) => void
 
-function nodeForSticker(renderable: StickerDetailProps['renderableSticker']) {
+let activeSticker: StickerNode | undefined
+
+function nodeForSticker(
+	renderable: StickerDetailProps['renderableSticker'],
+): StickerNode | undefined {
 	if (!renderable?.id) return
 	const sticker = {
 		...modules.stickerStore?.getStickerById(renderable.id),
 		...renderable,
 	}
 	if (typeof sticker.format_type !== 'number') return
-	return { kind: 'sticker' as const, sticker: sticker as StickerNode }
+	return sticker as StickerNode
 }
 
 export function installStickerPatches(
 	addCleanup: AddCleanup,
 	reportError: ReportError,
 ) {
+	addCleanup(() => {
+		activeSticker = undefined
+	})
+
 	addCleanup(
 		onModuleFinishedImporting((id, path) => {
 			if (path !== 'modules/stickers/native/StickerPicker.tsx') return
@@ -51,21 +65,47 @@ export function installStickerPatches(
 									renderableSticker?: StickerDetailProps['renderableSticker']
 								}
 							)?.renderableSticker
-							const node = nodeForSticker(renderable)
-							if (node)
-								appendAction(
-									(result as { props?: { children?: unknown } })?.props
-										?.children,
-									node,
-								)
+							activeSticker = nodeForSticker(renderable)
 						} catch (error) {
-							reportError(`Failed to add sticker actions: ${String(error)}`)
+							reportError(`Failed to prepare sticker actions: ${String(error)}`)
 						}
 						return result
 					}),
 				)
 			if (typeof component === 'function') patch(module, 'default')
 			else if (typeof component?.type === 'function') patch(component, 'type')
+		}),
+	)
+
+	addCleanup(
+		getModuleWithImportedPath<{
+			default: FC<{ stickerUrl: string }>
+		}>('modules/stickers/native/StickerOptionsActionSheet.tsx', module => {
+			addCleanup(
+				patchFunction(module, 'default', (_args, result) => {
+					try {
+						if (!activeSticker) return result
+						const rows = createStickerActionRows(activeSticker)
+						if (!rows.length) return result
+						if (
+							!insertRowsIntoActionSheetGroup(
+								result,
+								rows,
+								<TableRowAssetIcon name="LinkIcon" />,
+							)
+						) {
+							throw new Error(
+								'Sticker options sheet link row or TableRowGroup was not found.',
+							)
+						}
+					} catch (error) {
+						reportError(
+							`Failed to add sticker actions to menu: ${String(error)}`,
+						)
+					}
+					return result
+				}),
+			)
 		}),
 	)
 

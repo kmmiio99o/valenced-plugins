@@ -10,10 +10,8 @@ export default plugin({
 	start({ cleanup, plugin }) {
 		cleanup(
 			() => {
-				modules.stickerActions = undefined
 				modules.stickerCreationActions = undefined
 				modules.stickerUtils = undefined
-				modules.favoriteStickerHooks = undefined
 				modules.emojiSlotUtils = undefined
 				modules.avatarUtils = undefined
 				modules.stickerStore = undefined

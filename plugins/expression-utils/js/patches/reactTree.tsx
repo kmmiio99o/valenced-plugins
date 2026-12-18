@@ -1,7 +1,4 @@
 import { instead } from '@valenced/patcher'
-import { createElement } from 'react'
-import ExpressionActions from '../components/ExpressionActions'
-import type { ExpressionNode } from '../types'
 
 export interface ElementLike {
 	type?: unknown
@@ -25,19 +22,6 @@ export function patchFunction(
 	)
 }
 
-export function appendAction(element: unknown, node: ExpressionNode) {
-	if (!element || typeof element !== 'object' || !('props' in element)) return
-	const parent = element as ElementLike
-	if (!parent.props) return
-
-	const action = createElement(ExpressionActions, { node })
-	const existing = parent.props.children
-	if (existing == null) parent.props.children = [action]
-	else if (Array.isArray(existing))
-		parent.props.children = [...existing, action]
-	else parent.props.children = [existing, action]
-}
-
 export function findReactNode(
 	root: unknown,
 	predicate: (value: ElementLike) => boolean,
@@ -57,4 +41,27 @@ export function findReactNode(
 	const element = root as ElementLike
 	if (predicate(element)) return element
 	return findReactNode(element.props?.children, predicate, visited)
+}
+
+export function insertRowsIntoActionSheetGroup(
+	root: unknown,
+	actionRows: unknown[],
+	nativeRowIcon: unknown,
+) {
+	if (!actionRows.length) return false
+	const group = findReactNode(root, element => element.props?.hasIcons === true)
+	if (!group?.props) return false
+
+	const existing = group.props.children
+	const rows =
+		existing == null ? [] : Array.isArray(existing) ? existing : [existing]
+	const nativeRow = findReactNode(
+		rows,
+		element => typeof element.props?.onPress === 'function',
+	)
+	if (!nativeRow?.props) return false
+
+	nativeRow.props.icon = nativeRowIcon
+	group.props.children = [actionRows[0], ...rows, ...actionRows.slice(1)]
+	return true
 }

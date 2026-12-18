@@ -4,10 +4,32 @@ import { withDependencies, withProps } from '@valenced/modules/finders/filters'
 import { getModuleDependencies } from '@valenced/modules/metro'
 import type { Guild, StickerNode } from './types'
 
-interface StickerActions {
-	favoriteSticker(id: string): void
-	unfavoriteSticker(id: string): void
-}
+export const EMOJI_FACE_ICONS = [
+	'EmojiAngryFaceWithHornsIcon',
+	'EmojiColdFaceIcon',
+	'EmojiCowboyHatFaceIcon',
+	'EmojiCryingFaceIcon',
+	'EmojiDisguisedFaceIcon',
+	'EmojiFaceVomitingIcon',
+	'EmojiFaceWithMonocleIcon',
+	'EmojiFaceWithSpiralEyesIcon',
+	'EmojiFrowningFaceIcon',
+	'EmojiMeltingFaceIcon',
+	'EmojiMoneyMouthFaceIcon',
+	'EmojiNerdFaceIcon',
+	'EmojiPartyingFaceIcon',
+	'EmojiRollingOnTheFloorLaughingIcon',
+	'EmojiSalutingFaceIcon',
+	'EmojiSkullIcon',
+	'EmojiSlightlySmilingFaceIcon',
+	'EmojiSmilingFaceWithHeartsIcon',
+	'EmojiSmilingFaceWithHornsIcon',
+	'EmojiSmilingFaceWithSunglassesIcon',
+	'EmojiSquintingFaceWithTongueIcon',
+	'EmojiUpsideDownFaceIcon',
+	'EmojiWoozyFaceIcon',
+	'EmojiZanyFaceIcon',
+] as const
 
 interface StickerCreationActions {
 	createGuildSticker(options: {
@@ -44,12 +66,10 @@ interface FileManagerUtils {
 		directory: 'cache' | 'documents' | 'shared',
 		path: string,
 	): Promise<unknown>
-	clearFolder(directory: 'cache' | 'documents' | 'shared', path: string): Promise<unknown>
-}
-
-interface FavoriteStickerHooks {
-	useFavoriteStickerIds(): string[]
-	useFavoriteStickers(): string[]
+	clearFolder(
+		directory: 'cache' | 'documents' | 'shared',
+		path: string,
+	): Promise<unknown>
 }
 
 interface EmojiSlotUtils {
@@ -70,10 +90,8 @@ interface StickerDetailSheet {
 }
 
 export const modules: {
-	stickerActions?: StickerActions
 	stickerCreationActions?: StickerCreationActions
 	stickerUtils?: StickerUtils
-	favoriteStickerHooks?: FavoriteStickerHooks
 	emojiSlotUtils?: EmojiSlotUtils
 	avatarUtils?: AvatarUtils
 	stickerStore?: {
@@ -112,12 +130,6 @@ export function initializeEmojiSlotUtils() {
 export function findExpressionModules() {
 	return [
 		getModules(
-			withProps<StickerActions>('favoriteSticker', 'unfavoriteSticker'),
-			value => {
-				modules.stickerActions = value
-			},
-		),
-		getModules(
 			withProps<StickerCreationActions>('createGuildSticker'),
 			value => {
 				modules.stickerCreationActions = value
@@ -131,15 +143,6 @@ export function findExpressionModules() {
 			),
 			value => {
 				modules.stickerUtils = value
-			},
-		),
-		getModules(
-			withProps<FavoriteStickerHooks>(
-				'useFavoriteStickerIds',
-				'useFavoriteStickers',
-			),
-			value => {
-				modules.favoriteStickerHooks = value
 			},
 		),
 		getModules(
@@ -163,11 +166,7 @@ export function findExpressionModules() {
 			},
 		),
 		getModules(
-			withProps<FileManagerUtils>(
-				'writeFile',
-				'removeFile',
-				'clearFolder',
-			),
+			withProps<FileManagerUtils>('writeFile', 'removeFile', 'clearFolder'),
 			value => {
 				modules.fileManagerUtils = value
 			},
