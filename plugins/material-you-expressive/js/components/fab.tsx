@@ -15,7 +15,7 @@ import {
 	View,
 } from 'react-native'
 import { Roles } from './colors'
-import type { ReactElement } from 'react'
+import type { ComponentProps, ComponentType, ReactElement } from 'react'
 import type { ImageSourcePropType } from 'react-native'
 
 interface FabProps {
@@ -32,6 +32,9 @@ interface FabProps {
 const Size = 56
 const Margin = 16
 const AnimatedView = Animated.createAnimatedComponent(View)
+type RuntimeTextProps = Omit<ComponentProps<typeof Design.Text>, 'variant'> & {
+	variant?: string
+}
 
 /** M3 FabMenu mapped to Discord's existing single FAB action. */
 export function M3Fab({
@@ -44,6 +47,7 @@ export function M3Fab({
 	accessibilityLabel,
 	accessibilityHint,
 }: FabProps) {
+	const RuntimeText = Design.Text as ComponentType<RuntimeTextProps>
 	const [expanded, setExpanded] = useState(false)
 	const progress = useRef(new Animated.Value(0)).current
 	const isDisabled = disabled === true && onPressDisabled == null
@@ -138,12 +142,12 @@ export function M3Fab({
 					]}
 				>
 					{renderActionIcon(onSurfaceVariant)}
-					<Design.Text
-						variant="text-md/semibold"
+					<RuntimeText
+						variant="body-md/semibold"
 						style={[styles.label, { color: onSurfaceVariant }]}
 					>
 						{accessibilityLabel}
-					</Design.Text>
+					</RuntimeText>
 				</Pressable>
 			</AnimatedView>
 			<Pressable

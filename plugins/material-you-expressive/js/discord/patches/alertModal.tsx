@@ -59,6 +59,7 @@ type AlertActionProps = ComponentProps<typeof Design.AlertActionButton> & {
 	pillStyle?: StyleProp<ViewStyle>
 	textElement?: ReactNode
 }
+
 type AlertModalModule = {
 	AlertModal: typeof Design.AlertModal
 	AlertModalContainer: ComponentType<any>
@@ -250,7 +251,7 @@ function patchAlertContent(
 			cloneElement(content, {
 				key: 'content',
 				ref: hasTitle ? content.props.ref : title.props.ref,
-				variant: 'text-sm/normal',
+				variant: 'body-sm/normal',
 				color: 'text-muted',
 				style: [
 					content.props.style,
@@ -282,6 +283,10 @@ export function patchAlertModal(
 	restores: Restore[],
 	reportError: (error: unknown) => void,
 ) {
+	// Discord 359 uses body-* variants; the published API types still describe text-*.
+	const RuntimeAlertText = Design.Text as ComponentType<
+		Omit<ComponentProps<typeof Design.Text>, 'variant'> & { variant?: string }
+	>
 	const cleanups: Restore[] = []
 	const unsubscribe = getModules(
 		withProps<AlertModalModule>(
@@ -535,10 +540,10 @@ export function patchAlertModal(
 							...nextProps,
 							grow: false,
 							size: 'md',
-							textVariant: 'text-sm/medium',
+							textVariant: 'body-sm/medium',
 							textElement: actionProps.textElement ?? (
-								<Design.Text
-									variant="text-sm/medium"
+								<RuntimeAlertText
+									variant="body-sm/medium"
 									color="none"
 									maxFontSizeMultiplier={actionProps.maxFontSizeMultiplier}
 									style={[
@@ -551,7 +556,7 @@ export function patchAlertModal(
 									]}
 								>
 									{props.text}
-								</Design.Text>
+								</RuntimeAlertText>
 							),
 							pillStyle: [actionProps.pillStyle, styles.actionPill],
 							variant: destructive ? 'destructive' : 'tertiary',

@@ -33,7 +33,7 @@ export function AccentTitle({ title }: { title: string }) {
 
 	return (
 		<Text
-			variant="text-sm/bold"
+			variant="body-sm/semibold"
 			style={[styles.title, { color: Roles.primary() }]}
 		>
 			{title}

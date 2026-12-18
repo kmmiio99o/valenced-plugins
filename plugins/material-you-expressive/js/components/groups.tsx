@@ -96,7 +96,7 @@ export function segmented(Group: ComponentType<any>) {
 				</View>
 				{description ? (
 					<Text
-						variant="text-sm/medium"
+						variant="body-sm/medium"
 						color="text-muted"
 						style={styles.description}
 					>
