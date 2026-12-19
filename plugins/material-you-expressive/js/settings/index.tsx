@@ -52,7 +52,7 @@ function SettingsGroup({
 	)
 }
 
-const Features: { key: FeatureKey; label: string }[] = [
+const Features: { key: FeatureKey; label: string; description?: string }[] = [
 	{ key: 'expressiveCorners', label: 'Expressive corners' },
 	{ key: 'expressiveButtons', label: 'Buttons' },
 	{ key: 'expressiveSwitches', label: 'Switches' },
@@ -68,6 +68,12 @@ const Features: { key: FeatureKey; label: string }[] = [
 	{ key: 'expressiveTabs', label: 'Tabs' },
 	{ key: 'expressiveGuilds', label: 'Server icons' },
 	{ key: 'expressiveAlertModals', label: 'Alert dialogs' },
+	{
+		key: 'materialSnackbars',
+		label: 'Material 3 snackbars',
+		description:
+			'Restyle Discord toasts as bottom snackbars with Material motion. Reload Discord to apply.',
+	},
 ]
 
 export default function SettingsPage({ api }: Props) {
@@ -118,14 +124,15 @@ export default function SettingsPage({ api }: Props) {
 					))}
 				</SettingsGroup>
 				<SettingsGroup title="Components">
-					{Features.slice(1).map(({ key, label }) => (
+					{Features.slice(1).map(({ key, label, description }) => (
 						<TableSwitchRow
 							key={key}
 							label={label}
 							subLabel={
-								key === 'expressiveGuilds'
+								description ??
+								(key === 'expressiveGuilds'
 									? 'Applied immediately.'
-									: 'Reload Discord to apply this feature.'
+									: 'Reload Discord to apply this feature.')
 							}
 							value={settings[key]}
 							onValueChange={value => updateFeature(key, value)}

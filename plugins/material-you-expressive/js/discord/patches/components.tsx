@@ -18,6 +18,7 @@ import { patchFloatingActionButtons } from './floatingActionButtons'
 import { patchInputFields } from './inputFields'
 import { patchComponentByName, patchNamedComponents } from './named'
 import { patchSliders } from './sliders'
+import { patchToasts } from './toasts'
 import type { ComponentType, ReactElement, ReactNode } from 'react'
 import type { StyleProp, TextStyle } from 'react-native'
 import type { Settings } from '../../settings/types'
@@ -223,6 +224,8 @@ export function patchComponents(
 		)
 	if (settings.expressiveAlertModals)
 		cleanups.push(patchAlertModal(restores, reportError))
+	if (settings.materialSnackbars)
+		cleanups.push(patchToasts(restores, reportError))
 	cleanups.push(...patchNamedComponents(settings, restores, reportError))
 
 	return () => {

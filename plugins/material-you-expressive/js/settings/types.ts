@@ -15,6 +15,7 @@ export interface Settings {
 	expressiveTabs: boolean
 	expressiveGuilds: boolean
 	expressiveAlertModals: boolean
+	materialSnackbars: boolean
 }
 
 export const DefaultSettings: Settings = {
@@ -34,6 +35,7 @@ export const DefaultSettings: Settings = {
 	expressiveTabs: true,
 	expressiveGuilds: true,
 	expressiveAlertModals: true,
+	materialSnackbars: true,
 }
 
 export function readSettings(value: object | undefined): Settings {
@@ -65,5 +67,9 @@ export function readSettings(value: object | undefined): Settings {
 		expressiveTabs: readBoolean('expressiveTabs', featureDefault),
 		expressiveGuilds: readBoolean('expressiveGuilds', featureDefault),
 		expressiveAlertModals: readBoolean('expressiveAlertModals', featureDefault),
+		materialSnackbars: readBoolean(
+			'materialSnackbars',
+			DefaultSettings.materialSnackbars,
+		),
 	}
 }
