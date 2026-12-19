@@ -434,6 +434,33 @@
         }
       }
     },
+    "dev.zaveqo.emoji-spam": {
+      "name": "Emoji Spam",
+      "description": "React to messages with configurable emoji series or spell words with emoji.",
+      "author": "zaveqo <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://zaveqo.zip \"Website\") (https://github.com/kmmiio99o \"GitHub\")",
+      "contributors": [
+        "vimjoyer (https://github.com/sunbird-tools/sunbird \"Upstream plugin\")"
+      ],
+      "icon": "EmojiAngryFaceWithHornsIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.zaveqo.emoji-spam@1.0.0.zip",
+          "sha256": "2cbde18a89a2ad2aa2f092d0a275d5cbde37a0eaac498f9c64c90c11454e6640",
+          "size": 5357,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
     "dev.zaveqo.midnight-vencord": {
       "name": "Midnight Vencord",
       "description": "A Gruvbox-inspired midnight dark theme.",
