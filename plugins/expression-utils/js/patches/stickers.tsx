@@ -3,6 +3,7 @@ import { getModuleWithImportedPath } from '@valenced/discord/utils/modules/finde
 import { onModuleFinishedImporting } from '@valenced/discord/utils/modules/metro/subscriptions'
 import { initializeStickerDetailSheet, modules } from '../common'
 import { createStickerActionRows } from '../components/actions/StickerActions'
+import { patchStickerDetailFavoriteStar } from './favorites'
 import {
 	findReactNode,
 	insertRowsIntoActionSheetGroup,
@@ -69,6 +70,7 @@ export function installStickerPatches(
 						} catch (error) {
 							reportError(`Failed to prepare sticker actions: ${String(error)}`)
 						}
+						patchStickerDetailFavoriteStar(result, reportError)
 						return result
 					}),
 				)

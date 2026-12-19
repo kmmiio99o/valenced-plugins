@@ -1,6 +1,7 @@
 import TableRowAssetIcon from '@valenced/components/TableRowAssetIcon'
 import { getModuleWithImportedPath } from '@valenced/discord/utils/modules/finders'
 import { createEmojiActionRows } from '../components/actions/EmojiActions'
+import { patchEmojiFavoriteStar } from './favorites'
 import { insertRowsIntoActionSheetGroup, patchFunction } from './reactTree'
 import type { FC } from 'react'
 import type { EmojiNode } from '../types'
@@ -41,6 +42,7 @@ export function installEmojiSheetPatch(
 								animated: emoji.animated,
 							}
 						: undefined
+					patchEmojiFavoriteStar(result, args[0], reportError)
 					return result
 				}),
 			)
