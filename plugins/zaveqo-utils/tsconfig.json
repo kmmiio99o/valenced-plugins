@@ -1,0 +1,10 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"types": [
+			"@valenced/types",
+			"@valenced/types/plugins/settings.plugins",
+			"@valenced/types/hidden"
+		]
+	}
+}
