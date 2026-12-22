@@ -1,9 +1,9 @@
-import { ToastActionCreators } from '@valenced/discord/actions'
 import { Tokens } from '@valenced/discord/common/tokens'
 import { Design } from '@valenced/discord/design'
 import { getStore } from '@valenced/discord/flux'
 import { useEffect, useRef, useState } from 'react'
 import { Animated, Pressable, View } from 'react-native'
+import { closeToast, showToast, updateToast } from '../patches/spotify/discord'
 import { DiscordTokenProvider, useDiscordToken } from '../utils/discordTokens'
 
 export const PROFILE_USER_ID = '879393496627306587'
@@ -78,6 +78,7 @@ export function ProfileAvatar({
 	const scale = useRef(new Animated.Value(1)).current
 	const combo = useRef(0)
 	const comboTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+	const comboToastId = useRef<string | null>(null)
 	const avatarUrl = user?.getAvatarURL?.(null, 128)
 
 	const handlePressIn = () => {
@@ -92,13 +93,25 @@ export function ProfileAvatar({
 		if (comboTimer.current) clearTimeout(comboTimer.current)
 		comboTimer.current = setTimeout(() => {
 			combo.current = 0
+			if (comboToastId.current) {
+				closeToast(comboToastId.current)
+				comboToastId.current = null
+			}
 		}, 1_000)
 		combo.current += 1
 
 		if (combo.current >= 5) {
-			ToastActionCreators.open('ZAVEQO_UTILS_AVATAR_COMBO', {
-				text: `COMBO: ${combo.current.toString().padStart(3, '0')}`,
-			})
+			const content = `COMBO: ${combo.current.toString().padStart(3, '0')}`
+			const updated = comboToastId.current
+				? updateToast(comboToastId.current, { content })
+				: false
+			if (!updated) {
+				comboToastId.current = showToast({
+					content,
+					duration: 0,
+					key: 'ZAVEQO_UTILS_AVATAR_COMBO',
+				})
+			}
 			scale.setValue(1 + combo.current / 50)
 			Animated.timing(scale, {
 				toValue: 1,
@@ -111,6 +124,7 @@ export function ProfileAvatar({
 	useEffect(
 		() => () => {
 			if (comboTimer.current) clearTimeout(comboTimer.current)
+			if (comboToastId.current) closeToast(comboToastId.current)
 		},
 		[],
 	)

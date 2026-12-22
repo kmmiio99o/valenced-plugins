@@ -1,6 +1,6 @@
-import { ToastActionCreators } from '@valenced/discord/actions'
 import { Dispatcher } from '@valenced/discord/common/flux'
 import { Stores } from '@valenced/discord/flux'
+import { showToast } from './spotify/discord'
 
 interface ChannelRef {
 	id: string
@@ -96,8 +96,12 @@ function collectUnreadTargets(): AckTarget[] {
 	return targets
 }
 
-function notify(key: string, text: string, variant?: 'critical') {
-	ToastActionCreators.open(key, { text, variant })
+function notify(
+	key: string,
+	text: string,
+	variant: 'default' | 'critical' = 'default',
+) {
+	showToast({ key, content: text, variant })
 }
 
 export function markAllChannelsAsRead() {

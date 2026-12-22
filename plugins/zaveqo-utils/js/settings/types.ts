@@ -16,6 +16,10 @@ export interface Settings {
 	moveFavoritesToYouBar: boolean
 	moveReadAllToYouBar: boolean
 	hideUserProfileNote: boolean
+	spotifyListenAlong: boolean
+	spotifySendInvite: boolean
+	spotifySendSongLink: boolean
+	spotifySendAlbumLink: boolean
 }
 
 export const DefaultSettings: Settings = {
@@ -24,4 +28,8 @@ export const DefaultSettings: Settings = {
 	moveFavoritesToYouBar: false,
 	moveReadAllToYouBar: false,
 	hideUserProfileNote: false,
+	spotifyListenAlong: false,
+	spotifySendInvite: false,
+	spotifySendSongLink: false,
+	spotifySendAlbumLink: false,
 }

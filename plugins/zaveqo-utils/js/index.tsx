@@ -1,4 +1,5 @@
 import { patchZaveqoUtils } from './patches'
+import { configureToastApi } from './patches/spotify/discord'
 import SettingsPage from './settings'
 import { registerSettingsRoutes } from './settings/routes'
 import {
@@ -15,6 +16,7 @@ export default plugin<{ jsonStorage: Settings }>({
 		const readAllPluginStatus = getReadAllNotificationsPluginStatus(
 			api.unscoped.hidden,
 		)
+		configureToastApi(api.toasts)
 		cleanup(
 			patchZaveqoUtils(
 				{ ...DefaultSettings, ...jsonStorage.cache },

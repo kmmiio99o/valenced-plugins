@@ -1,5 +1,6 @@
 import { patchGuildsBar } from './guildsBar'
 import { patchReadAllGuildsBarButton } from './readAllGuildsBar'
+import { patchSpotifyTools } from './spotify'
 import { patchUserProfileNote } from './userProfileNote'
 import { patchYouBar } from './youBar'
 import type { Settings } from '../settings/types'
@@ -27,6 +28,13 @@ export function patchZaveqoUtils(
 	if (activeSettings.moveReadAllToYouBar && activeSettings.moveDmsToYouBar)
 		cleanups.push(patchReadAllGuildsBarButton())
 	if (activeSettings.hideUserProfileNote) cleanups.push(patchUserProfileNote())
+	if (
+		settings.spotifyListenAlong ||
+		settings.spotifySendInvite ||
+		settings.spotifySendSongLink ||
+		settings.spotifySendAlbumLink
+	)
+		cleanups.push(patchSpotifyTools(settings))
 
 	return () => cleanups.forEach(cleanup => cleanup())
 }

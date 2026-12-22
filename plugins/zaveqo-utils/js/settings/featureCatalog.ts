@@ -6,12 +6,14 @@ export interface Feature {
 	title: string
 	description: string
 	icon: string
-	preview?: 'youbar' | 'profile'
+	preview?: 'youbar' | 'profile' | 'spotify'
 	settings: {
 		key: keyof Settings
 		title: string
 		description: string
 		icon: string
+		preview?: 'spotify-listen' | 'spotify-send-menu'
+		group?: string
 	}[]
 }
 
@@ -63,6 +65,46 @@ export const FEATURES: Feature[] = [
 				title: 'Hide profile notes',
 				description: 'Remove the private-note row from user profile sheets.',
 				icon: 'UserIcon',
+			},
+		],
+	},
+	{
+		id: 'spotify-tools',
+		route: 'dev.zaveqo.zaveqo-utils.spotify-tools',
+		title: 'Spotify tools',
+		description:
+			'Share what you are playing. Listen along requires Spotify linked to Discord, and the Spotify app open on your phone.',
+		icon: 'MusicIcon',
+		preview: 'spotify',
+		settings: [
+			{
+				key: 'spotifyListenAlong',
+				title: 'Listen along button',
+				description: 'Add a Listen along button to friends’ Spotify activity.',
+				icon: 'MusicIcon',
+				preview: 'spotify-listen',
+			},
+			{
+				key: 'spotifySendInvite',
+				title: 'Send listen along',
+				description: 'Send a listen-along invite from the + menu.',
+				icon: 'ChatIcon',
+				preview: 'spotify-send-menu',
+				group: 'spotify-send-options',
+			},
+			{
+				key: 'spotifySendSongLink',
+				title: 'Send song link',
+				description: 'Add a + menu shortcut for the current song link.',
+				icon: 'LinkIcon',
+				group: 'spotify-send-options',
+			},
+			{
+				key: 'spotifySendAlbumLink',
+				title: 'Send playing album',
+				description: 'Add a + menu shortcut for the current album link.',
+				icon: 'ImageIcon',
+				group: 'spotify-send-options',
 			},
 		],
 	},

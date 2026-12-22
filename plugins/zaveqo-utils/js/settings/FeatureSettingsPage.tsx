@@ -1,7 +1,7 @@
 import Page from '@valenced/components/Page'
 import TableRowAssetIcon from '@valenced/components/TableRowAssetIcon'
 import { Design } from '@valenced/discord/design'
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import FeaturePreview from './FeaturePreview'
 import { DefaultSettings, getReadAllNotificationsPluginStatus } from './types'
@@ -24,6 +24,26 @@ export default function FeatureSettingsPage({
 	const visibleSettings = feature.settings.filter(
 		setting => setting.key !== 'moveReadAllToYouBar' || readAllPluginInstalled,
 	)
+	const settingSections: {
+		key: string
+		preview?: NonNullable<Feature['settings'][number]['preview']>
+		settings: Feature['settings']
+	}[] = []
+	for (const setting of visibleSettings) {
+		const key = setting.group ?? setting.key
+		const lastSection = settingSections[settingSections.length - 1]
+		if (setting.group && lastSection?.key === key) {
+			lastSection.settings.push(setting)
+		} else {
+			settingSections.push({
+				key,
+				preview: setting.preview,
+				settings: [setting],
+			})
+		}
+	}
+	const hasSettingPreviews = settingSections.some(section => section.preview)
+	const showFeaturePreview = feature.preview && !hasSettingPreviews
 
 	const updateFeature = async (setting: keyof Settings, value: boolean) => {
 		const previousValue = previewSettings[setting]
@@ -46,43 +66,69 @@ export default function FeatureSettingsPage({
 	return (
 		<ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
 			<Page>
-				<View style={{ gap: 12, padding: 16 }}>
-					{feature.preview && (
-						<>
-							<Text variant="text-sm/semibold" color="text-muted">
-								Preview
-							</Text>
-							<FeaturePreview
-								feature={feature}
-								settings={{
-									...previewSettings,
-									moveReadAllToYouBar:
-										readAllPluginInstalled &&
-										previewSettings.moveReadAllToYouBar,
-								}}
-							/>
-						</>
-					)}
-					<Text variant="text-sm/normal" color="text-muted">
-						{feature.description}
-					</Text>
-				</View>
-				<TableRowGroup title="Feature settings">
-					{visibleSettings.map(setting => (
-						<TableSwitchRow
-							key={setting.key}
-							label={setting.title}
-							subLabel={setting.description}
-							icon={<TableRowAssetIcon name={setting.icon} />}
-							value={previewSettings[setting.key]}
-							disabled={
-								setting.key === 'moveReadAllToYouBar' &&
-								!previewSettings.moveDmsToYouBar
-							}
-							onValueChange={value => updateFeature(setting.key, value)}
+				{showFeaturePreview && (
+					<View style={{ gap: 12, padding: 16 }}>
+						<Text variant="text-sm/semibold" color="text-muted">
+							Preview
+						</Text>
+						<FeaturePreview
+							feature={feature}
+							settings={{
+								...previewSettings,
+								moveReadAllToYouBar:
+									readAllPluginInstalled && previewSettings.moveReadAllToYouBar,
+							}}
 						/>
-					))}
-				</TableRowGroup>
+					</View>
+				)}
+				{hasSettingPreviews ? (
+					<View style={{ gap: 8 }}>
+						{settingSections.map(section => (
+							<Fragment key={section.key}>
+								{section.preview ? (
+									<FeaturePreview
+										feature={feature}
+										settingPreview={section.preview}
+										settings={previewSettings}
+									/>
+								) : null}
+								<TableRowGroup>
+									{section.settings.map(setting => (
+										<TableSwitchRow
+											key={setting.key}
+											label={setting.title}
+											subLabel={setting.description}
+											icon={<TableRowAssetIcon name={setting.icon} />}
+											value={previewSettings[setting.key]}
+											disabled={
+												setting.key === 'moveReadAllToYouBar' &&
+												!previewSettings.moveDmsToYouBar
+											}
+											onValueChange={value => updateFeature(setting.key, value)}
+										/>
+									))}
+								</TableRowGroup>
+							</Fragment>
+						))}
+					</View>
+				) : (
+					<TableRowGroup title="Feature settings">
+						{visibleSettings.map(setting => (
+							<TableSwitchRow
+								key={setting.key}
+								label={setting.title}
+								subLabel={setting.description}
+								icon={<TableRowAssetIcon name={setting.icon} />}
+								value={previewSettings[setting.key]}
+								disabled={
+									setting.key === 'moveReadAllToYouBar' &&
+									!previewSettings.moveDmsToYouBar
+								}
+								onValueChange={value => updateFeature(setting.key, value)}
+							/>
+						))}
+					</TableRowGroup>
+				)}
 			</Page>
 		</ScrollView>
 	)
