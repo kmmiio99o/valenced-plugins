@@ -8,6 +8,7 @@ import { withProps } from '@valenced/modules/finders/filters'
 import { useEffect, useRef, useState } from 'react'
 import { Animated, Vibration, View } from 'react-native'
 import { DiscordTokenProvider, useDiscordToken } from '../utils/discordTokens'
+import { useFavoritesGuildVisibility } from '../utils/useFavoritesGuildVisibility'
 import { markAllChannelsAsRead } from './readAllChannels'
 import ReadAllIndicator, { READ_ALL_TRAVEL } from './readAllIndicator'
 
@@ -163,6 +164,7 @@ function MovedGuildButton({
 	const hasUnreadPrivateMessages = useHasUnreadPrivateMessages(kind === 'dms')
 	const hasUnreadMessages =
 		kind === 'dms' && (hasUnreadPrivateMessages || previewHasUnread)
+	const favoritesGuildVisible = useFavoritesGuildVisibility()
 
 	const measureButton = () => {
 		buttonRef.current?.measureInWindow((x, y, width, height) => {
@@ -250,6 +252,8 @@ function MovedGuildButton({
 		}
 		navigateToGuild(guildId)
 	}
+
+	if (kind === 'favorites' && favoritesGuildVisible !== true) return null
 
 	return (
 		<View
