@@ -20,6 +20,10 @@ interface StickerPickerProps {
 	channel?: unknown
 }
 
+interface StickerOptionsProps {
+	stickerUrl?: unknown
+}
+
 type AddCleanup = (cleanup: () => void) => void
 type ReportError = (error: unknown) => void
 
@@ -80,35 +84,38 @@ export function installStickerPatches(
 	)
 
 	addCleanup(
-		getModuleWithImportedPath<{
-			default: FC<{ stickerUrl: string }>
-		}>('modules/stickers/native/StickerOptionsActionSheet.tsx', module => {
-			addCleanup(
-				patchFunction(module, 'default', (_args, result) => {
-					try {
-						if (!activeSticker) return result
-						const rows = createStickerActionRows(activeSticker)
-						if (!rows.length) return result
+		getModuleWithImportedPath<{ default: FC<StickerOptionsProps> }>(
+			'modules/stickers/native/StickerOptionsActionSheet.tsx',
+			module => {
+				addCleanup(
+					patchFunction(module, 'default', (args, result) => {
+						const stickerUrl = (args[0] as StickerOptionsProps | undefined)
+							?.stickerUrl
 						if (
+							typeof stickerUrl !== 'string' ||
+							!activeSticker ||
+							stickerUrl !==
+								modules.stickerUtils?.getStickerAssetUrl(activeSticker)
+						)
+							return result
+
+						const rows = createStickerActionRows(activeSticker)
+						if (
+							rows.length &&
 							!insertRowsIntoActionSheetGroup(
 								result,
 								rows,
 								<TableRowAssetIcon name="LinkIcon" />,
 							)
-						) {
+						)
 							throw new Error(
 								'Sticker options sheet link row or TableRowGroup was not found.',
 							)
-						}
-					} catch (error) {
-						reportError(
-							`Failed to add sticker actions to menu: ${String(error)}`,
-						)
-					}
-					return result
-				}),
-			)
-		}),
+						return result
+					}),
+				)
+			},
+		),
 	)
 
 	addCleanup(
