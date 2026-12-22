@@ -104,7 +104,7 @@
       ],
       "icon": "EmojiSmilingFaceWithHeartsIcon",
       "channels": {
-        "latest": "1.2.0"
+        "latest": "1.2.1"
       },
       "versions": {
         "1.0.0": {
@@ -215,6 +215,19 @@
           "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.expression-utils@1.2.0.zip",
           "sha256": "5d1409a1bbaf55a02f33257785ec7affbc3007acf4f600f81fc01a5a906e6de8",
           "size": 26539,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.2.1": {
+          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.expression-utils@1.2.1.zip",
+          "sha256": "f080e24530761233f70d7cd64d0a47946a53c28b6665566ebc90e8bebcd23a69",
+          "size": 26566,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
