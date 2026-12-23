@@ -11,6 +11,7 @@ export interface Feature {
 		| 'profile'
 		| 'spotify'
 		| 'command-popout'
+		| 'upload-filename'
 	settings: {
 		key: keyof Settings
 		title: string
@@ -132,6 +133,23 @@ export const FEATURES: Feature[] = [
 				title: 'Copy command ID',
 				description: 'Add a button to copy the slash command ID.',
 				icon: 'IdIcon',
+			},
+		],
+	},
+	{
+		id: 'upload-filename',
+		route: 'dev.zaveqo.zaveqo-utils.upload-filename',
+		title: 'Edit file names',
+		description: 'Rename files attached to a message before sending.',
+		icon: 'PencilIcon',
+		preview: 'upload-filename',
+		settings: [
+			{
+				key: 'editUploadFilename',
+				title: 'Edit file names before sending',
+				description:
+					'Show an edit button beside each pending attachment in the composer.',
+				icon: 'PencilIcon',
 			},
 		],
 	},

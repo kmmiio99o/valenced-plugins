@@ -2,6 +2,7 @@ import { patchCommandPopout } from './commandPopout'
 import { patchGuildsBar } from './guildsBar'
 import { patchReadAllGuildsBarButton } from './readAllGuildsBar'
 import { patchSpotifyTools } from './spotify'
+import { patchUploadFilename } from './uploadFilename'
 import { patchUserProfileNote } from './userProfileNote'
 import { patchYouBar } from './youBar'
 import type { Settings } from '../settings/types'
@@ -28,6 +29,10 @@ export function patchZaveqoUtils(
 				reportError,
 			),
 		)
+
+	if (settings.editUploadFilename)
+		cleanups.push(patchUploadFilename(reportError))
+
 	if (
 		activeSettings.youBarSettingsShortcut ||
 		activeSettings.moveDmsToYouBar ||

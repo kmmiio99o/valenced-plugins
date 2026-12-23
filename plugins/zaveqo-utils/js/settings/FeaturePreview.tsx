@@ -1,6 +1,7 @@
 import CommandPopoutPreview from './previews/CommandPopoutPreview'
 import ProfileNotePreview from './previews/ProfileNotePreview'
 import SpotifyPreview from './previews/SpotifyPreview'
+import UploadFilenamePreview from './previews/UploadFilenamePreview'
 import YouBarPreview from './previews/YouBarPreview'
 import type { Feature } from './featureCatalog'
 import type { Settings } from './types'
@@ -22,5 +23,7 @@ export default function FeaturePreview({
 		<SpotifyPreview settings={settings} preview={settingPreview} />
 	) : feature.preview === 'command-popout' ? (
 		<CommandPopoutPreview settings={settings} />
+	) : feature.preview === 'upload-filename' ? (
+		<UploadFilenamePreview settings={settings} />
 	) : null
 }

@@ -22,6 +22,7 @@ export interface Settings {
 	spotifySendAlbumLink: boolean
 	commandPopoutCopyMention: boolean
 	commandPopoutCopyId: boolean
+	editUploadFilename: boolean
 }
 
 export const DefaultSettings: Settings = {
@@ -36,4 +37,5 @@ export const DefaultSettings: Settings = {
 	spotifySendAlbumLink: false,
 	commandPopoutCopyMention: false,
 	commandPopoutCopyId: false,
+	editUploadFilename: false,
 }
