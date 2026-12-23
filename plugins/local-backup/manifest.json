@@ -1,0 +1,29 @@
+{
+	"format": 1,
+	"id": "dev.zaveqo.local-backup",
+	"name": "Local Backup",
+	"description": "Export and restore Valenced plugins, settings, themes, and experiments using local ZIP backups.",
+	"author": "zaveqo <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://zaveqo.zip \"Website\") (https://github.com/kmmiio99o \"GitHub\")",
+	"icon": "DownloadIcon",
+	"version": "1.0.15",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"valenced.api.themes": {
+			"version": ">=1 <2",
+			"optional": true
+		},
+		"valenced.settings.plugins": {},
+		"discord": {
+			"version": "*"
+		}
+	},
+	"dist": {
+		"script": "index.js",
+		"android": {
+			"path": "plugin.jar",
+			"class": "dev.zaveqo.cloudsync.CloudSync"
+		}
+	}
+}
