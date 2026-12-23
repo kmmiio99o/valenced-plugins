@@ -642,7 +642,7 @@
       "author": "zaveqo <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://zaveqo.zip \"Website\") (https://github.com/kmmiio99o \"GitHub\")",
       "icon": "SparklesIcon",
       "channels": {
-        "latest": "1.1.1"
+        "latest": "1.2.0"
       },
       "versions": {
         "1.0.0": {
@@ -684,6 +684,25 @@
           "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.zaveqo.zaveqo-utils@1.1.1.zip",
           "sha256": "beed28421dc730b9f7d9889eb9b0d3e5c7a5fc757a71e20034dd5a30a4e5a08e",
           "size": 14168,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "valenced.api.hidden": {
+              "optional": true
+            },
+            "dev.zaveqo.toast-api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.2.0": {
+          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.zaveqo.zaveqo-utils@1.2.0.zip",
+          "sha256": "a3c09e2b4a56c16fb1775fcefb1c42ceac7142f62d06f8d7e85df8ac2e099920",
+          "size": 18692,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
