@@ -176,7 +176,7 @@ export default function AssetLibraryPage({
 			<ScrollView contentContainerStyle={{ padding: 0 }}>
 				{!clientId ? (
 					<View style={{ padding: 16 }}>
-						<Text variant="text-md/medium" color="text-muted">
+						<Text variant="body-md/medium" color="text-muted">
 							Set an Application ID first to manage its assets.
 						</Text>
 					</View>
@@ -240,7 +240,7 @@ export default function AssetLibraryPage({
 											size={28}
 										/>
 
-										<Text variant="text-md/semibold">{asset.name}</Text>
+										<Text variant="body-md/semibold">{asset.name}</Text>
 									</View>
 								)
 								return (

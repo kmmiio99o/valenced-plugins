@@ -53,7 +53,7 @@ export function SettingsView({
 				) : null}
 				<PortabilityNotes title="Backup notes" notes={limitations} />
 				{inventoryError ? (
-					<Text variant="text-xs/normal" accessibilityRole="alert">
+					<Text variant="body-xs/normal" accessibilityRole="alert">
 						Inventory unavailable: {inventoryError}
 					</Text>
 				) : null}

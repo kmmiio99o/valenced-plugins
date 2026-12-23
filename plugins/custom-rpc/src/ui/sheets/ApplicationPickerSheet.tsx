@@ -151,7 +151,7 @@ function ApplicationPickerSheet({
 				</TableRowGroup>
 				{error ? (
 					<View style={{ paddingHorizontal: 16, paddingTop: 8 }}>
-						<Text variant="text-sm/medium" color="text-feedback-critical">
+						<Text variant="body-sm/medium" color="text-feedback-critical">
 							Could not load applications: {error}
 						</Text>
 					</View>

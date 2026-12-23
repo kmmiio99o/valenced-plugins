@@ -33,7 +33,7 @@ export default function SettingsPage({ api }: Props) {
 					))}
 				</TableRowGroup>
 				<Text
-					variant="text-sm/normal"
+					variant="body-sm/normal"
 					color="text-muted"
 					style={{ paddingVertical: 16, textAlign: 'center' }}
 				>

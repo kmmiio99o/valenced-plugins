@@ -72,7 +72,7 @@ function StopLabel({
 				opacity,
 			}}
 		>
-			<Text variant="text-sm/semibold" color="text-default" numberOfLines={1}>
+			<Text variant="body-sm/semibold" color="text-default" numberOfLines={1}>
 				{LABEL}
 			</Text>
 		</Animated.View>

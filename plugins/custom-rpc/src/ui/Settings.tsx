@@ -260,7 +260,7 @@ export default function Settings({
 					</TableRowGroup>
 
 					<Text
-						variant="text-sm/medium"
+						variant="body-sm/medium"
 						color="text-muted"
 						style={{ paddingHorizontal: 16 }}
 					>

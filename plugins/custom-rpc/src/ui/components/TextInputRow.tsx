@@ -50,7 +50,7 @@ export default function TextInputRow({
 
 	const labelNode = (
 		<View style={{ flex: 1, gap: 4, paddingVertical: 4 }}>
-			<Text variant="text-md/semibold">{label}</Text>
+			<Text variant="body-md/semibold">{label}</Text>
 			<TextInput
 				placeholder={placeholder}
 				value={commitOnBlur || debounceMs > 0 ? draft : value}
@@ -75,7 +75,7 @@ export default function TextInputRow({
 				isClearable={isClearable}
 			/>
 			{subLabel ? (
-				<Text variant="text-sm/medium" color="text-muted">
+				<Text variant="body-sm/medium" color="text-muted">
 					{subLabel}
 				</Text>
 			) : null}

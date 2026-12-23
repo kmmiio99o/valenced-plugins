@@ -73,11 +73,11 @@ export default function RichPresencePreview({
 
 	return (
 		<View style={styles.container}>
-			<Text variant="text-sm/semibold" color="text-muted">
+			<Text variant="body-sm/semibold" color="text-muted">
 				Rich Presence preview{settings.enabled ? '' : ' · Disabled'}
 			</Text>
 			<Card variant="secondary" shadow="low" style={styles.card}>
-				<Text variant="text-sm/semibold" lineClamp={1}>
+				<Text variant="body-sm/semibold" lineClamp={1}>
 					{ACTIVITY_LABELS[settings.activityType] ?? 'Playing'}
 				</Text>
 				<View style={styles.body}>
@@ -106,11 +106,11 @@ export default function RichPresencePreview({
 						) : null}
 					</View>
 					<View style={styles.content}>
-						<Text variant="text-md/semibold" lineClamp={1}>
+						<Text variant="body-md/semibold" lineClamp={1}>
 							{headline}
 						</Text>
 						{secondary ? (
-							<Text variant="text-xs/medium" lineClamp={1}>
+							<Text variant="body-xs/medium" lineClamp={1}>
 								{secondary}
 							</Text>
 						) : null}
@@ -118,7 +118,7 @@ export default function RichPresencePreview({
 				</View>
 				{settings.showTimestamp ? (
 					<View>
-						<Text variant="text-xs/medium" color="text-muted">
+						<Text variant="body-xs/medium" color="text-muted">
 							{formatElapsed(settings.timestampStart)}
 							{settings.timestampEnd
 								? ` · ${formatRemaining(settings.timestampEnd)}`

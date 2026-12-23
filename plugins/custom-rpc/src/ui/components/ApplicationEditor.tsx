@@ -84,14 +84,14 @@ export default function ApplicationEditor({
 				/>
 				{status ? (
 					<View style={{ paddingHorizontal: 16, paddingTop: 8 }}>
-						<Text variant="text-sm/medium" color="text-muted">
+						<Text variant="body-sm/medium" color="text-muted">
 							{status}
 						</Text>
 					</View>
 				) : null}
 				{error ? (
 					<View style={{ paddingHorizontal: 16, paddingTop: 8 }}>
-						<Text variant="text-sm/medium" color="text-feedback-critical">
+						<Text variant="body-sm/medium" color="text-feedback-critical">
 							{error}
 						</Text>
 					</View>

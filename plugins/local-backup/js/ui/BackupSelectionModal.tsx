@@ -75,7 +75,7 @@ function BackupSelectionModal({
 		<AlertModal
 			title={mode === 'import' ? 'Import local backup' : 'Export local backup'}
 			content={
-				<Text variant="text-sm/normal">
+				<Text variant="body-sm/normal">
 					{mode === 'import'
 						? `Choose what to restore. ${selectedCount} of ${total} items selected.`
 						: `Choose what to include in the ZIP. Plugin settings may contain private values. ${selectedCount} of ${total} items selected.`}
@@ -85,7 +85,7 @@ function BackupSelectionModal({
 				<View>
 					{mode === 'import' ? (
 						<Card variant="secondary" style={{ padding: 12 }}>
-							<Text variant="text-sm/normal">
+							<Text variant="body-sm/normal">
 								Repositories are enabled temporarily while plugins install.
 								Existing repository enabled states are restored when the import
 								finishes.

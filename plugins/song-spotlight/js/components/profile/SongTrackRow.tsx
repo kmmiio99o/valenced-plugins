@@ -28,7 +28,7 @@ export default function SongTrackRow({
 					<Image source={pauseIcon} style={{ width: 18, height: 18 }} />
 				) : (
 					<Design.Text
-						variant="text-sm/medium"
+						variant="body-sm/medium"
 						color="text-muted"
 						style={{ width: 18, textAlign: 'center' }}
 					>

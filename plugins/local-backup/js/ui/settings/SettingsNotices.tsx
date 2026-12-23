@@ -10,8 +10,8 @@ export function DeveloperModeNotice({
 	const { Button, Card, Text } = Design
 	return (
 		<Card variant="secondary" style={{ padding: 12 }}>
-			<Text variant="text-sm/semibold">Developer Mode is required</Text>
-			<Text variant="text-sm/normal" style={{ marginTop: 6 }}>
+			<Text variant="body-sm/semibold">Developer Mode is required</Text>
+			<Text variant="body-sm/normal" style={{ marginTop: 6 }}>
 				Local Backup uses Valenced’s hidden plugin and repository APIs. Enable
 				Developer Mode in Valenced settings, then check again.
 			</Text>
@@ -37,10 +37,10 @@ export function PortabilityNotes({
 	if (notes.length === 0) return null
 	return (
 		<Card variant="secondary" style={{ padding: 12 }}>
-			<Text variant="text-sm/semibold">{title}</Text>
+			<Text variant="body-sm/semibold">{title}</Text>
 			<Stack spacing={6}>
 				{notes.map((note, index) => (
-					<Text key={`${index}-${note}`} variant="text-sm/normal">
+					<Text key={`${index}-${note}`} variant="body-sm/normal">
 						{note}
 					</Text>
 				))}

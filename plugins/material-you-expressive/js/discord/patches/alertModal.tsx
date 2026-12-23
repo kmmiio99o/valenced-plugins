@@ -204,7 +204,7 @@ function patchAlertContent(
 		!isValidElement<AlertElementProps>(title) ||
 		title.type !== Design.Text ||
 		title.props.accessibilityRole !== 'header' ||
-		title.props.variant !== 'heading-lg/bold' ||
+		title.props.variant !== 'heading-lg/semibold' ||
 		title.props.color !== 'mobile-text-heading-primary'
 	)
 		return

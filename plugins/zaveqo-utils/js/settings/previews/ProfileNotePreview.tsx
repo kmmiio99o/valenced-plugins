@@ -185,14 +185,14 @@ function ProfileNotePreviewContent({ enabled }: { enabled: boolean }) {
 						</View>
 					</View>
 					<View style={{ paddingTop: Tokens.default.space.PX_8 }}>
-						<Text variant="text-lg/semibold">{displayName}</Text>
+						<Text variant="body-lg/semibold">{displayName}</Text>
 						{user?.username ? (
-							<Text variant="text-sm/normal" color="text-muted">
+							<Text variant="body-sm/normal" color="text-muted">
 								{user.username}
 							</Text>
 						) : null}
 						{profile?.pronouns ? (
-							<Text variant="text-sm/normal" color="text-muted">
+							<Text variant="body-sm/normal" color="text-muted">
 								{profile.pronouns}
 							</Text>
 						) : null}
@@ -241,7 +241,7 @@ function ProfileNotePreviewContent({ enabled }: { enabled: boolean }) {
 								}}
 							>
 								<Text
-									variant={index === 0 ? 'text-sm/semibold' : 'text-sm/normal'}
+									variant={index === 0 ? 'body-sm/semibold' : 'body-sm/normal'}
 									color={index === 0 ? 'text-default' : 'text-muted'}
 								>
 									{tab}
@@ -260,19 +260,19 @@ function ProfileNotePreviewContent({ enabled }: { enabled: boolean }) {
 					<View style={{ gap: Tokens.default.space.PX_16, paddingTop: 16 }}>
 						{profile?.bio ? (
 							<View style={{ gap: Tokens.default.space.PX_8 }}>
-								<Text variant="text-sm/semibold">About Me</Text>
-								<Text variant="text-md/normal">{profile.bio}</Text>
+								<Text variant="body-sm/semibold">About Me</Text>
+								<Text variant="body-md/normal">{profile.bio}</Text>
 							</View>
 						) : null}
 						<View>
-							<Text variant="text-sm/semibold">Member Since</Text>
-							<Text variant="text-md/normal" style={{ paddingTop: 4 }}>
+							<Text variant="body-sm/semibold">Member Since</Text>
+							<Text variant="body-md/normal" style={{ paddingTop: 4 }}>
 								{getAccountCreationDate(PROFILE_USER_ID)}
 							</Text>
 						</View>
 					</View>
 					{fetchFailed ? (
-						<Text variant="text-sm/normal" color="text-muted">
+						<Text variant="body-sm/normal" color="text-muted">
 							Profile details couldn’t be loaded.
 						</Text>
 					) : null}

@@ -246,7 +246,7 @@ export default function FeatureSettingsPage({
 				<Page>
 					{showFeaturePreview && (
 						<View style={{ gap: 12, padding: 16 }}>
-							<Text variant="text-sm/semibold" color="text-muted">
+							<Text variant="body-sm/semibold" color="text-muted">
 								Preview
 							</Text>
 							<FeaturePreview

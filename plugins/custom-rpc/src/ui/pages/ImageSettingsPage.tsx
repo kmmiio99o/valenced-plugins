@@ -146,7 +146,7 @@ export default function ImageSettingsPage({
 								/>
 							) : (
 								<View style={styles.previewEmpty}>
-									<DText variant="text-xs/medium" color="text-muted">
+									<DText variant="body-xs/medium" color="text-muted">
 										{isLarge ? 'LARGE' : 'SMALL'}
 									</DText>
 								</View>
@@ -155,7 +155,7 @@ export default function ImageSettingsPage({
 					</Card>
 					{source !== 'none' && !previewUri ? (
 						<DText
-							variant="text-xs/medium"
+							variant="body-xs/medium"
 							color="text-muted"
 							style={{ marginTop: 8 }}
 						>

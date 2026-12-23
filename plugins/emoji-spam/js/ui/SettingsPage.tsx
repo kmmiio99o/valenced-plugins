@@ -63,8 +63,8 @@ export default function SettingsPage({ api }: Props) {
 	return (
 		<ScrollView>
 			<Page>
-				<Text variant="heading-md/bold">Reaction series</Text>
-				<Text variant="text-sm/normal">
+				<Text variant="heading-md/semibold">Reaction series</Text>
+				<Text variant="body-sm/normal">
 					Long-press a message to add each configured reaction in order. Each
 					series supports up to five emojis.
 				</Text>

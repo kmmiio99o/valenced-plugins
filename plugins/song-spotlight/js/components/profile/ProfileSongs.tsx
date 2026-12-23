@@ -113,14 +113,14 @@ export default function ProfileSongs({ userId }: { userId: string }) {
 					>
 						<Design.Stack align="center" spacing={8}>
 							<Design.Text
-								variant="redesign/heading-18/bold"
+								variant="heading-md/semibold"
 								color="mobile-text-heading-primary"
 								style={{ textAlign: 'center' }}
 							>
 								{AUTHORIZATION_HEADING}
 							</Design.Text>
 							<Design.Text
-								variant="text-sm/normal"
+								variant="body-sm/normal"
 								style={{ textAlign: 'center' }}
 							>
 								{viewerId ? AUTHORIZATION_PROMPT : DISCORD_LOGIN_PROMPT}
@@ -161,14 +161,14 @@ export default function ProfileSongs({ userId }: { userId: string }) {
 					>
 						<Design.Stack align="center" spacing={8}>
 							<Design.Text
-								variant="redesign/heading-18/bold"
+								variant="heading-md/semibold"
 								color="mobile-text-heading-primary"
 								style={{ textAlign: 'center' }}
 							>
 								{EMPTY_PROFILE_HEADING}
 							</Design.Text>
 							<Design.Text
-								variant="text-sm/normal"
+								variant="body-sm/normal"
 								style={{ textAlign: 'center' }}
 							>
 								{EMPTY_PROFILE_MESSAGE}

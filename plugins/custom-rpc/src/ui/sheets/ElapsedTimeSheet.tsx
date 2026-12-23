@@ -133,7 +133,7 @@ function ElapsedTimeSheet({ field }: { field: Field }) {
 				<TableRow
 					label={
 						<View style={{ flex: 1, gap: 4, paddingVertical: 4 }}>
-							<Text variant="text-md/semibold">Duration or time</Text>
+							<Text variant="body-md/semibold">Duration or time</Text>
 							<TextInput
 								placeholder="1d 7h 20m 40s  ·  14:30"
 								value={custom}
@@ -148,7 +148,7 @@ function ElapsedTimeSheet({ field }: { field: Field }) {
 									if (live !== null) commit(live)
 								}}
 							/>
-							<Text variant="text-sm/medium" color="text-muted">
+							<Text variant="body-sm/medium" color="text-muted">
 								{error ??
 									(isEnd
 										? 'Total length — the start counts down from it'
@@ -161,12 +161,12 @@ function ElapsedTimeSheet({ field }: { field: Field }) {
 
 			<TableRowGroup>
 				<TableRow
-					label={<Text variant="text-md/semibold">Save</Text>}
+					label={<Text variant="body-md/semibold">Save</Text>}
 					onPress={applyCustom}
 				/>
 				<TableRow
 					label={
-						<Text variant="text-md/medium" color="text-muted">
+						<Text variant="body-md/medium" color="text-muted">
 							{summary}
 						</Text>
 					}

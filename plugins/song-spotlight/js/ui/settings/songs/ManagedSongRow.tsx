@@ -57,11 +57,11 @@ export default function ManagedSongRow({
 						<TableRowAssetIcon name="MusicIcon" />
 					)}
 					<Design.Stack spacing={2} style={{ flex: 1 }}>
-						<Design.Text variant="text-md/semibold" lineClamp={1}>
+						<Design.Text variant="body-md/semibold" lineClamp={1}>
 							{rendered?.label ?? `${song.service} · ${song.type}`}
 						</Design.Text>
 						<Design.Text
-							variant="text-sm/medium"
+							variant="body-sm/medium"
 							color="text-muted"
 							lineClamp={1}
 						>

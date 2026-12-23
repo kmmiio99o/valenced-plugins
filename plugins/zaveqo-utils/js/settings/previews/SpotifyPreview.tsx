@@ -65,7 +65,7 @@ function MenuItem({
 			}}
 		>
 			<IconComponent size="sm" color={iconColor} />
-			<Text variant="text-md/normal">{label}</Text>
+			<Text variant="body-md/normal">{label}</Text>
 		</View>
 	)
 }
@@ -96,7 +96,7 @@ function SpotifyActivityPreview({ enabled }: { enabled: boolean }) {
 					gap: Tokens.default.space.PX_4,
 				}}
 			>
-				<Text variant="text-sm/semibold">Listening to Spotify</Text>
+				<Text variant="body-sm/semibold">Listening to Spotify</Text>
 				<SpotifyIcon size="sm" color={iconColor} />
 			</View>
 			<View
@@ -119,10 +119,10 @@ function SpotifyActivityPreview({ enabled }: { enabled: boolean }) {
 					<SpotifyIcon size="lg" color={iconColor} />
 				</View>
 				<View style={{ flex: 1, minWidth: 0, gap: Tokens.default.space.PX_4 }}>
-					<Text variant="text-md/semibold" numberOfLines={1}>
+					<Text variant="body-md/semibold" numberOfLines={1}>
 						Midnight City
 					</Text>
-					<Text variant="text-sm/medium" color="text-muted" numberOfLines={1}>
+					<Text variant="body-sm/medium" color="text-muted" numberOfLines={1}>
 						M83
 					</Text>
 				</View>
@@ -152,10 +152,10 @@ function SpotifyActivityPreview({ enabled }: { enabled: boolean }) {
 						justifyContent: 'space-between',
 					}}
 				>
-					<Text variant="text-xs/normal" color="text-muted" tabularNumbers>
+					<Text variant="body-xs/normal" color="text-muted" tabularNumbers>
 						2:19
 					</Text>
-					<Text variant="text-xs/normal" color="text-muted" tabularNumbers>
+					<Text variant="body-xs/normal" color="text-muted" tabularNumbers>
 						4:03
 					</Text>
 				</View>
