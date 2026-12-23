@@ -1,17 +1,14 @@
 import { ActionSheetActionCreators } from '@valenced/discord/actions'
 import { Design } from '@valenced/discord/design'
-import { Stores } from '@valenced/discord/flux'
+import { getStore, Stores } from '@valenced/discord/flux'
 import { getModuleWithImportedPath } from '@valenced/discord/utils/modules/finders'
-import { BottomSheet as Gorhom } from '@valenced/externals/gorhom'
 import { useEffect, useState } from 'react'
-import { Image, View } from 'react-native'
+import { Image } from 'react-native'
 import {
 	emojiSrc,
 	openEmojiActionSheet,
 	openUnicodeEmojiActionSheet,
 } from '../utils/openEmojiActionSheet'
-import ExpressionActions from './ExpressionActions'
-import type { EmojiNode } from '../types'
 
 export interface TypingIndicatorEmoji {
 	id?: string | null
@@ -25,6 +22,8 @@ interface EmojiStore {
 	getCustomEmojiById(
 		id: string,
 	): { name?: string; animated?: boolean } | undefined
+	addChangeListener(listener: () => void): void
+	removeChangeListener(listener: () => void): void
 }
 
 interface EmojiSourceData {
@@ -57,13 +56,40 @@ function resolveEmoji(emoji: TypingIndicatorEmoji) {
 }
 
 function findSourceEmoji(source: EmojiSourceData | null, id: string) {
-	return [...(source?.guild?.emojis ?? []), ...(source?.pack?.previewEmojis ?? [])].find(
-		emoji => emoji.id === id,
-	)
+	return [
+		...(source?.guild?.emojis ?? []),
+		...(source?.pack?.previewEmojis ?? []),
+	].find(emoji => emoji.id != null && String(emoji.id) === id)
 }
 
 function useResolvedEmojis(emojis: TypingIndicatorEmoji[]) {
 	const [resolved, setResolved] = useState(() => emojis.map(resolveEmoji))
+
+	useEffect(() => {
+		let active = true
+		let removeListener: (() => void) | undefined
+		const cancel = getStore<EmojiStore>('EmojiStore', store => {
+			const onChange = () => {
+				if (!active) return
+				setResolved(current =>
+					current.map(emoji => {
+						if (!emoji.id || emoji.name) return emoji
+						const stored = store.getCustomEmojiById(emoji.id)
+						return stored?.name ? { ...emoji, ...stored } : emoji
+					}),
+				)
+			}
+			store.addChangeListener(onChange)
+			removeListener = () => store.removeChangeListener(onChange)
+			onChange()
+		})
+
+		return () => {
+			active = false
+			cancel()
+			removeListener?.()
+		}
+	}, [])
 
 	useEffect(() => {
 		let active = true
@@ -110,29 +136,6 @@ function unicodeEmojiName(emoji: TypingIndicatorEmoji) {
 	return UnicodeEmojis?.convertSurrogateToName(emoji.name, false) || undefined
 }
 
-function EmojiActionsSheet({ emoji }: { emoji: EmojiNode }) {
-	const { ActionSheet, BottomSheetTitleHeader, Text } = Design
-	const { BottomSheetScrollView } = Gorhom
-
-	return (
-		<ActionSheet
-			scrollable
-			header={<BottomSheetTitleHeader title={`:${emoji.alt}:`} />}
-		>
-			<BottomSheetScrollView contentContainerStyle={{ paddingHorizontal: 16 }}>
-				<View style={{ alignItems: 'center', gap: 8, paddingVertical: 16 }}>
-					<Image
-						source={{ uri: emoji.src }}
-						style={{ width: 96, height: 96 }}
-					/>
-					<Text variant="text-md/bold">:{emoji.alt}:</Text>
-				</View>
-				<ExpressionActions node={{ kind: 'emoji', emoji }} />
-			</BottomSheetScrollView>
-		</ActionSheet>
-	)
-}
-
 function openEmojiActions(
 	emoji: TypingIndicatorEmoji,
 	reportError: ReportError,
@@ -140,32 +143,24 @@ function openEmojiActions(
 	const { id, animated } = emoji
 	if (!id) return
 	const name = customEmojiName(emoji)
-	if (name && openEmojiActionSheet({ id, name, animated })) return
-
-	if (name) reportError('MessageEmojiActionSheet not found; using local actions.')
-	ActionSheetActionCreators.openLazy(
-		Promise.resolve({
-			default: () => (
-				<EmojiActionsSheet
-					emoji={{
-						id,
-						src: emojiSrc(id, animated),
-						alt: name ?? id,
-						animated,
-					}}
-				/>
-			),
-		}),
-		'expression-utils-typing-emoji-actions',
-		{},
-		'stack',
-	)
+	try {
+		openEmojiActionSheet({ id, name, animated })
+	} catch (error) {
+		reportError(error)
+	}
 }
 
-function openUnicodeEmojiActions(emoji: TypingIndicatorEmoji) {
+function openUnicodeEmojiActions(
+	emoji: TypingIndicatorEmoji,
+	reportError: ReportError,
+) {
 	if (!emoji.name) return
 	const name = unicodeEmojiName(emoji)
-	if (name) openUnicodeEmojiActionSheet(emoji.name, name)
+	try {
+		openUnicodeEmojiActionSheet(emoji.name, name)
+	} catch (error) {
+		reportError(error)
+	}
 }
 
 function EmojiPreview({ emoji }: { emoji: TypingIndicatorEmoji }) {
@@ -217,11 +212,11 @@ function TypingIndicatorEmojis({
 							key={emoji.id ?? emoji.name ?? index}
 							label={name ? `:${name}:` : `Emoji ${emoji.id ?? index + 1}`}
 							icon={<EmojiPreview emoji={emoji} />}
-							disabled={!emoji.id && !name}
+							disabled={!emoji.id && !emoji.name}
 							onPress={() =>
 								emoji.id
 									? openEmojiActions(emoji, reportError)
-									: openUnicodeEmojiActions(emoji)
+									: openUnicodeEmojiActions(emoji, reportError)
 							}
 						/>
 					)

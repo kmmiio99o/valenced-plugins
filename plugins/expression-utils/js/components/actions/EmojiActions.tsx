@@ -97,16 +97,9 @@ export function createEmojiActionRows(emoji: EmojiNode) {
 }
 
 export default function EmojiActions({ emoji }: { emoji: EmojiNode }) {
-	const { Button, Stack } = Design
-	const actions = createEmojiActionHandlers(emoji)
-
 	return (
-		<Stack spacing={8} style={{ marginTop: 16 }}>
-			<Button text="Clone" onPress={actions.clone} />
-			<Button text="Copy markdown" onPress={actions.copyMarkdown} />
-			<Button text="Copy URL" onPress={actions.copyUrl} />
-			<Button text="Download as image" onPress={actions.download} />
-			<Button text="Copy as image" onPress={actions.copyImage} />
-		</Stack>
+		<Design.TableRowGroup hasIcons>
+			{createEmojiActionRows(emoji)}
+		</Design.TableRowGroup>
 	)
 }

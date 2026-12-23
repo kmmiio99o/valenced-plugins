@@ -1,63 +1,97 @@
-import { ActionSheetActionCreators } from '@valenced/discord/actions'
-import { getModuleWithImportedPath } from '@valenced/discord/utils/modules/finders'
+import { lookupModuleWithImportedPath } from '@valenced/discord/utils/modules/finders'
+import { onModuleFinishedImporting } from '@valenced/discord/utils/modules/metro/subscriptions'
+import { getModuleDependencies } from '@valenced/modules/metro'
 import { modules } from '../common'
-import type { ComponentType } from 'react'
 
-type EmojiActionSheetProps = {
-	emojiNode:
-		| { id: string; alt: string; src: string }
-		| { surrogate: string; content: string }
+type EmojiActionSheetNode =
+	| { id: string; alt: string; src: string }
+	| { surrogate: string; content: string }
+
+type ShowEmojiActionSheet = (emojiNode: EmojiActionSheetNode) => void
+
+const EMOJI_ACTION_SHEET_PATH =
+	'modules/messages/native/emoji/showEmojiActionSheet.tsx'
+const EMOJI_ACTION_SHEET_IMPORTERS = new Set([
+	'components_native/chat/contentHandlers.tsx',
+	'modules/emoji_picker/native/components/openEmojiActionSheet.tsx',
+	'modules/markup/MarkupReactRules.native.tsx',
+])
+
+let showEmojiActionSheet: ShowEmojiActionSheet | undefined
+let pendingEmojiAction: EmojiActionSheetNode | undefined
+
+function captureEmojiActionSheet() {
+	const [module] = lookupModuleWithImportedPath<{
+		default: ShowEmojiActionSheet
+	}>(EMOJI_ACTION_SHEET_PATH)
+	if (typeof module?.default !== 'function') return
+	showEmojiActionSheet = module.default
+	if (!pendingEmojiAction) return
+	showEmojiActionSheet(pendingEmojiAction)
+	pendingEmojiAction = undefined
 }
 
-let EmojiActionSheet: ComponentType<EmojiActionSheetProps> | undefined
+function initializeEmojiActionSheetFromDependencies(moduleId: number) {
+	for (const dependencyId of getModuleDependencies(moduleId) ?? []) {
+		__r(dependencyId)
+	}
+	captureEmojiActionSheet()
+}
 
 export function findEmojiActionSheet() {
-	return getModuleWithImportedPath<{
-		default: ComponentType<EmojiActionSheetProps>
-	}>('modules/messages/native/emoji/MessageEmojiActionSheet.tsx', module => {
-		EmojiActionSheet = module.default
+	const cancel = onModuleFinishedImporting((moduleId, path) => {
+		if (path === EMOJI_ACTION_SHEET_PATH) captureEmojiActionSheet()
+		else if (EMOJI_ACTION_SHEET_IMPORTERS.has(path))
+			initializeEmojiActionSheetFromDependencies(moduleId)
 	})
+
+	for (const path of EMOJI_ACTION_SHEET_IMPORTERS) {
+		const [, moduleId] = lookupModuleWithImportedPath(path)
+		if (moduleId !== undefined)
+			initializeEmojiActionSheetFromDependencies(moduleId)
+	}
+
+	return () => {
+		cancel()
+		showEmojiActionSheet = undefined
+		pendingEmojiAction = undefined
+	}
 }
 
 export function emojiSrc(id: string, animated?: boolean, size = 128) {
 	return (
-		modules.avatarUtils?.getEmojiURL({ id, animated: animated ?? false, size }) ??
+		modules.avatarUtils?.getEmojiURL({
+			id,
+			animated: animated ?? false,
+			size,
+		}) ??
 		`https://cdn.discordapp.com/emojis/${id}.webp?size=${size}${animated ? '&animated=true' : ''}`
 	)
 }
 
-/** Returns false when the Discord sheet module has not been found yet. */
+/** Opens Discord's sheet, queuing the request until its native helper initializes. */
 export function openEmojiActionSheet(emoji: {
 	id: string
-	name: string
+	name?: string
 	animated?: boolean
-}): boolean {
-	if (!EmojiActionSheet) return false
-	ActionSheetActionCreators.openLazy(
-		Promise.resolve({ default: EmojiActionSheet }),
-		'expression-utils-reaction-emoji',
-		{
-			emojiNode: {
-				id: emoji.id,
-				alt: emoji.name,
-				src: emojiSrc(emoji.id, emoji.animated),
-			},
-		},
-		'stack',
-	)
-	return true
+}): void {
+	const emojiNode = {
+		id: emoji.id,
+		alt: emoji.name ?? '',
+		src: emojiSrc(emoji.id, emoji.animated),
+	}
+	if (showEmojiActionSheet) showEmojiActionSheet(emojiNode)
+	else pendingEmojiAction = emojiNode
 }
 
 export function openUnicodeEmojiActionSheet(
 	surrogate: string,
-	name: string,
-): boolean {
-	if (!EmojiActionSheet) return false
-	ActionSheetActionCreators.openLazy(
-		Promise.resolve({ default: EmojiActionSheet }),
-		'expression-utils-typing-unicode-emoji',
-		{ emojiNode: { surrogate, content: `:${name}:` } },
-		'stack',
-	)
-	return true
+	name?: string,
+): void {
+	const emojiNode = {
+		surrogate,
+		content: name ? `:${name}:` : surrogate,
+	}
+	if (showEmojiActionSheet) showEmojiActionSheet(emojiNode)
+	else pendingEmojiAction = emojiNode
 }
