@@ -1,6 +1,6 @@
 import { callNativeMethod } from '@valenced/modules/native'
 
-/** Android only: places the image on the clipboard using MediaStore. */
+/** Android only: copies the image through a temporary app-private content URI. */
 export function copyImage(url: string, fileName: string) {
 	return callNativeMethod('dev.kmmiio99o.expression-utils.copyImage', [
 		url,

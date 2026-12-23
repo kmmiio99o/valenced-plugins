@@ -21,7 +21,6 @@ val expressionUtils = plugin {
 		registerNativeAsyncMethod("${manifest.id}.copyImage") { args ->
 			val (url, fileName) = args.toImageArgs()
 			val activity = awaitAppActivity()
-			storagePermission.ensureGranted(activity)
 			val image = withContext(Dispatchers.IO) {
 				copyImageToClipboard(activity, url, fileName)
 			}
