@@ -6,7 +6,11 @@ export interface Feature {
 	title: string
 	description: string
 	icon: string
-	preview?: 'youbar' | 'profile' | 'spotify'
+	preview?:
+		| 'youbar'
+		| 'profile'
+		| 'spotify'
+		| 'command-popout'
 	settings: {
 		key: keyof Settings
 		title: string
@@ -105,6 +109,29 @@ export const FEATURES: Feature[] = [
 				description: 'Add a + menu shortcut for the current album link.',
 				icon: 'ImageIcon',
 				group: 'spotify-send-options',
+			},
+		],
+	},
+	{
+		id: 'command-popout',
+		route: 'dev.zaveqo.zaveqo-utils.command-popout',
+		title: 'Command popout',
+		description:
+			'Copy the mention or ID of a slash command from its executed-command popout.',
+		icon: 'ChatIcon',
+		preview: 'command-popout',
+		settings: [
+			{
+				key: 'commandPopoutCopyMention',
+				title: 'Copy command mention',
+				description: 'Add a button to copy the slash command mention.',
+				icon: 'LinkIcon',
+			},
+			{
+				key: 'commandPopoutCopyId',
+				title: 'Copy command ID',
+				description: 'Add a button to copy the slash command ID.',
+				icon: 'IdIcon',
 			},
 		],
 	},

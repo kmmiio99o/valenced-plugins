@@ -4,7 +4,7 @@
 	"name": "ZaveqoUtils",
 	"description": "Small quality-of-life improvements for Discord's mobile app.",
 	"author": "zaveqo <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://zaveqo.zip \"Website\") (https://github.com/kmmiio99o \"GitHub\")",
-	"version": "1.1.1",
+	"version": "1.2.0",
 	"icon": "SparklesIcon",
 	"dependencies": {
 		"valenced.api": {

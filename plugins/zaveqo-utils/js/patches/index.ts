@@ -1,3 +1,4 @@
+import { patchCommandPopout } from './commandPopout'
 import { patchGuildsBar } from './guildsBar'
 import { patchReadAllGuildsBarButton } from './readAllGuildsBar'
 import { patchSpotifyTools } from './spotify'
@@ -17,6 +18,16 @@ export function patchZaveqoUtils(
 			readAllPluginStatus === true && settings.moveReadAllToYouBar,
 	}
 
+	if (settings.commandPopoutCopyMention || settings.commandPopoutCopyId)
+		cleanups.push(
+			patchCommandPopout(
+				{
+					copyMention: settings.commandPopoutCopyMention,
+					copyId: settings.commandPopoutCopyId,
+				},
+				reportError,
+			),
+		)
 	if (
 		activeSettings.youBarSettingsShortcut ||
 		activeSettings.moveDmsToYouBar ||

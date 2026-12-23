@@ -20,6 +20,8 @@ export interface Settings {
 	spotifySendInvite: boolean
 	spotifySendSongLink: boolean
 	spotifySendAlbumLink: boolean
+	commandPopoutCopyMention: boolean
+	commandPopoutCopyId: boolean
 }
 
 export const DefaultSettings: Settings = {
@@ -32,4 +34,6 @@ export const DefaultSettings: Settings = {
 	spotifySendInvite: false,
 	spotifySendSongLink: false,
 	spotifySendAlbumLink: false,
+	commandPopoutCopyMention: false,
+	commandPopoutCopyId: false,
 }

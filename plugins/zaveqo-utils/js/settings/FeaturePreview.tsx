@@ -1,3 +1,4 @@
+import CommandPopoutPreview from './previews/CommandPopoutPreview'
 import ProfileNotePreview from './previews/ProfileNotePreview'
 import SpotifyPreview from './previews/SpotifyPreview'
 import YouBarPreview from './previews/YouBarPreview'
@@ -19,5 +20,7 @@ export default function FeaturePreview({
 		<ProfileNotePreview enabled={settings.hideUserProfileNote} />
 	) : feature.preview === 'spotify' ? (
 		<SpotifyPreview settings={settings} preview={settingPreview} />
+	) : feature.preview === 'command-popout' ? (
+		<CommandPopoutPreview settings={settings} />
 	) : null
 }
