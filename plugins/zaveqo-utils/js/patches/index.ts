@@ -1,4 +1,5 @@
 import { patchCommandPopout } from './commandPopout'
+import { patchFavoriteAnything } from './favoriteAnything'
 import { patchGuildsBar } from './guildsBar'
 import { patchReadAllGuildsBarButton } from './readAllGuildsBar'
 import { patchSpotifyTools } from './spotify'
@@ -32,6 +33,8 @@ export function patchZaveqoUtils(
 
 	if (settings.editUploadFilename)
 		cleanups.push(patchUploadFilename(reportError))
+	if (settings.favoriteAnything)
+		cleanups.push(patchFavoriteAnything(reportError))
 
 	if (
 		activeSettings.youBarSettingsShortcut ||

@@ -1,4 +1,5 @@
 import CommandPopoutPreview from './previews/CommandPopoutPreview'
+import FavoriteAnythingPreview from './previews/FavoriteAnythingPreview'
 import ProfileNotePreview from './previews/ProfileNotePreview'
 import SpotifyPreview from './previews/SpotifyPreview'
 import UploadFilenamePreview from './previews/UploadFilenamePreview'
@@ -25,5 +26,7 @@ export default function FeaturePreview({
 		<CommandPopoutPreview settings={settings} />
 	) : feature.preview === 'upload-filename' ? (
 		<UploadFilenamePreview settings={settings} />
+	) : feature.preview === 'favorite-anything' ? (
+		<FavoriteAnythingPreview enabled={settings.favoriteAnything} />
 	) : null
 }

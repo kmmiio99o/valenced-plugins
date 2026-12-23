@@ -23,6 +23,7 @@ export interface Settings {
 	commandPopoutCopyMention: boolean
 	commandPopoutCopyId: boolean
 	editUploadFilename: boolean
+	favoriteAnything: boolean
 }
 
 export const DefaultSettings: Settings = {
@@ -38,4 +39,5 @@ export const DefaultSettings: Settings = {
 	commandPopoutCopyMention: false,
 	commandPopoutCopyId: false,
 	editUploadFilename: false,
+	favoriteAnything: false,
 }

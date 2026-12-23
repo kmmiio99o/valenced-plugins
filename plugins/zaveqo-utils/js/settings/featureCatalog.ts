@@ -12,6 +12,7 @@ export interface Feature {
 		| 'spotify'
 		| 'command-popout'
 		| 'upload-filename'
+		| 'favorite-anything'
 	settings: {
 		key: keyof Settings
 		title: string
@@ -150,6 +151,24 @@ export const FEATURES: Feature[] = [
 				description:
 					'Show an edit button beside each pending attachment in the composer.',
 				icon: 'PencilIcon',
+			},
+		],
+	},
+	{
+		id: 'favorite-anything',
+		route: 'dev.zaveqo.zaveqo-utils.favorite-anything',
+		title: 'Favorite anything',
+		description:
+			'Add favorites for the image and video types Discord can display.',
+		icon: 'StarIcon',
+		preview: 'favorite-anything',
+		settings: [
+			{
+				key: 'favoriteAnything',
+				title: 'Enable Favorite Anything',
+				description:
+					'Add favorites for the image and video types Discord can display in chat.',
+				icon: 'StarIcon',
 			},
 		],
 	},
