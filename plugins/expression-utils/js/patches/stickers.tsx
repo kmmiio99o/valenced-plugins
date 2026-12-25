@@ -91,13 +91,7 @@ export function installStickerPatches(
 					patchFunction(module, 'default', (args, result) => {
 						const stickerUrl = (args[0] as StickerOptionsProps | undefined)
 							?.stickerUrl
-						if (
-							typeof stickerUrl !== 'string' ||
-							!activeSticker ||
-							stickerUrl !==
-								modules.stickerUtils?.getStickerAssetUrl(activeSticker)
-						)
-							return result
+						if (typeof stickerUrl !== 'string' || !activeSticker) return result
 
 						const rows = createStickerActionRows(activeSticker)
 						if (
@@ -137,6 +131,9 @@ export function installStickerPatches(
 							grid.props.onLongPressStickerDetail = (
 								renderableSticker: unknown,
 							) => {
+								activeSticker = nodeForSticker(
+									renderableSticker as StickerDetailProps['renderableSticker'],
+								)
 								modules.stickerDetailSheet!.showStickerDetailActionSheet({
 									renderableSticker,
 									channel,
