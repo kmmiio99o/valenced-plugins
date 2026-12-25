@@ -11,6 +11,9 @@
 		"valenced.api": {
 			"version": ">=1 <2"
 		},
+		"dev.zaveqo.toast-api": {
+			"version": ">=1 <2"
+		},
 		"discord": {
 			"version": "*"
 		}

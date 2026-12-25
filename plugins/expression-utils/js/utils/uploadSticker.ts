@@ -2,7 +2,7 @@ import { modules } from '../common'
 import { StickerFormat } from '../types'
 import { getExpressionAsset } from './expressionAsset'
 import { deleteStagedStickerImage, stageStickerImage } from './stickerImage'
-import { showToast } from './toasts'
+import { showToast, UPLOAD_TOAST_KEY, uploadSpinner } from './toasts'
 import type { StickerNode } from '../types'
 
 function uploadError(error: unknown) {
@@ -33,7 +33,11 @@ export async function uploadSticker(
 	}
 
 	let staged: Awaited<ReturnType<typeof stageStickerImage>> | undefined
-	showToast('EXPRESSION_UTILS_STICKER_PREPARING', 'Preparing sticker...')
+	showToast(UPLOAD_TOAST_KEY, 'Preparing sticker', 'default', {
+		duration: 0,
+		icon: uploadSpinner,
+		subtitle: 'Downloading and preparing the sticker image.',
+	})
 	try {
 		const asset = getExpressionAsset(sticker)
 		if (
@@ -48,7 +52,11 @@ export async function uploadSticker(
 			`sticker-${sticker.id}.${asset.extension}`,
 			asset.mimeType,
 		)
-		showToast('EXPRESSION_UTILS_STICKER_UPLOADING', 'Uploading sticker...')
+		showToast(UPLOAD_TOAST_KEY, 'Uploading sticker', 'default', {
+			duration: 0,
+			icon: uploadSpinner,
+			subtitle: `Adding "${name.trim() || sticker.name}" to this server.`,
+		})
 		await actions.createGuildSticker({
 			guildId,
 			name: name.trim() || sticker.name,
@@ -59,26 +67,28 @@ export async function uploadSticker(
 			platform: 'mobile',
 			originalMd5: null,
 		})
-		showToast(
-			'EXPRESSION_UTILS_STICKER_SUCCESS',
-			`Cloned sticker "${name.trim() || sticker.name}" successfully.`,
-			'success',
-		)
+		showToast(UPLOAD_TOAST_KEY, 'Sticker cloned', 'success', {
+			duration: 3000,
+			subtitle: `"${name.trim() || sticker.name}" is ready on the server.`,
+		})
 	} catch (error) {
-		showToast(
-			'EXPRESSION_UTILS_STICKER_ERROR',
-			`Sticker clone failed: ${uploadError(error)}`,
-			'critical',
-		)
+		showToast(UPLOAD_TOAST_KEY, 'Sticker clone failed', 'critical', {
+			duration: 3000,
+			subtitle: uploadError(error).slice(0, 300),
+		})
 	} finally {
 		if (staged) {
 			try {
 				await deleteStagedStickerImage(staged)
 			} catch (error) {
 				showToast(
-					'EXPRESSION_UTILS_UPLOAD_STICKER_CLEANUP',
-					`Could not remove the temporary sticker file: ${uploadError(error)}`,
+					UPLOAD_TOAST_KEY,
+					'Temporary sticker cleanup failed',
 					'critical',
+					{
+						duration: 3000,
+						subtitle: uploadError(error).slice(0, 300),
+					},
 				)
 			}
 		}

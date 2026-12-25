@@ -1,4 +1,7 @@
-import { lookupModuleWithImportedPath } from '@valenced/discord/utils/modules/finders'
+import {
+	getModuleWithImportedPath,
+	lookupModuleWithImportedPath,
+} from '@valenced/discord/utils/modules/finders'
 import { getModules, lookupModule } from '@valenced/modules/finders'
 import { withDependencies, withProps } from '@valenced/modules/finders/filters'
 import { getModuleDependencies } from '@valenced/modules/metro'
@@ -157,14 +160,13 @@ export function findExpressionModules() {
 		getModules(withProps<AvatarUtils>('getEmojiURL'), value => {
 			modules.avatarUtils = value
 		}),
-		getModules(
-			withProps<{ getStickerById(id: string): Partial<StickerNode> }>(
-				'getStickerById',
-			),
-			value => {
-				modules.stickerStore = value
-			},
-		),
+		getModuleWithImportedPath<{
+			default: {
+				getStickerById(id: string): Partial<StickerNode> | undefined
+			}
+		}>('modules/stickers/StickersStore.tsx', ({ default: stickerStore }) => {
+			modules.stickerStore = stickerStore
+		}),
 		getModules(
 			withProps<FileManagerUtils>('writeFile', 'removeFile', 'clearFolder'),
 			value => {
