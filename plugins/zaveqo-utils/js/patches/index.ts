@@ -1,6 +1,7 @@
 import { patchCommandPopout } from './commandPopout'
 import { patchFavoriteAnything } from './favoriteAnything'
 import { patchGuildsBar } from './guildsBar'
+import { patchMp4ToGif } from './mp4ToGif'
 import { patchReadAllGuildsBarButton } from './readAllGuildsBar'
 import { patchSpotifyTools } from './spotify'
 import { patchUploadFilename } from './uploadFilename'
@@ -35,6 +36,8 @@ export function patchZaveqoUtils(
 		cleanups.push(patchUploadFilename(reportError))
 	if (settings.favoriteAnything)
 		cleanups.push(patchFavoriteAnything(reportError))
+	if (settings.mp4ToGifEnabled)
+		cleanups.push(patchMp4ToGif(settings.mp4ToGifConfig))
 
 	if (
 		activeSettings.youBarSettingsShortcut ||

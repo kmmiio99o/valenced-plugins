@@ -12,10 +12,11 @@ import {
 import { Pressable, ScrollView, View } from 'react-native'
 import { useFavoritesGuildVisibility } from '../utils/useFavoritesGuildVisibility'
 import FeaturePreview from './FeaturePreview'
-import { DefaultSettings, getReadAllNotificationsPluginStatus } from './types'
+import { Mp4ToGifSettings } from './previews/Mp4ToGifPreview'
+import { getReadAllNotificationsPluginStatus, normalizeSettings } from './types'
 import type { PluginApi } from '@valenced/plugins/types'
 import type { Feature } from './featureCatalog'
-import type { Settings } from './types'
+import type { Mp4ToGifConfig, Settings } from './types'
 
 type BlockedSetting = 'favorites' | 'read-all' | 'read-all-dms'
 
@@ -168,7 +169,7 @@ export default function FeatureSettingsPage({
 		getReadAllNotificationsPluginStatus(api.unscoped.hidden) === true
 	const developerModeEnabled = api.unscoped.hidden !== undefined
 	const favoritesGuildVisible = useFavoritesGuildVisibility()
-	const settings = { ...DefaultSettings, ...api.jsonStorage.use() }
+	const settings = normalizeSettings(api.jsonStorage.use())
 	const [previewSettings, setPreviewSettings] = useState(settings)
 	const visibleSettings = feature.settings
 	const settingSections: {
@@ -215,7 +216,10 @@ export default function FeatureSettingsPage({
 	const settingDisabled = (setting: Feature['settings'][number]) =>
 		disabledTooltip(setting) !== undefined
 
-	const updateFeature = async (setting: keyof Settings, value: boolean) => {
+	const updateFeature = async (
+		setting: Feature['settings'][number]['key'],
+		value: boolean,
+	) => {
 		const previousValue = previewSettings[setting]
 		setPreviewSettings(current => ({
 			...current,
@@ -232,6 +236,20 @@ export default function FeatureSettingsPage({
 			api.plugin.reportError(error)
 		}
 	}
+	const updateMp4ToGifConfig = async (config: Mp4ToGifConfig) => {
+		const previous = previewSettings.mp4ToGifConfig
+		setPreviewSettings(current => ({ ...current, mp4ToGifConfig: config }))
+		try {
+			await api.jsonStorage.set({ mp4ToGifConfig: config })
+			api.plugin.requireReload()
+		} catch (error) {
+			setPreviewSettings(current => ({
+				...current,
+				mp4ToGifConfig: previous,
+			}))
+			api.plugin.reportError(error)
+		}
+	}
 	const effectivePreviewSettings = {
 		...previewSettings,
 		moveFavoritesToYouBar:
@@ -239,64 +257,68 @@ export default function FeatureSettingsPage({
 		moveReadAllToYouBar:
 			readAllPluginInstalled && previewSettings.moveReadAllToYouBar,
 	}
+	const featurePreview = showFeaturePreview ? (
+		<View style={{ gap: 12, padding: 16 }}>
+			<Text variant="body-sm/semibold" color="text-muted">
+				Preview
+			</Text>
+			<FeaturePreview feature={feature} settings={effectivePreviewSettings} />
+		</View>
+	) : null
+	const featureSettings = hasSettingPreviews ? (
+		<View style={{ gap: 8 }}>
+			{settingSections.map(section => (
+				<Fragment key={section.key}>
+					{section.preview ? (
+						<FeaturePreview
+							feature={feature}
+							settingPreview={section.preview}
+							settings={effectivePreviewSettings}
+						/>
+					) : null}
+					<TableRowGroup>
+						{section.settings.map(setting => (
+							<FeatureSettingRow
+								key={setting.key}
+								value={previewSettings[setting.key]}
+								disabled={settingDisabled(setting)}
+								setting={setting}
+								disabledTooltip={disabledTooltip(setting)}
+								onValueChange={value => updateFeature(setting.key, value)}
+							/>
+						))}
+					</TableRowGroup>
+				</Fragment>
+			))}
+		</View>
+	) : feature.preview === 'mp4-to-gif' ? (
+		<Mp4ToGifSettings
+			enabled={previewSettings.mp4ToGifEnabled}
+			config={previewSettings.mp4ToGifConfig}
+			onEnabledChange={value => updateFeature('mp4ToGifEnabled', value)}
+			onConfigChange={updateMp4ToGifConfig}
+		/>
+	) : (
+		<TableRowGroup title="Feature settings">
+			{visibleSettings.map(setting => (
+				<FeatureSettingRow
+					key={setting.key}
+					value={previewSettings[setting.key]}
+					disabled={settingDisabled(setting)}
+					setting={setting}
+					disabledTooltip={disabledTooltip(setting)}
+					onValueChange={value => updateFeature(setting.key, value)}
+				/>
+			))}
+		</TableRowGroup>
+	)
 
 	return (
 		<SettingsTooltipProvider>
 			<SettingsTooltipScrollView>
 				<Page>
-					{showFeaturePreview && (
-						<View style={{ gap: 12, padding: 16 }}>
-							<Text variant="body-sm/semibold" color="text-muted">
-								Preview
-							</Text>
-							<FeaturePreview
-								feature={feature}
-								settings={effectivePreviewSettings}
-							/>
-						</View>
-					)}
-					{hasSettingPreviews ? (
-						<View style={{ gap: 8 }}>
-							{settingSections.map(section => (
-								<Fragment key={section.key}>
-									{section.preview ? (
-										<FeaturePreview
-											feature={feature}
-											settingPreview={section.preview}
-											settings={effectivePreviewSettings}
-										/>
-									) : null}
-									<TableRowGroup>
-										{section.settings.map(setting => (
-											<FeatureSettingRow
-												key={setting.key}
-												value={previewSettings[setting.key]}
-												disabled={settingDisabled(setting)}
-												setting={setting}
-												disabledTooltip={disabledTooltip(setting)}
-												onValueChange={value =>
-													updateFeature(setting.key, value)
-												}
-											/>
-										))}
-									</TableRowGroup>
-								</Fragment>
-							))}
-						</View>
-					) : (
-						<TableRowGroup title="Feature settings">
-							{visibleSettings.map(setting => (
-								<FeatureSettingRow
-									key={setting.key}
-									value={previewSettings[setting.key]}
-									disabled={settingDisabled(setting)}
-									setting={setting}
-									disabledTooltip={disabledTooltip(setting)}
-									onValueChange={value => updateFeature(setting.key, value)}
-								/>
-							))}
-						</TableRowGroup>
-					)}
+					{featurePreview}
+					{featureSettings}
 				</Page>
 			</SettingsTooltipScrollView>
 		</SettingsTooltipProvider>

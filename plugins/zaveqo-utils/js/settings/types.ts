@@ -24,6 +24,17 @@ export interface Settings {
 	commandPopoutCopyId: boolean
 	editUploadFilename: boolean
 	favoriteAnything: boolean
+	mp4ToGifEnabled: boolean
+	mp4ToGifConfig: Mp4ToGifConfig
+}
+
+export interface Mp4ToGifConfig {
+	preset: 'compact' | 'balanced' | 'smooth' | 'high-quality'
+	advanced: boolean
+	fps: number
+	maxSide: number
+	maxDurationSeconds: number
+	maxFileSizeMb: number
 }
 
 export const DefaultSettings: Settings = {
@@ -40,4 +51,26 @@ export const DefaultSettings: Settings = {
 	commandPopoutCopyId: false,
 	editUploadFilename: false,
 	favoriteAnything: false,
+	mp4ToGifEnabled: false,
+	mp4ToGifConfig: {
+		preset: 'balanced',
+		advanced: false,
+		fps: 12,
+		maxSide: 360,
+		maxDurationSeconds: 8,
+		maxFileSizeMb: 8,
+	},
+}
+
+export function normalizeSettings(
+	settings: Partial<Settings> | undefined,
+): Settings {
+	return {
+		...DefaultSettings,
+		...settings,
+		mp4ToGifConfig: {
+			...DefaultSettings.mp4ToGifConfig,
+			...settings?.mp4ToGifConfig,
+		},
+	}
 }

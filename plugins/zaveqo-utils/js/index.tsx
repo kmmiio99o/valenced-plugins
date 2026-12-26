@@ -5,6 +5,7 @@ import { registerSettingsRoutes } from './settings/routes'
 import {
 	DefaultSettings,
 	getReadAllNotificationsPluginStatus,
+	normalizeSettings,
 } from './settings/types'
 import type { Settings } from './settings/types'
 
@@ -19,7 +20,7 @@ export default plugin<{ jsonStorage: Settings }>({
 		configureToastApi(api.toasts)
 		cleanup(
 			patchZaveqoUtils(
-				{ ...DefaultSettings, ...jsonStorage.cache },
+				normalizeSettings(jsonStorage.cache),
 				error => self.reportError(error),
 				readAllPluginStatus,
 			),

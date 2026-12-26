@@ -1,5 +1,9 @@
 import type { Settings } from './types'
 
+type BooleanSettingKey = {
+	[Key in keyof Settings]: Settings[Key] extends boolean ? Key : never
+}[keyof Settings]
+
 export interface Feature {
 	id: string
 	route: string
@@ -13,8 +17,9 @@ export interface Feature {
 		| 'command-popout'
 		| 'upload-filename'
 		| 'favorite-anything'
+		| 'mp4-to-gif'
 	settings: {
-		key: keyof Settings
+		key: BooleanSettingKey
 		title: string
 		description: string
 		icon: string
@@ -169,6 +174,22 @@ export const FEATURES: Feature[] = [
 				description:
 					'Add favorites for the image and video types Discord can display in chat.',
 				icon: 'StarIcon',
+			},
+		],
+	},
+	{
+		id: 'mp4-to-gif',
+		route: 'dev.zaveqo.zaveqo-utils.mp4-to-gif',
+		title: 'MP4 to GIF',
+		description: 'Convert a pending MP4 attachment to a compact GIF.',
+		icon: 'ImageIcon',
+		preview: 'mp4-to-gif',
+		settings: [
+			{
+				key: 'mp4ToGifEnabled',
+				title: 'Enable MP4 to GIF',
+				description: 'Add a conversion button to pending MP4 attachments.',
+				icon: 'ImageIcon',
 			},
 		],
 	},

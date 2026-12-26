@@ -1,5 +1,6 @@
 import CommandPopoutPreview from './previews/CommandPopoutPreview'
 import FavoriteAnythingPreview from './previews/FavoriteAnythingPreview'
+import Mp4ToGifPreview from './previews/Mp4ToGifPreview'
 import ProfileNotePreview from './previews/ProfileNotePreview'
 import SpotifyPreview from './previews/SpotifyPreview'
 import UploadFilenamePreview from './previews/UploadFilenamePreview'
@@ -28,5 +29,7 @@ export default function FeaturePreview({
 		<UploadFilenamePreview settings={settings} />
 	) : feature.preview === 'favorite-anything' ? (
 		<FavoriteAnythingPreview enabled={settings.favoriteAnything} />
+	) : feature.preview === 'mp4-to-gif' ? (
+		<Mp4ToGifPreview settings={settings} />
 	) : null
 }

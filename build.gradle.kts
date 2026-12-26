@@ -212,7 +212,10 @@ configure(subprojects.filter { project -> pluginRoots.any { project.path.startsW
         inputs.files(classDirs).withPropertyName("classDirs").optional()
 
         // Java resources are packaged as-is, so the plugin can read them through its class loader.
-        val resources = fileTree("src/main/resources")
+        val resources = files(
+            fileTree("src/main/resources"),
+            fileTree(layout.buildDirectory.dir("generated/plugin-resources")),
+        ).asFileTree
         inputs.files(resources).withPropertyName("resources").optional()
 
         val outJar = layout.buildDirectory.file("outputs/plugin/plugin.jar")
