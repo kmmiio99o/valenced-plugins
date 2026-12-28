@@ -5,8 +5,10 @@ import { View } from 'react-native'
 import { findComponent } from '../../patches/componentFinder'
 import { MovedGuildButton } from '../../patches/movedGuildButton'
 import { SettingsShortcutButton } from '../../patches/settingsShortcut'
+import { SHRUNK_CONDENSED_REASON } from '../../patches/youBar'
 import { useProfileUser } from '../ProfileHeader'
 import type { ComponentType } from 'react'
+import type { AvatarSizesModule } from '../../patches/youBar'
 import type { ProfileUser } from '../ProfileHeader'
 import type { Settings } from '../types'
 
@@ -82,6 +84,7 @@ export default function YouBarPreview({ settings }: { settings: Settings }) {
 	const [barWidth, setBarWidth] = useState(0)
 	const [barHeight, setBarHeight] = useState<number>()
 	const [avatarSize, setAvatarSize] = useState<number>()
+	const [condensedAvatarSize, setCondensedAvatarSize] = useState<number>()
 	const [hasNameplate, setHasNameplate] = useState(false)
 	const [YouBarBackground, setYouBarBackground] = useState<ComponentType<any>>()
 	const [Nameplate, setNameplate] = useState<ComponentType<any>>()
@@ -126,6 +129,14 @@ export default function YouBarPreview({ settings }: { settings: Settings }) {
 				'modules/collectibles/nameplates/native/Nameplate.tsx',
 				module => setNameplate(() => module.default),
 			)
+		const cancelAvatarSizesLookup =
+			getModuleWithImportedPath<AvatarSizesModule>(
+				'design/void/native.tsx',
+				module =>
+					setCondensedAvatarSize(
+						module.AVATAR_SIZE_MAP[module.AvatarSizes.NORMAL],
+					),
+			)
 
 		return () => {
 			cancelBackgroundLookup()
@@ -135,8 +146,13 @@ export default function YouBarPreview({ settings }: { settings: Settings }) {
 			cancelNameplateHookLookup()
 			cancelUseTokenLookup()
 			cancelNameplateLookup()
+			cancelAvatarSizesLookup()
 		}
 	}, [])
+
+	const shrunk = settings.shrinkYouBarAvatar
+	const shrunkAvatarSize =
+		shrunk && condensedAvatarSize ? condensedAvatarSize : undefined
 
 	return (
 		<View pointerEvents="none">
@@ -153,8 +169,9 @@ export default function YouBarPreview({ settings }: { settings: Settings }) {
 						<YouBarBackground
 							hasNameplate={hasNameplate}
 							barWidth={barWidth}
-							condensedReason={null}
-							avatarSize={avatarSize}
+							condensedReason={shrunk ? SHRUNK_CONDENSED_REASON : null}
+							avatarSize={shrunkAvatarSize ?? avatarSize}
+							suppressZaveqoShrink
 						/>
 					) : null}
 					{user &&
@@ -163,7 +180,7 @@ export default function YouBarPreview({ settings }: { settings: Settings }) {
 					barWidth > 0 &&
 					avatarSize ? (
 						<YouBarNameplatePreview
-							avatarSize={avatarSize}
+							avatarSize={shrunkAvatarSize ?? avatarSize}
 							barWidth={barWidth}
 							Nameplate={Nameplate}
 							onNameplateChange={setHasNameplate}
@@ -181,6 +198,7 @@ export default function YouBarPreview({ settings }: { settings: Settings }) {
 							left: 0,
 							flexDirection: 'row',
 							alignItems: 'center',
+							paddingHorizontal: Tokens.default.space.PX_12,
 						}}
 					>
 						<View
@@ -191,7 +209,11 @@ export default function YouBarPreview({ settings }: { settings: Settings }) {
 							}}
 						>
 							{YouBarUser ? (
-								<YouBarUser isCondensed={false} onAvatarPress={() => {}} />
+								<YouBarUser
+									isCondensed={shrunk}
+									onAvatarPress={() => {}}
+									suppressZaveqoShrink
+								/>
 							) : null}
 						</View>
 						<View

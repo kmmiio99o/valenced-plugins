@@ -12,6 +12,7 @@ export function getReadAllNotificationsPluginStatus(
 
 export interface Settings {
 	youBarSettingsShortcut: boolean
+	shrinkYouBarAvatar: boolean
 	moveDmsToYouBar: boolean
 	moveFavoritesToYouBar: boolean
 	moveReadAllToYouBar: boolean
@@ -39,6 +40,7 @@ export interface Mp4ToGifConfig {
 
 export const DefaultSettings: Settings = {
 	youBarSettingsShortcut: false,
+	shrinkYouBarAvatar: false,
 	moveDmsToYouBar: false,
 	moveFavoritesToYouBar: false,
 	moveReadAllToYouBar: false,

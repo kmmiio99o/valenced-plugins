@@ -6,7 +6,7 @@ import { patchReadAllGuildsBarButton } from './readAllGuildsBar'
 import { patchSpotifyTools } from './spotify'
 import { patchUploadFilename } from './uploadFilename'
 import { patchUserProfileNote } from './userProfileNote'
-import { patchYouBar } from './youBar'
+import { patchQuestDockDefaultOffset, patchYouBar } from './youBar'
 import type { Settings } from '../settings/types'
 
 export function patchZaveqoUtils(
@@ -20,6 +20,10 @@ export function patchZaveqoUtils(
 		moveReadAllToYouBar:
 			readAllPluginStatus === true && settings.moveReadAllToYouBar,
 	}
+
+	// Condensed YouBar backgrounds read the quest dock context default outside
+	// its provider, where the fake shared value throws.
+	cleanups.push(patchQuestDockDefaultOffset(reportError))
 
 	if (settings.commandPopoutCopyMention || settings.commandPopoutCopyId)
 		cleanups.push(
@@ -42,7 +46,8 @@ export function patchZaveqoUtils(
 	if (
 		activeSettings.youBarSettingsShortcut ||
 		activeSettings.moveDmsToYouBar ||
-		activeSettings.moveFavoritesToYouBar
+		activeSettings.moveFavoritesToYouBar ||
+		activeSettings.shrinkYouBarAvatar
 	)
 		cleanups.push(patchYouBar(activeSettings, reportError))
 	if (activeSettings.moveDmsToYouBar || activeSettings.moveFavoritesToYouBar)

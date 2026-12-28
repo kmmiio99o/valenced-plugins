@@ -44,6 +44,13 @@ export const FEATURES: Feature[] = [
 				icon: 'SettingsIcon',
 			},
 			{
+				key: 'shrinkYouBarAvatar',
+				title: 'Shrink avatar pill',
+				description:
+					'Use the smaller inline avatar instead of the large protruding one.',
+				icon: 'UserCircleIcon',
+			},
+			{
 				key: 'moveFavoritesToYouBar',
 				title: 'Move Favorites to YouBar',
 				description: 'Move Favorites from the GuildsBar to the YouBar.',

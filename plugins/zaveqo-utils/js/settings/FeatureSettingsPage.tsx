@@ -258,7 +258,7 @@ export default function FeatureSettingsPage({
 			readAllPluginInstalled && previewSettings.moveReadAllToYouBar,
 	}
 	const featurePreview = showFeaturePreview ? (
-		<View style={{ gap: 12, padding: 16 }}>
+		<View style={{ gap: 12, paddingVertical: 16, paddingHorizontal: 8 }}>
 			<Text variant="body-sm/semibold" color="text-muted">
 				Preview
 			</Text>
