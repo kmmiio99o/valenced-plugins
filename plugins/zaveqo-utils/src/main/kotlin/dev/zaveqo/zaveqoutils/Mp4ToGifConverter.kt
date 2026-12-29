@@ -19,9 +19,6 @@ internal object Mp4ToGifConverter {
 		require(sourceUri.scheme == "content" || sourceUri.scheme == "file") {
 			"Choose a video stored on this device"
 		}
-		require(sourceName.endsWith(".mp4", ignoreCase = true)) {
-			"Only MP4 videos can be converted"
-		}
 
 		val outputDirectory = File(context.cacheDir, "zaveqo-utils/mp4-to-gif")
 		check(outputDirectory.isDirectory || outputDirectory.mkdirs()) {

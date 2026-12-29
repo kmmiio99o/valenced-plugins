@@ -8,7 +8,7 @@ import { useState } from 'react'
 import { ActivityIndicator, Alert, View } from 'react-native'
 import { convertMp4ToGif } from '../native'
 import { findComponent } from './componentFinder'
-import type { ComponentType, ReactElement, ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import type { Mp4ToGifConfig } from '../settings/types'
 
 interface UploadItem {
@@ -74,25 +74,64 @@ function errorMessage(error: unknown): string {
 	return 'The video could not be converted. Try a shorter clip or a smaller preset.'
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+	return typeof value === 'object' && value !== null
+}
+
+function isUpload(value: unknown): value is Upload {
+	return isRecord(value) && typeof value.id === 'string' && isRecord(value.item)
+}
+
+function isUploadTileProps(
+	value: unknown,
+): value is UploadTileProps & { channelId: string; upload: Upload } {
+	return (
+		isRecord(value) &&
+		typeof value.channelId === 'string' &&
+		isUpload(value.upload)
+	)
+}
+
+function hasMp4Extension(value: string | null | undefined): boolean {
+	return (
+		typeof value === 'string' &&
+		value.split(/[?#]/, 1)[0].toLowerCase().endsWith('.mp4')
+	)
+}
+
+function isMp4Upload(upload: Upload): boolean {
+	const mimeType =
+		typeof upload.item.mimeType === 'string'
+			? upload.item.mimeType.split(';', 1)[0].trim().toLowerCase()
+			: undefined
+	return (
+		mimeType === 'video/mp4' ||
+		hasMp4Extension(upload.item.uri) ||
+		(upload.isVideo === true &&
+			(hasMp4Extension(upload.filename) ||
+				hasMp4Extension(upload.item.filename)))
+	)
+}
+
 function UploadTileWithGifButton({
-	Tile,
-	props,
+	tile,
+	upload,
+	channelId,
 	options,
 }: {
-	Tile: ComponentType<UploadTileProps>
-	props: UploadTileProps
+	tile: ReactNode
+	upload: Upload
+	channelId: string
 	options: Mp4ToGifConfig
 }) {
 	const { IconButton } = Design
 	const [converting, setConverting] = useState(false)
-	const upload = props.upload
-	const channelId = props.channelId
 	const uri = upload?.item.uri
 	const filename = upload?.filename ?? upload?.item.filename ?? 'video.mp4'
 
 	return (
 		<View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-			<Tile {...props} />
+			{tile}
 			{converting ? (
 				<ActivityIndicator accessibilityLabel="Converting video to GIF" />
 			) : (
@@ -186,18 +225,21 @@ function addGifButtons(node: ReactNode, options: Mp4ToGifConfig): ReactNode {
 		UploadTileProps & { children?: ReactNode }
 	>
 	const props = element.props
-	const upload = props.upload
-	const filename = upload?.filename ?? upload?.item.filename ?? ''
+	// The filename editor wraps the tile and stores Discord's original props here.
+	const nestedProps = isUploadTileProps(props.props) ? props.props : undefined
+	const uploadProps = isUploadTileProps(props) ? props : nestedProps
+	const upload = uploadProps?.upload
 	if (
-		upload?.isVideo === true &&
-		typeof props.channelId === 'string' &&
-		typeof upload.item.uri === 'string' &&
-		filename.toLowerCase().endsWith('.mp4')
+		uploadProps &&
+		upload &&
+		isMp4Upload(upload) &&
+		typeof upload.item.uri === 'string'
 	) {
 		return React.createElement(UploadTileWithGifButton, {
 			key: element.key ?? upload.id,
-			Tile: element.type as ComponentType<UploadTileProps>,
-			props,
+			tile: element,
+			upload,
+			channelId: uploadProps.channelId,
 			options,
 		})
 	}
