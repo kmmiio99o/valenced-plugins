@@ -1,4 +1,5 @@
 import { getAssetIdByName } from '@valenced/assets'
+import { Constants } from '@valenced/discord/common/constants'
 import { Design } from '@valenced/discord/design'
 import { lookupModuleWithImportedPath } from '@valenced/discord/utils/modules/finders'
 import { React } from '@valenced/react'
@@ -67,10 +68,6 @@ interface UploadOriginModule {
 	UploadOrigin: { FILE_ATTACHMENT: number }
 }
 
-interface FileUtilsModule {
-	maxFileSize(guildId?: string | null): number
-}
-
 function errorMessage(error: unknown): string {
 	if (error instanceof Error && error.message.trim()) return error.message
 	if (typeof error === 'string' && error.trim()) return error
@@ -107,21 +104,24 @@ function UploadTileWithGifButton({
 					onPress={async () => {
 						if (!upload || !channelId || !uri || converting) return
 						setConverting(true)
+						let stage = "checking Discord's attachment-size limit"
 						try {
-							const [fileUtils] = lookupModuleWithImportedPath<FileUtilsModule>(
-								'utils/FileUtils.tsx',
+							const uploadLimitBytes = Constants?.MAX_ATTACHMENT_SIZE
+							if (
+								typeof uploadLimitBytes !== 'number' ||
+								!Number.isFinite(uploadLimitBytes) ||
+								uploadLimitBytes < 1024 * 1024
 							)
-							if (!fileUtils || typeof fileUtils.maxFileSize !== 'function')
-								throw new Error('Discord upload limits are unavailable')
-							const uploadLimitMb = Math.floor(
-								fileUtils.maxFileSize(null) / (1024 * 1024),
-							)
-							if (!Number.isFinite(uploadLimitMb) || uploadLimitMb < 1)
-								throw new Error('Discord upload limit is too small for a GIF')
+								throw new Error(
+									`Discord's base attachment-size limit is invalid (${String(uploadLimitBytes)} bytes).`,
+								)
+							const uploadLimitMb = Math.floor(uploadLimitBytes / (1024 * 1024))
+							stage = 'converting the MP4 to GIF'
 							const converted = await convertMp4ToGif(uri, filename, {
 								...options,
 								maxFileSizeMb: Math.min(options.maxFileSizeMb, uploadLimitMb),
 							})
+							stage = 'replacing the MP4 upload with the converted GIF'
 							const [uploadActions] =
 								lookupModuleWithImportedPath<UploadAttachmentActionCreatorsModule>(
 									'actions/UploadAttachmentActionCreators.tsx',
@@ -166,7 +166,7 @@ function UploadTileWithGifButton({
 								allowOptimization: upload.allowOptimization,
 							})
 						} catch (error) {
-							Alert.alert('MP4 to GIF', errorMessage(error))
+							Alert.alert('MP4 to GIF', `${stage}: ${errorMessage(error)}`)
 						} finally {
 							setConverting(false)
 						}
