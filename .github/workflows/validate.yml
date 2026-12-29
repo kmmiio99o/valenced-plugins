@@ -11,12 +11,16 @@ on:
       - 'themes/**'
       - 'cli/**'
       - '.github/**'
+      - 'ios/**'
       - 'repo.config.json'
       - '*.gradle.kts'
       - 'gradle/**'
       - 'package.json'
       - 'bun.lock'
       - 'tsconfig.json'
+
+env:
+  THEOS: ${{ github.workspace }}/theos
 
 jobs:
   validate:
@@ -41,6 +45,22 @@ jobs:
 
       - name: Lint the workflow scripts
         run: shellcheck .github/scripts/*.sh
+
+      - name: Install Theos
+        run: |
+          git clone --depth 1 --filter=blob:none --no-checkout https://github.com/theos/theos "$THEOS"
+          git -C "$THEOS" sparse-checkout set bin toolchain/linux/iphone/bin
+          git -C "$THEOS" checkout
+          git -C "$THEOS" submodule update --init --depth 1 vendor/logos vendor/include vendor/lib
+          rm -rf "$THEOS/sdks"
+          git clone --depth 1 --filter=blob:none --no-checkout https://github.com/theos/sdks "$THEOS/sdks"
+          git -C "$THEOS/sdks" sparse-checkout set iPhoneOS16.5.sdk
+          git -C "$THEOS/sdks" checkout
+          sudo apt-get update
+          sudo apt-get install -y libtinfo6
+          mkdir -p "$THEOS/toolchain"
+          curl -fSL -o /tmp/iOSToolchain.tar.xz "https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-$(uname -m).tar.xz"
+          tar -xJf /tmp/iOSToolchain.tar.xz -C "$THEOS/toolchain/"
 
       - name: Build all plugins
         run: ./gradlew --no-daemon packageAllPlugins

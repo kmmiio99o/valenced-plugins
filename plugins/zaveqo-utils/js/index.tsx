@@ -1,3 +1,4 @@
+import { probeMp4ToGifSupport } from './native'
 import { patchZaveqoUtils } from './patches'
 import { configureToastApi } from './patches/spotify/discord'
 import SettingsPage from './settings'
@@ -18,11 +19,13 @@ export default plugin<{ jsonStorage: Settings }>({
 			api.unscoped.hidden,
 		)
 		configureToastApi(api.toasts)
+		const mp4ToGifAvailable = await probeMp4ToGifSupport()
 		cleanup(
 			patchZaveqoUtils(
 				normalizeSettings(jsonStorage.cache),
 				error => self.reportError(error),
 				readAllPluginStatus,
+				mp4ToGifAvailable,
 			),
 		)
 		registerSettingsRoutes(cleanup, api)

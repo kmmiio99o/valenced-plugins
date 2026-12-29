@@ -13,6 +13,7 @@ export function patchZaveqoUtils(
 	settings: Settings,
 	reportError: (error: unknown) => void,
 	readAllPluginStatus: boolean | undefined,
+	mp4ToGifAvailable: boolean,
 ) {
 	const cleanups: (() => void)[] = []
 	const activeSettings = {
@@ -40,7 +41,7 @@ export function patchZaveqoUtils(
 		cleanups.push(patchUploadFilename(reportError))
 	if (settings.favoriteAnything)
 		cleanups.push(patchFavoriteAnything(reportError))
-	if (settings.mp4ToGifEnabled)
+	if (settings.mp4ToGifEnabled && mp4ToGifAvailable)
 		cleanups.push(patchMp4ToGif(settings.mp4ToGifConfig))
 
 	if (

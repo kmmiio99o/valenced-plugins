@@ -1,0 +1,2018 @@
+Incident Identifier: CCC75657-2C52-4F01-BD72-33C928B685CC
+CrashReporter Key:   8770930f513989287c5171b2444d15b5e22283db
+Hardware Model:      iPhone10,5
+Process:             Discord [82461]
+Path:                /private/var/containers/Bundle/Application/11A5DE41-160C-4DE1-B88D-7DD0806C8F19/Discord.app/Discord
+Identifier:          app.valenced
+Version:             359.1 (128162)
+Code Type:           ARM-64
+Role:                Foreground
+Parent Process:      launchd [1]
+Coalition:           app.valenced
+
+Date/Time:           2026-12-29 12:22:39.7720 -0300
+Launch Time:         2026-12-29 12:22:03.1900 -0300
+OS Version:          iPhone OS 16.7.15 (20H380)
+
+Exception Type:  EXC_CRASH (SIGABRT)
+Exception Codes: 0x0000000000000000, 0x0000000000000000
+Termination Reason: SIGNAL 6 Abort trap: 6
+Terminating Process: Discord [82461]
+Triggered by Thread:  14
+
+Application Specific Information:
+libsystem_c.dylib: abort() called
+
+Last Exception Backtrace:
+0   CoreFoundation                	0x000000019293540c <redacted> + 160
+1   libobjc.A.dylib               	0x000000018bc11c28 objc_exception_throw + 56
+2   CoreFoundation                	0x0000000192a17704 <redacted> + 0
+3   ShelledRuntime.dylib          	0x00000001035042d0 shelled_host_call_gp_stack + 112
+4   ShelledRuntime.dylib          	0x0000000103519488 __RNvMNtCsbRXNO6wUSQw_19shelled_interpreter11interpreterNtB2_11Interpreter14run_loop_inner + 164
+5   ShelledRuntime.dylib          	0x000000010351e6f4 __RNvMNtCsbRXNO6wUSQw_19shelled_interpreter11interpreterNtB2_11Interpreter16invoke_guest_raw + 756
+6   ShelledRuntime.dylib          	0x0000000103542f38 shelled_invoke_guest_args_fp + 112
+7   ShelledRuntime.dylib          	0x0000000103504428 shelled_host_block_invoke + 104
+8   ValencedTweak.dylib           	0x0000000103bdbb40 0x1038b0000 + 3324736
+9   libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+10  libdispatch.dylib             	0x00000001996bea50 <redacted> + 52
+11  ValencedTweak.dylib           	0x0000000103bd8440 dispatchSyncFs + 84
+12  ValencedTweak.dylib           	0x0000000103bdb5c4 callBridgeMethodHelper + 280
+13  ValencedTweak.dylib           	0x0000000103bddf00 0x1038b0000 + 3333888
+14  hermesvm                      	0x0000000102a519e4 std::__1::function<facebook::jsi::Value (facebook::jsi::Runtime&, facebook::jsi::Value const&, facebook::jsi::Value const*, unsigned long)>::operator()(facebook::jsi::Runtime&, facebook::jsi::Value const&, facebook::jsi::Value const*, unsigned long) const + 44
+15  hermesvm                      	0x0000000102a5169c facebook::hermes::(anonymous namespace)::HermesRuntimeImpl::HFContext::func(void*, hermes::vm::Runtime&) + 212
+16  hermesvm                      	0x0000000102b06fb8 hermes::vm::NativeFunction::_nativeCall(hermes::vm::NativeFunction*, hermes::vm::Runtime&) + 64
+17  hermesvm                      	0x0000000102b11334 hermes::vm::Interpreter::handleCallSlowPath(hermes::vm::Runtime&, hermes::vm::PinnedHermesValue*) + 100
+18  hermesvm                      	0x0000000102b11918 hermes::vm::CallResult<hermes::vm::HermesValue, (hermes::vm::detail::CallResultSpecialize)2> hermes::vm::Interpreter::interpretFunction<false, false>(hermes::vm::Runtime&, hermes::vm::InterpreterState&) + 1424
+19  hermesvm                      	0x0000000102bab2c4 hermes::vm::Runtime::interpretFunctionImpl(hermes::vm::CodeBlock*) + 68
+20  hermesvm                      	0x0000000102b0707c hermes::vm::JSFunction::_callImpl(hermes::vm::Handle<hermes::vm::Callable>, hermes::vm::Runtime&) + 32
+21  hermesvm                      	0x0000000102a49270 facebook::hermes::(anonymous namespace)::HermesRuntimeImpl::callAsConstructor(facebook::jsi::Function const&, facebook::jsi::Value const*, unsigned long) + 344
+22  ValencedTweak.dylib           	0x0000000103bdda8c 0x1038b0000 + 3332748
+23  hermesvm                      	0x0000000102a519e4 std::__1::function<facebook::jsi::Value (facebook::jsi::Runtime&, facebook::jsi::Value const&, facebook::jsi::Value const*, unsigned long)>::operator()(facebook::jsi::Runtime&, facebook::jsi::Value const&, facebook::jsi::Value const*, unsigned long) const + 44
+24  hermesvm                      	0x0000000102a5169c facebook::hermes::(anonymous namespace)::HermesRuntimeImpl::HFContext::func(void*, hermes::vm::Runtime&) + 212
+25  hermesvm                      	0x0000000102b06fb8 hermes::vm::NativeFunction::_nativeCall(hermes::vm::NativeFunction*, hermes::vm::Runtime&) + 64
+26  hermesvm                      	0x0000000102b11334 hermes::vm::Interpreter::handleCallSlowPath(hermes::vm::Runtime&, hermes::vm::PinnedHermesValue*) + 100
+27  hermesvm                      	0x0000000102b11918 hermes::vm::CallResult<hermes::vm::HermesValue, (hermes::vm::detail::CallResultSpecialize)2> hermes::vm::Interpreter::interpretFunction<false, false>(hermes::vm::Runtime&, hermes::vm::InterpreterState&) + 1424
+28  hermesvm                      	0x0000000102bab2c4 hermes::vm::Runtime::interpretFunctionImpl(hermes::vm::CodeBlock*) + 68
+29  hermesvm                      	0x0000000102b0707c hermes::vm::JSFunction::_callImpl(hermes::vm::Handle<hermes::vm::Callable>, hermes::vm::Runtime&) + 32
+30  hermesvm                      	0x0000000102b06054 hermes::vm::Callable::executeCall2(hermes::vm::Handle<hermes::vm::Callable>, hermes::vm::Runtime&, hermes::vm::Handle<hermes::vm::HermesValue>, hermes::vm::HermesValue, hermes::vm::HermesValue, bool) + 136
+31  hermesvm                      	0x0000000102bbe178 hermes::vm::generatorPrototypeResume(void*, hermes::vm::Runtime&) + 208
+32  hermesvm                      	0x0000000102b06fb8 hermes::vm::NativeFunction::_nativeCall(hermes::vm::NativeFunction*, hermes::vm::Runtime&) + 64
+33  hermesvm                      	0x0000000102b11334 hermes::vm::Interpreter::handleCallSlowPath(hermes::vm::Runtime&, hermes::vm::PinnedHermesValue*) + 100
+34  hermesvm                      	0x0000000102b11918 hermes::vm::CallResult<hermes::vm::HermesValue, (hermes::vm::detail::CallResultSpecialize)2> hermes::vm::Interpreter::interpretFunction<false, false>(hermes::vm::Runtime&, hermes::vm::InterpreterState&) + 1424
+35  hermesvm                      	0x0000000102bab2c4 hermes::vm::Runtime::interpretFunctionImpl(hermes::vm::CodeBlock*) + 68
+36  hermesvm                      	0x0000000102b0707c hermes::vm::JSFunction::_callImpl(hermes::vm::Handle<hermes::vm::Callable>, hermes::vm::Runtime&) + 32
+37  hermesvm                      	0x0000000102b06054 hermes::vm::Callable::executeCall2(hermes::vm::Handle<hermes::vm::Callable>, hermes::vm::Runtime&, hermes::vm::Handle<hermes::vm::HermesValue>, hermes::vm::HermesValue, hermes::vm::HermesValue, bool) + 136
+38  hermesvm                      	0x0000000102bbe178 hermes::vm::generatorPrototypeResume(void*, hermes::vm::Runtime&) + 208
+39  hermesvm                      	0x0000000102b06fb8 hermes::vm::NativeFunction::_nativeCall(hermes::vm::NativeFunction*, hermes::vm::Runtime&) + 64
+40  hermesvm                      	0x0000000102b11334 hermes::vm::Interpreter::handleCallSlowPath(hermes::vm::Runtime&, hermes::vm::PinnedHermesValue*) + 100
+41  hermesvm                      	0x0000000102b11918 hermes::vm::CallResult<hermes::vm::HermesValue, (hermes::vm::detail::CallResultSpecialize)2> hermes::vm::Interpreter::interpretFunction<false, false>(hermes::vm::Runtime&, hermes::vm::InterpreterState&) + 1424
+42  hermesvm                      	0x0000000102bab2c4 hermes::vm::Runtime::interpretFunctionImpl(hermes::vm::CodeBlock*) + 68
+43  hermesvm                      	0x0000000102b0707c hermes::vm::JSFunction::_callImpl(hermes::vm::Handle<hermes::vm::Callable>, hermes::vm::Runtime&) + 32
+44  hermesvm                      	0x0000000102b06054 hermes::vm::Callable::executeCall2(hermes::vm::Handle<hermes::vm::Callable>, hermes::vm::Runtime&, hermes::vm::Handle<hermes::vm::HermesValue>, hermes::vm::HermesValue, hermes::vm::HermesValue, bool) + 136
+45  hermesvm                      	0x0000000102bbe178 hermes::vm::generatorPrototypeResume(void*, hermes::vm::Runtime&) + 208
+46  hermesvm                      	0x0000000102b06fb8 hermes::vm::NativeFunction::_nativeCall(hermes::vm::NativeFunction*, hermes::vm::Runtime&) + 64
+47  hermesvm                      	0x0000000102b11334 hermes::vm::Interpreter::handleCallSlowPath(hermes::vm::Runtime&, hermes::vm::PinnedHermesValue*) + 100
+48  hermesvm                      	0x0000000102b11918 hermes::vm::CallResult<hermes::vm::HermesValue, (hermes::vm::detail::CallResultSpecialize)2> hermes::vm::Interpreter::interpretFunction<false, false>(hermes::vm::Runtime&, hermes::vm::InterpreterState&) + 1424
+49  hermesvm                      	0x0000000102bab2c4 hermes::vm::Runtime::interpretFunctionImpl(hermes::vm::CodeBlock*) + 68
+50  hermesvm                      	0x0000000102b0707c hermes::vm::JSFunction::_callImpl(hermes::vm::Handle<hermes::vm::Callable>, hermes::vm::Runtime&) + 32
+51  hermesvm                      	0x0000000102b0612c hermes::vm::Callable::executeCall3(hermes::vm::Handle<hermes::vm::Callable>, hermes::vm::Runtime&, hermes::vm::Handle<hermes::vm::HermesValue>, hermes::vm::HermesValue, hermes::vm::HermesValue, hermes::vm::HermesValue, bool) + 152
+52  hermesvm                      	0x0000000102bb8b34 hermes::vm::arrayPrototypeForEach(void*, hermes::vm::Runtime&) + 552
+53  hermesvm                      	0x0000000102b06fb8 hermes::vm::NativeFunction::_nativeCall(hermes::vm::NativeFunction*, hermes::vm::Runtime&) + 64
+54  hermesvm                      	0x0000000102b11334 hermes::vm::Interpreter::handleCallSlowPath(hermes::vm::Runtime&, hermes::vm::PinnedHermesValue*) + 100
+55  hermesvm                      	0x0000000102b11918 hermes::vm::CallResult<hermes::vm::HermesValue, (hermes::vm::detail::CallResultSpecialize)2> hermes::vm::Interpreter::interpretFunction<false, false>(hermes::vm::Runtime&, hermes::vm::InterpreterState&) + 1424
+56  hermesvm                      	0x0000000102bab2c4 hermes::vm::Runtime::interpretFunctionImpl(hermes::vm::CodeBlock*) + 68
+57  hermesvm                      	0x0000000102b0707c hermes::vm::JSFunction::_callImpl(hermes::vm::Handle<hermes::vm::Callable>, hermes::vm::Runtime&) + 32
+58  hermesvm                      	0x0000000102a48fc4 facebook::hermes::(anonymous namespace)::HermesRuntimeImpl::call(facebook::jsi::Function const&, facebook::jsi::Value const&, facebook::jsi::Value const*, unsigned long) + 292
+59  Discord                       	0x0000000100d16b20 0x1004bc000 + 8760096
+60  Discord                       	0x0000000100d16970 0x1004bc000 + 8759664
+61  Discord                       	0x0000000100d164b4 0x1004bc000 + 8758452
+62  Discord                       	0x0000000100d12508 0x1004bc000 + 8742152
+63  Discord                       	0x0000000100d07910 0x1004bc000 + 8698128
+64  Discord                       	0x0000000100cdd384 0x1004bc000 + 8524676
+65  Discord                       	0x0000000100cdd25c 0x1004bc000 + 8524380
+66  Discord                       	0x0000000100cdc734 0x1004bc000 + 8521524
+67  Discord                       	0x0000000100cd9c88 0x1004bc000 + 8510600
+68  Discord                       	0x0000000100ddda9c 0x1004bc000 + 9575068
+69  Discord                       	0x0000000100ddb2bc 0x1004bc000 + 9564860
+70  Discord                       	0x0000000100ddba58 0x1004bc000 + 9566808
+71  Discord                       	0x0000000100ddb79c 0x1004bc000 + 9566108
+72  Discord                       	0x0000000100b7e480 0x1004bc000 + 7087232
+73  Discord                       	0x0000000100d93034 0x1004bc000 + 9269300
+74  Discord                       	0x0000000100d8fe64 0x1004bc000 + 9256548
+75  Discord                       	0x0000000100d8fc70 0x1004bc000 + 9256048
+76  CoreFoundation                	0x000000019296bf78 <redacted> + 20
+77  CoreFoundation                	0x00000001929ce034 <redacted> + 360
+78  CoreFoundation                	0x00000001929a1804 <redacted> + 2524
+79  CoreFoundation                	0x00000001929a5d20 CFRunLoopRunSpecific + 584
+80  Discord                       	0x0000000100b62b10 0x1004bc000 + 6974224
+81  Foundation                    	0x000000018cd0ca5c <redacted> + 704
+82  libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+83  libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 0:
+0   libsystem_kernel.dylib        	0x00000001ce151030 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	0x00000001ce162b18 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	0x00000001ce162db8 mach_msg_overwrite + 484
+3   libsystem_kernel.dylib        	0x00000001ce151524 mach_msg + 20
+4   CoreFoundation                	0x00000001929a0148 <redacted> + 156
+5   CoreFoundation                	0x00000001929a12e0 <redacted> + 1208
+6   CoreFoundation                	0x00000001929a5d20 CFRunLoopRunSpecific + 584
+7   GraphicsServices              	0x00000001caa75998 GSEventRunModal + 160
+8   UIKitCore                     	0x0000000194c3834c <redacted> + 868
+9   UIKitCore                     	0x0000000194c37fc4 UIApplicationMain + 312
+10  Discord                       	0x0000000100e5529c 0x1004bc000 + 10064540
+11  dyld                          	0x0000000102468344 start + 1860
+
+Thread 1:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 2:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 3::  com.apple.uikit.eventfetch-thread
+0   libsystem_kernel.dylib        	0x00000001ce151030 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	0x00000001ce162b18 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	0x00000001ce162db8 mach_msg_overwrite + 484
+3   libsystem_kernel.dylib        	0x00000001ce151524 mach_msg + 20
+4   CoreFoundation                	0x00000001929a0148 <redacted> + 156
+5   CoreFoundation                	0x00000001929a12e0 <redacted> + 1208
+6   CoreFoundation                	0x00000001929a5d20 CFRunLoopRunSpecific + 584
+7   Foundation                    	0x000000018ccf4ef8 <redacted> + 208
+8   Foundation                    	0x000000018ccf4df4 <redacted> + 60
+9   UIKitCore                     	0x0000000194d5a818 <redacted> + 404
+10  Foundation                    	0x000000018cd0ca5c <redacted> + 704
+11  libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+12  libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 4:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 5:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 6:
+0   libsystem_kernel.dylib        	0x00000001ce1514ac ___semwait_signal + 8
+1   libsystem_c.dylib             	0x0000000199789434 nanosleep + 216
+2   libsystem_c.dylib             	0x000000019979a058 sleep + 48
+3   Discord                       	0x00000001008ad7e0 0x1004bc000 + 4134880
+4   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+5   libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 7::  SentryCrash Exception Handler (Secondary)
+0   libsystem_kernel.dylib        	0x00000001ce151030 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	0x00000001ce162b18 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	0x00000001ce15cefc thread_suspend + 108
+3   Discord                       	0x00000001008a9b90 0x1004bc000 + 4119440
+4   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+5   libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 8::  SentryCrash Exception Handler (Primary)
+0   libsystem_kernel.dylib        	0x00000001ce151030 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	0x00000001ce162b18 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	0x00000001ce162db8 mach_msg_overwrite + 484
+3   libsystem_kernel.dylib        	0x00000001ce151524 mach_msg + 20
+4   Discord                       	0x00000001008a9bbc 0x1004bc000 + 4119484
+5   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+6   libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 9::  io.sentry.app-hang-tracker
+0   libsystem_kernel.dylib        	0x00000001ce1514ac ___semwait_signal + 8
+1   libsystem_c.dylib             	0x0000000199789434 nanosleep + 216
+2   Foundation                    	0x000000018cd5ed64 <redacted> + 156
+3   Discord                       	0x000000010084fee4 0x1004bc000 + 3751652
+4   Foundation                    	0x000000018cd0ca5c <redacted> + 704
+5   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+6   libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 10::  libdiscore-async-runtime
+0   libsystem_kernel.dylib        	0x00000001ce15187c ___psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x00000001dd6db638 <redacted> + 1264
+2   Discord                       	0x000000010161a504 0x1004bc000 + 18212100
+3   Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+4   Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+5   Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+6   Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+7   Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+8   Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+9   Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+10  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+11  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+12  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+13  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+14  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+15  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+16  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+17  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+18  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+19  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+20  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+21  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+22  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+23  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+24  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+25  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+26  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+27  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+28  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+29  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+30  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+31  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+32  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+33  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+34  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+35  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+36  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+37  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+38  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+39  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+40  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+41  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+42  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+43  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+44  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+45  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+46  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+47  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+48  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+49  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+50  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+51  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+52  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+53  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+54  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+55  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+56  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+57  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+58  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+59  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+60  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+61  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+62  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+63  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+64  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+65  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+66  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+67  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+68  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+69  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+70  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+71  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+72  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+73  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+74  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+75  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+76  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+77  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+78  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+79  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+80  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+81  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+82  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+83  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+84  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+85  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+86  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+87  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+88  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+89  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+90  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+91  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+92  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+93  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+94  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+95  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+96  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+97  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+98  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+99  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+100  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+101  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+102  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+103  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+104  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+105  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+106  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+107  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+108  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+109  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+110  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+111  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+112  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+113  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+114  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+115  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+116  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+117  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+118  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+119  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+120  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+121  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+122  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+123  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+124  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+125  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+126  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+127  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+128  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+129  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+130  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+131  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+132  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+133  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+134  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+135  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+136  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+137  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+138  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+139  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+140  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+141  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+142  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+143  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+144  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+145  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+146  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+147  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+148  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+149  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+150  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+151  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+152  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+153  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+154  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+155  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+156  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+157  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+158  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+159  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+160  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+161  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+162  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+163  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+164  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+165  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+166  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+167  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+168  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+169  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+170  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+171  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+172  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+173  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+174  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+175  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+176  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+177  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+178  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+179  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+180  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+181  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+182  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+183  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+184  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+185  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+186  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+187  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+188  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+189  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+190  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+191  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+192  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+193  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+194  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+195  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+196  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+197  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+198  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+199  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+200  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+201  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+202  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+203  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+204  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+205  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+206  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+207  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+208  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+209  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+210  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+211  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+212  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+213  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+214  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+215  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+216  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+217  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+218  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+219  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+220  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+221  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+222  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+223  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+224  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+225  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+226  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+227  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+228  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+229  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+230  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+231  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+232  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+233  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+234  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+235  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+236  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+237  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+238  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+239  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+240  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+241  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+242  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+243  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+244  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+245  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+246  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+247  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+248  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+249  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+250  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+251  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+252  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+253  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+254  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+255  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+256  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+257  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+258  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+259  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+260  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+261  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+262  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+263  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+264  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+265  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+266  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+267  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+268  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+269  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+270  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+271  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+272  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+273  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+274  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+275  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+276  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+277  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+278  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+279  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+280  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+281  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+282  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+283  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+284  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+285  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+286  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+287  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+288  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+289  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+290  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+291  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+292  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+293  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+294  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+295  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+296  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+297  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+298  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+299  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+300  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+301  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+302  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+303  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+304  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+305  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+306  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+307  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+308  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+309  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+310  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+311  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+312  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+313  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+314  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+315  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+316  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+317  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+318  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+319  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+320  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+321  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+322  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+323  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+324  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+325  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+326  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+327  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+328  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+329  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+330  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+331  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+332  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+333  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+334  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+335  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+336  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+337  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+338  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+339  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+340  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+341  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+342  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+343  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+344  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+345  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+346  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+347  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+348  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+349  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+350  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+351  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+352  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+353  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+354  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+355  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+356  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+357  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+358  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+359  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+360  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+361  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+362  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+363  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+364  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+365  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+366  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+367  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+368  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+369  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+370  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+371  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+372  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+373  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+374  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+375  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+376  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+377  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+378  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+379  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+380  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+381  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+382  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+383  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+384  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+385  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+386  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+387  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+388  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+389  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+390  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+391  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+392  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+393  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+394  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+395  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+396  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+397  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+398  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+399  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+400  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+401  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+402  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+403  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+404  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+405  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+406  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+407  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+408  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+409  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+410  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+411  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+412  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+413  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+414  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+415  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+416  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+417  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+418  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+419  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+420  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+421  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+422  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+423  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+424  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+425  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+426  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+427  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+428  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+429  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+430  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+431  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+432  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+433  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+434  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+435  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+436  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+437  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+438  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+439  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+440  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+441  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+442  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+443  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+444  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+445  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+446  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+447  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+448  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+449  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+450  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+451  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+452  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+453  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+454  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+455  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+456  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+457  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+458  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+459  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+460  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+461  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+462  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+463  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+464  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+465  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+466  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+467  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+468  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+469  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+470  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+471  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+472  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+473  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+474  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+475  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+476  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+477  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+478  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+479  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+480  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+481  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+482  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+483  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+484  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+485  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+486  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+487  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+488  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+489  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+490  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+491  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+492  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+493  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+494  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+495  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+496  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+497  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+498  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+499  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+500  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+501  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+502  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+503  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+504  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+505  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+506  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+507  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+508  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+509  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+510  Discord                       	0x0000000101633d08 0x1004bc000 + 18316552
+
+Thread 11:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 12:
+0   libsystem_kernel.dylib        	0x00000001ce15187c ___psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x00000001dd6db60c <redacted> + 1220
+2   libc++.1.dylib                	0x00000001a02544d8 std::__1::condition_variable::wait(std::__1::unique_lock<std::__1::mutex>&) + 24
+3   Discord                       	0x0000000100f1ded8 0x1004bc000 + 10886872
+4   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+5   libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 13:
+0   libsystem_kernel.dylib        	0x00000001ce15187c ___psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x00000001dd6db60c <redacted> + 1220
+2   libc++.1.dylib                	0x00000001a02544d8 std::__1::condition_variable::wait(std::__1::unique_lock<std::__1::mutex>&) + 24
+3   Discord                       	0x0000000100efe684 0x1004bc000 + 10757764
+4   Discord                       	0x0000000100f05494 0x1004bc000 + 10785940
+5   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+6   libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 14 Crashed::  com.facebook.react.runtime.JavaScript
+0   libsystem_kernel.dylib        	0x00000001ce157198 ___pthread_kill + 8
+1   libsystem_pthread.dylib       	0x00000001dd6e65f8 pthread_kill + 208
+2   libsystem_c.dylib             	0x00000001997a04b8 abort + 124
+3   libc++abi.dylib               	0x00000001dd61ef54 <redacted> + 0
+4   libc++abi.dylib               	0x00000001dd60fa4c <redacted> + 300
+5   libobjc.A.dylib               	0x000000018bc16afc <redacted> + 124
+6   Discord                       	0x00000001008bde4c 0x1004bc000 + 4202060
+7   Discord                       	0x000000010122fb2c 0x1004bc000 + 14105388
+8   ValencedTweak.dylib           	0x0000000103b6faa8 0x1038b0000 + 2882216
+9   ValencedTweak.dylib           	0x0000000103b6f9d8 0x1038b0000 + 2882008
+10  ValencedTweak.dylib           	0x0000000103b6f9a8 0x1038b0000 + 2881960
+11  ValencedTweak.dylib           	0x0000000103b6f850 0x1038b0000 + 2881616
+12  libc++abi.dylib               	0x00000001dd61e424 <redacted> + 12
+13  libc++abi.dylib               	0x00000001dd620da0 ___cxa_get_exception_ptr + 0
+14  libc++abi.dylib               	0x00000001dd620d60 <redacted> + 0
+15  libobjc.A.dylib               	0x000000018bc11d58 objc_exception_throw + 360
+16  CoreFoundation                	0x0000000192a17704 <redacted> + 0
+17  ShelledRuntime.dylib          	0x00000001035042d0 shelled_host_call_gp_stack + 112
+18  ShelledRuntime.dylib          	0x0000000103519488 __RNvMNtCsbRXNO6wUSQw_19shelled_interpreter11interpreterNtB2_11Interpreter14run_loop_inner + 164
+19  ShelledRuntime.dylib          	0x000000010351e6f4 __RNvMNtCsbRXNO6wUSQw_19shelled_interpreter11interpreterNtB2_11Interpreter16invoke_guest_raw + 756
+20  ShelledRuntime.dylib          	0x0000000103542f38 shelled_invoke_guest_args_fp + 112
+21  ShelledRuntime.dylib          	0x0000000103504428 shelled_host_block_invoke + 104
+22  ValencedTweak.dylib           	0x0000000103bdbb40 0x1038b0000 + 3324736
+23  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+24  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+25  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+26  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+27  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+28  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+29  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+30  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+31  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+32  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+33  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+34  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+35  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+36  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+37  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+38  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+39  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+40  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+41  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+42  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+43  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+44  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+45  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+46  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+47  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+48  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+49  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+50  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+51  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+52  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+53  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+54  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+55  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+56  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+57  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+58  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+59  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+60  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+61  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+62  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+63  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+64  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+65  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+66  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+67  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+68  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+69  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+70  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+71  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+72  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+73  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+74  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+75  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+76  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+77  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+78  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+79  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+80  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+81  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+82  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+83  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+84  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+85  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+86  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+87  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+88  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+89  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+90  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+91  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+92  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+93  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+94  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+95  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+96  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+97  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+98  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+99  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+100  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+101  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+102  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+103  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+104  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+105  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+106  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+107  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+108  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+109  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+110  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+111  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+112  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+113  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+114  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+115  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+116  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+117  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+118  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+119  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+120  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+121  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+122  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+123  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+124  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+125  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+126  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+127  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+128  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+129  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+130  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+131  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+132  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+133  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+134  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+135  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+136  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+137  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+138  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+139  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+140  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+141  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+142  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+143  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+144  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+145  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+146  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+147  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+148  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+149  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+150  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+151  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+152  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+153  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+154  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+155  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+156  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+157  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+158  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+159  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+160  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+161  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+162  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+163  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+164  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+165  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+166  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+167  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+168  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+169  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+170  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+171  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+172  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+173  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+174  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+175  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+176  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+177  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+178  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+179  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+180  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+181  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+182  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+183  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+184  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+185  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+186  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+187  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+188  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+189  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+190  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+191  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+192  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+193  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+194  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+195  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+196  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+197  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+198  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+199  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+200  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+201  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+202  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+203  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+204  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+205  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+206  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+207  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+208  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+209  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+210  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+211  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+212  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+213  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+214  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+215  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+216  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+217  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+218  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+219  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+220  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+221  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+222  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+223  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+224  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+225  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+226  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+227  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+228  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+229  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+230  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+231  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+232  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+233  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+234  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+235  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+236  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+237  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+238  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+239  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+240  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+241  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+242  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+243  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+244  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+245  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+246  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+247  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+248  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+249  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+250  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+251  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+252  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+253  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+254  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+255  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+256  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+257  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+258  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+259  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+260  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+261  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+262  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+263  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+264  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+265  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+266  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+267  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+268  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+269  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+270  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+271  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+272  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+273  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+274  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+275  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+276  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+277  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+278  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+279  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+280  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+281  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+282  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+283  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+284  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+285  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+286  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+287  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+288  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+289  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+290  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+291  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+292  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+293  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+294  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+295  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+296  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+297  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+298  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+299  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+300  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+301  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+302  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+303  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+304  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+305  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+306  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+307  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+308  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+309  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+310  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+311  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+312  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+313  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+314  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+315  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+316  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+317  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+318  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+319  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+320  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+321  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+322  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+323  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+324  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+325  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+326  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+327  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+328  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+329  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+330  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+331  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+332  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+333  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+334  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+335  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+336  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+337  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+338  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+339  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+340  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+341  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+342  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+343  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+344  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+345  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+346  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+347  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+348  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+349  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+350  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+351  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+352  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+353  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+354  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+355  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+356  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+357  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+358  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+359  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+360  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+361  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+362  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+363  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+364  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+365  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+366  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+367  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+368  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+369  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+370  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+371  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+372  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+373  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+374  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+375  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+376  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+377  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+378  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+379  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+380  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+381  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+382  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+383  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+384  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+385  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+386  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+387  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+388  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+389  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+390  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+391  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+392  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+393  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+394  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+395  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+396  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+397  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+398  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+399  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+400  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+401  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+402  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+403  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+404  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+405  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+406  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+407  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+408  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+409  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+410  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+411  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+412  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+413  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+414  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+415  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+416  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+417  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+418  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+419  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+420  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+421  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+422  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+423  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+424  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+425  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+426  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+427  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+428  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+429  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+430  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+431  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+432  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+433  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+434  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+435  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+436  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+437  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+438  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+439  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+440  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+441  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+442  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+443  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+444  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+445  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+446  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+447  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+448  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+449  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+450  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+451  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+452  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+453  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+454  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+455  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+456  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+457  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+458  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+459  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+460  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+461  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+462  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+463  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+464  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+465  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+466  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+467  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+468  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+469  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+470  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+471  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+472  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+473  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+474  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+475  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+476  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+477  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+478  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+479  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+480  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+481  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+482  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+483  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+484  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+485  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+486  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+487  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+488  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+489  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+490  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+491  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+492  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+493  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+494  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+495  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+496  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+497  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+498  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+499  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+500  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+501  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+502  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+503  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+504  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+505  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+506  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+507  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+508  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+509  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+510  libdispatch.dylib             	0x00000001996dc780 <redacted> + 16
+
+Thread 15::  hades
+0   libsystem_kernel.dylib        	0x00000001ce15187c ___psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x00000001dd6db60c <redacted> + 1220
+2   libc++.1.dylib                	0x00000001a02544d8 std::__1::condition_variable::wait(std::__1::unique_lock<std::__1::mutex>&) + 24
+3   hermesvm                      	0x0000000102b879d8 hermes::vm::HadesGC::Executor::worker() + 104
+4   hermesvm                      	0x0000000102b8794c void* std::__1::__thread_proxy[abi:nqn220106]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, hermes::vm::HadesGC::Executor::Executor()::'lambda'()>>(void*) + 44
+5   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+6   libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 16::  GC Timer thread
+0   libsystem_kernel.dylib        	0x00000001ce15187c ___psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x00000001dd6db60c <redacted> + 1220
+2   libc++.1.dylib                	0x00000001a0254568 std::__1::condition_variable::__do_timed_wait(std::__1::unique_lock<std::__1::mutex>&, std::__1::chrono::time_point<std::__1::chrono::system_clock, std::__1::chrono::duration<long long, std::__1::ratio<1l, 1000000000l>>>) + 96
+3   ValencedTweak.dylib           	0x0000000103b6ed58 0x1038b0000 + 2878808
+4   ValencedTweak.dylib           	0x0000000103b6e6f4 0x1038b0000 + 2877172
+5   ValencedTweak.dylib           	0x0000000103b6eb60 0x1038b0000 + 2878304
+6   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+7   libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 17::  Main GC thread
+0   libsystem_kernel.dylib        	0x00000001ce15187c ___psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x00000001dd6db60c <redacted> + 1220
+2   libc++.1.dylib                	0x00000001a02544d8 std::__1::condition_variable::wait(std::__1::unique_lock<std::__1::mutex>&) + 24
+3   ValencedTweak.dylib           	0x0000000103b67ab0 0x1038b0000 + 2849456
+4   ValencedTweak.dylib           	0x0000000103b678dc 0x1038b0000 + 2848988
+5   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+6   libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 18::  com.apple.NSURLConnectionLoader
+0   libsystem_kernel.dylib        	0x00000001ce151030 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	0x00000001ce162b18 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	0x00000001ce162db8 mach_msg_overwrite + 484
+3   libsystem_kernel.dylib        	0x00000001ce151524 mach_msg + 20
+4   CoreFoundation                	0x00000001929a0148 <redacted> + 156
+5   CoreFoundation                	0x00000001929a12e0 <redacted> + 1208
+6   CoreFoundation                	0x00000001929a5d20 CFRunLoopRunSpecific + 584
+7   CFNetwork                     	0x0000000193b25510 0x1938fc000 + 2266384
+8   Foundation                    	0x000000018cd0ca5c <redacted> + 704
+9   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+10  libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 19:
+0   libsystem_kernel.dylib        	0x00000001ce15187c ___psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x00000001dd6db60c <redacted> + 1220
+2   libc++.1.dylib                	0x00000001a0254568 std::__1::condition_variable::__do_timed_wait(std::__1::unique_lock<std::__1::mutex>&, std::__1::chrono::time_point<std::__1::chrono::system_clock, std::__1::chrono::duration<long long, std::__1::ratio<1l, 1000000000l>>>) + 96
+3   hermesvm                      	0x0000000102afd648 std::__1::cv_status std::__1::condition_variable::wait_for[abi:nqn220106]<long long, std::__1::ratio<1l, 1000l>>(std::__1::unique_lock<std::__1::mutex>&, std::__1::chrono::duration<long long, std::__1::ratio<1l, 1000l>> const&) + 272
+4   hermesvm                      	0x0000000102afd470 hermes::SerialExecutor::run() + 280
+5   hermesvm                      	0x0000000102afd2cc hermes::SerialExecutor::threadMain(void*) + 12
+6   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+7   libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 20::  com.facebook.SocketRocket.NetworkThread
+0   libsystem_kernel.dylib        	0x00000001ce151030 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	0x00000001ce162b18 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	0x00000001ce162db8 mach_msg_overwrite + 484
+3   libsystem_kernel.dylib        	0x00000001ce151524 mach_msg + 20
+4   CoreFoundation                	0x00000001929a0148 <redacted> + 156
+5   CoreFoundation                	0x00000001929a12e0 <redacted> + 1208
+6   CoreFoundation                	0x00000001929a5d20 CFRunLoopRunSpecific + 584
+7   Foundation                    	0x000000018ccf4ef8 <redacted> + 208
+8   Discord                       	0x0000000100e2c594 0x1004bc000 + 9897364
+9   Foundation                    	0x000000018cd0ca5c <redacted> + 704
+10  libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+11  libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 21::  com.apple.CFSocket.private
+0   libsystem_kernel.dylib        	0x00000001ce151af8 ___select + 8
+1   CoreFoundation                	0x00000001929eb0bc <redacted> + 624
+2   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+3   libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 22::  hades
+0   libsystem_kernel.dylib        	0x00000001ce15187c ___psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x00000001dd6db60c <redacted> + 1220
+2   libc++.1.dylib                	0x00000001a02544d8 std::__1::condition_variable::wait(std::__1::unique_lock<std::__1::mutex>&) + 24
+3   hermesvm                      	0x0000000102b879d8 hermes::vm::HadesGC::Executor::worker() + 104
+4   hermesvm                      	0x0000000102b8794c void* std::__1::__thread_proxy[abi:nqn220106]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, hermes::vm::HadesGC::Executor::Executor()::'lambda'()>>(void*) + 44
+5   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+6   libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 23::  WindowPreviews
+0   libsystem_kernel.dylib        	0x00000001ce152800 kevent + 8
+1   DiscordMediaEngine            	0x0000000102ecc598 0x102d70000 + 1426840
+2   DiscordMediaEngine            	0x0000000102edb37c 0x102d70000 + 1487740
+3   DiscordMediaEngine            	0x0000000102ec59ec 0x102d70000 + 1399276
+4   DiscordMediaEngine            	0x0000000102ec6518 0x102d70000 + 1402136
+5   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+6   libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 24::  Voice
+0   libsystem_kernel.dylib        	0x00000001ce152800 kevent + 8
+1   DiscordMediaEngine            	0x0000000102ecc598 0x102d70000 + 1426840
+2   DiscordMediaEngine            	0x0000000102edb37c 0x102d70000 + 1487740
+3   DiscordMediaEngine            	0x0000000102ec59ec 0x102d70000 + 1399276
+4   DiscordMediaEngine            	0x0000000102ec6518 0x102d70000 + 1402136
+5   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+6   libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 25::  VideoDevicePoll
+0   libsystem_kernel.dylib        	0x00000001ce152800 kevent + 8
+1   DiscordMediaEngine            	0x0000000102ecc598 0x102d70000 + 1426840
+2   DiscordMediaEngine            	0x0000000102edb37c 0x102d70000 + 1487740
+3   DiscordMediaEngine            	0x0000000102ec59ec 0x102d70000 + 1399276
+4   DiscordMediaEngine            	0x0000000102ec6518 0x102d70000 + 1402136
+5   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+6   libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 26::  AdmHelper
+0   libsystem_kernel.dylib        	0x00000001ce152800 kevent + 8
+1   DiscordMediaEngine            	0x0000000102ecc598 0x102d70000 + 1426840
+2   DiscordMediaEngine            	0x0000000102edb37c 0x102d70000 + 1487740
+3   DiscordMediaEngine            	0x0000000102ec59ec 0x102d70000 + 1399276
+4   DiscordMediaEngine            	0x0000000102ec6518 0x102d70000 + 1402136
+5   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+6   libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 27:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 28:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 29:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 30:
+0   libsystem_kernel.dylib        	0x00000001ce15187c ___psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x00000001dd6db60c <redacted> + 1220
+2   libc++.1.dylib                	0x00000001a0254568 std::__1::condition_variable::__do_timed_wait(std::__1::unique_lock<std::__1::mutex>&, std::__1::chrono::time_point<std::__1::chrono::system_clock, std::__1::chrono::duration<long long, std::__1::ratio<1l, 1000000000l>>>) + 96
+3   hermesvm                      	0x0000000102afd648 std::__1::cv_status std::__1::condition_variable::wait_for[abi:nqn220106]<long long, std::__1::ratio<1l, 1000l>>(std::__1::unique_lock<std::__1::mutex>&, std::__1::chrono::duration<long long, std::__1::ratio<1l, 1000l>> const&) + 272
+4   hermesvm                      	0x0000000102afd470 hermes::SerialExecutor::run() + 280
+5   hermesvm                      	0x0000000102afd2cc hermes::SerialExecutor::threadMain(void*) + 12
+6   libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+7   libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 31::  GC finalizer processor
+0   libsystem_kernel.dylib        	0x00000001ce151030 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	0x00000001ce162b18 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	0x00000001ce162db8 mach_msg_overwrite + 484
+3   libsystem_kernel.dylib        	0x00000001ce151524 mach_msg + 20
+4   CoreFoundation                	0x00000001929a0148 <redacted> + 156
+5   CoreFoundation                	0x00000001929a12e0 <redacted> + 1208
+6   CoreFoundation                	0x00000001929a5d20 CFRunLoopRunSpecific + 584
+7   CoreFoundation                	0x00000001929e4bec CFRunLoopRun + 60
+8   ValencedTweak.dylib           	0x0000000103b6dfd0 0x1038b0000 + 2875344
+9   ValencedTweak.dylib           	0x0000000103b69b48 0x1038b0000 + 2857800
+10  ValencedTweak.dylib           	0x0000000103b69d24 0x1038b0000 + 2858276
+11  libsystem_pthread.dylib       	0x00000001dd6dc0ec __pthread_start + 116
+12  libsystem_pthread.dylib       	0x00000001dd6da72c thread_start + 8
+
+Thread 32:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 33:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 34:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 35:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 36::  tokio-runtime-worker
+0   libsystem_kernel.dylib        	0x00000001ce15187c ___psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x00000001dd6db638 <redacted> + 1264
+2   Discord                       	0x000000010161a504 0x1004bc000 + 18212100
+3   Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+4   Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+5   Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+6   Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+7   Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+8   Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+9   Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+10  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+11  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+12  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+13  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+14  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+15  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+16  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+17  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+18  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+19  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+20  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+21  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+22  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+23  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+24  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+25  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+26  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+27  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+28  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+29  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+30  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+31  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+32  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+33  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+34  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+35  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+36  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+37  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+38  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+39  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+40  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+41  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+42  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+43  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+44  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+45  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+46  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+47  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+48  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+49  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+50  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+51  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+52  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+53  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+54  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+55  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+56  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+57  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+58  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+59  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+60  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+61  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+62  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+63  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+64  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+65  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+66  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+67  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+68  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+69  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+70  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+71  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+72  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+73  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+74  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+75  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+76  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+77  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+78  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+79  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+80  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+81  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+82  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+83  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+84  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+85  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+86  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+87  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+88  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+89  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+90  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+91  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+92  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+93  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+94  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+95  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+96  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+97  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+98  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+99  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+100  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+101  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+102  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+103  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+104  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+105  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+106  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+107  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+108  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+109  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+110  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+111  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+112  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+113  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+114  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+115  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+116  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+117  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+118  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+119  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+120  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+121  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+122  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+123  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+124  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+125  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+126  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+127  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+128  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+129  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+130  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+131  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+132  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+133  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+134  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+135  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+136  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+137  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+138  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+139  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+140  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+141  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+142  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+143  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+144  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+145  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+146  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+147  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+148  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+149  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+150  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+151  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+152  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+153  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+154  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+155  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+156  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+157  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+158  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+159  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+160  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+161  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+162  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+163  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+164  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+165  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+166  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+167  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+168  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+169  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+170  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+171  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+172  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+173  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+174  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+175  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+176  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+177  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+178  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+179  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+180  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+181  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+182  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+183  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+184  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+185  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+186  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+187  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+188  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+189  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+190  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+191  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+192  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+193  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+194  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+195  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+196  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+197  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+198  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+199  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+200  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+201  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+202  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+203  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+204  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+205  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+206  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+207  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+208  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+209  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+210  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+211  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+212  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+213  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+214  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+215  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+216  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+217  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+218  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+219  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+220  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+221  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+222  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+223  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+224  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+225  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+226  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+227  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+228  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+229  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+230  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+231  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+232  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+233  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+234  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+235  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+236  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+237  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+238  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+239  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+240  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+241  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+242  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+243  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+244  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+245  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+246  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+247  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+248  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+249  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+250  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+251  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+252  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+253  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+254  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+255  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+256  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+257  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+258  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+259  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+260  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+261  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+262  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+263  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+264  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+265  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+266  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+267  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+268  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+269  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+270  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+271  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+272  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+273  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+274  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+275  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+276  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+277  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+278  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+279  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+280  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+281  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+282  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+283  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+284  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+285  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+286  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+287  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+288  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+289  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+290  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+291  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+292  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+293  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+294  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+295  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+296  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+297  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+298  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+299  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+300  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+301  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+302  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+303  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+304  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+305  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+306  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+307  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+308  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+309  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+310  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+311  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+312  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+313  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+314  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+315  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+316  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+317  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+318  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+319  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+320  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+321  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+322  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+323  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+324  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+325  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+326  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+327  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+328  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+329  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+330  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+331  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+332  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+333  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+334  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+335  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+336  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+337  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+338  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+339  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+340  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+341  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+342  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+343  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+344  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+345  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+346  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+347  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+348  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+349  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+350  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+351  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+352  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+353  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+354  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+355  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+356  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+357  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+358  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+359  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+360  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+361  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+362  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+363  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+364  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+365  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+366  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+367  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+368  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+369  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+370  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+371  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+372  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+373  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+374  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+375  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+376  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+377  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+378  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+379  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+380  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+381  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+382  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+383  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+384  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+385  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+386  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+387  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+388  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+389  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+390  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+391  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+392  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+393  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+394  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+395  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+396  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+397  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+398  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+399  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+400  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+401  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+402  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+403  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+404  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+405  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+406  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+407  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+408  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+409  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+410  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+411  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+412  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+413  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+414  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+415  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+416  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+417  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+418  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+419  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+420  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+421  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+422  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+423  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+424  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+425  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+426  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+427  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+428  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+429  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+430  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+431  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+432  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+433  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+434  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+435  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+436  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+437  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+438  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+439  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+440  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+441  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+442  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+443  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+444  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+445  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+446  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+447  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+448  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+449  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+450  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+451  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+452  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+453  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+454  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+455  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+456  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+457  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+458  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+459  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+460  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+461  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+462  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+463  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+464  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+465  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+466  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+467  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+468  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+469  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+470  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+471  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+472  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+473  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+474  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+475  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+476  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+477  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+478  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+479  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+480  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+481  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+482  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+483  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+484  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+485  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+486  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+487  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+488  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+489  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+490  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+491  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+492  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+493  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+494  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+495  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+496  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+497  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+498  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+499  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+500  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+501  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+502  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+503  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+504  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+505  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+506  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+507  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+508  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+509  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+510  Discord                       	0x000000010162b7a8 0x1004bc000 + 18282408
+
+Thread 37:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 38:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 39:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 40:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 41:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 42:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 43:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 44:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 45:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 46:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 47:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 48:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 49:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 50:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 51:
+0   libsystem_pthread.dylib       	0x00000001dd6da718 start_wqthread + 0
+
+Thread 14 crashed with ARM Thread State (64-bit):
+      x0: 0x0000000000000000     x1: 0x0000000000000000     x2: 0x0000000000000000     x3: 0x0000000000000000
+      x4: 0x00000001dd6224ff     x5: 0x0000000170610760     x6: 0x000000000000006e     x7: 0x0000000000000000
+      x8: 0x0000000170617000     x9: 0xe73f5bcd10859460    x10: 0x0000000000000200    x11: 0x000000000000000b
+     x12: 0x000000000000000b    x13: 0x00000000001ff800    x14: 0x00000000000007fb    x15: 0x00000000bb602042
+     x16: 0x0000000000000148    x17: 0x00000000bb602042    x18: 0x0000000000000000    x19: 0x0000000000000006
+     x20: 0x0000000000008c03    x21: 0x00000001706170e0    x22: 0x0000000283558920    x23: 0x0000000280107ca0
+     x24: 0x0000000000000000    x25: 0x0000000000000001    x26: 0x00000005ca7e84e0    x27: 0x0000000000000000
+     x28: 0x0000000192ad5ff9     fp: 0x00000001706106d0     lr: 0x00000001dd6e65f8     sp: 0x00000001706106b0
+      pc: 0x00000001ce157198   cpsr: 0x0000000040000000    far: 0x0000000000000000    esr: 0x0000000056000080
+
+Binary Images:
+       0x102450000 -        0x1024dbfff dyld arm64  <444f5041-332e-302e-3133-006387a9fa9a> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/basebin/gen/dyld
+       0x1004bc000 -        0x101a17fff Discord arm64  <e39b34aa-ba52-3e25-b688-880fe5ec45f4> /private/var/containers/Bundle/Application/11A5DE41-160C-4DE1-B88D-7DD0806C8F19/Discord.app/Discord
+       0x102230000 -        0x10223bfff systemhook.dylib arm64  <3bece8f1-936e-3298-8b0e-30fa0ab52aac> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/basebin/systemhook.dylib
+       0x102540000 -        0x102987fff RiveRuntime arm64  <e8022f2b-c9b1-3595-8f4d-18dd6d0f424d> /private/var/containers/Bundle/Application/11A5DE41-160C-4DE1-B88D-7DD0806C8F19/Discord.app/Frameworks/RiveRuntime.framework/RiveRuntime
+       0x102a28000 -        0x102c23fff hermesvm arm64  <b1de10d2-1d8b-3172-a874-b5f0b2f7a913> /private/var/containers/Bundle/Application/11A5DE41-160C-4DE1-B88D-7DD0806C8F19/Discord.app/Frameworks/hermesvm.framework/hermesvm
+       0x102250000 -        0x10225bfff YbridOgg arm64  <8bfbf841-01c0-33ec-aa60-e5ab2d0ba9d2> /private/var/containers/Bundle/Application/11A5DE41-160C-4DE1-B88D-7DD0806C8F19/Discord.app/Frameworks/YbridOgg.framework/YbridOgg
+       0x102264000 -        0x1022c3fff YbridOpus arm64  <54416864-a8a4-3809-9647-edac472a47c5> /private/var/containers/Bundle/Application/11A5DE41-160C-4DE1-B88D-7DD0806C8F19/Discord.app/Frameworks/YbridOpus.framework/YbridOpus
+       0x1022d0000 -        0x102367fff DiscordExtensionShared arm64  <0afbb57e-f725-32f6-aecc-3accbcbe1be8> /private/var/containers/Bundle/Application/11A5DE41-160C-4DE1-B88D-7DD0806C8F19/Discord.app/Frameworks/DiscordExtensionShared.framework/DiscordExtensionShared
+       0x102d70000 -        0x103373fff DiscordMediaEngine arm64  <e52b9405-8d8d-3c28-ae37-894ae1888b1b> /private/var/containers/Bundle/Application/11A5DE41-160C-4DE1-B88D-7DD0806C8F19/Discord.app/Frameworks/DiscordMediaEngine.framework/DiscordMediaEngine
+       0x103498000 -        0x1034bbfff libellekit.dylib arm64  <f36fc36c-33a3-3f08-9283-79157f867d6b> /private/var/containers/Bundle/Application/11A5DE41-160C-4DE1-B88D-7DD0806C8F19/Discord.app/Frameworks/libellekit.dylib
+       0x1034f4000 -        0x103617fff ShelledRuntime.dylib arm64  <4c4c44e6-5555-3144-a161-25378cc72ee7> /private/var/containers/Bundle/Application/11A5DE41-160C-4DE1-B88D-7DD0806C8F19/Discord.app/Frameworks/ShelledRuntime.dylib
+       0x1038b0000 -        0x103c67fff ValencedTweak.dylib arm64  <06189bcf-1a12-3309-a7d8-8853f5c727ad> /private/var/containers/Bundle/Application/11A5DE41-160C-4DE1-B88D-7DD0806C8F19/Discord.app/Frameworks/ValencedTweak.dylib
+       0x103de8000 -        0x103df7fff    Choicy.dylib arm64  <f89b7817-fc7f-3f82-9566-cbf7347fb4c5> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/   Choicy.dylib
+       0x103e08000 -        0x103e0ffff libroot.dylib arm64  <cdb8f3b7-2bad-3e94-acb8-12aab614c91e> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/libroot.dylib
+       0x103e1c000 -        0x103e1ffff AppSyncUnified-FrontBoard.dylib arm64  <2d861e98-e1f3-3ab2-a0ba-71aebba57c92> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/AppSyncUnified-FrontBoard.dylib
+       0x103e28000 -        0x103e4bfff libellekit.dylib arm64  <f36fc36c-33a3-3f08-9283-79157f867d6b> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/libellekit.dylib
+       0x103e84000 -        0x103e8ffff AutoRevenueCat.dylib arm64  <0004eb57-aa0d-3b07-a991-3ec2394aa10b> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/AutoRevenueCat.dylib
+       0x103e9c000 -        0x103ea3fff BoringSSLCertFix.dylib arm64  <6e59ff27-e515-3790-896d-c7f1d4b9be90> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/BoringSSLCertFix.dylib
+       0x103eb8000 -        0x103ec3fff Cask3.dylib arm64  <8484c0f0-2f63-3a76-9dca-8f96b5680a96> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/Cask3.dylib
+       0x103ed4000 -        0x103ee7fff Cephei arm64  <9a32fd2a-1d0c-3de6-ac49-d0897d66d86a> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/Library/Frameworks/Cephei.framework/Cephei
+       0x103ef8000 -        0x103f03fff CopyLogDaemon.dylib arm64  <c7db68ea-9d68-35fa-88be-a1f5eaaef82d> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/CopyLogDaemon.dylib
+       0x103f0c000 -        0x103f13fff EmojiFontManager.dylib arm64  <25e27dcf-d470-33e6-a214-a291d1950b99> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/EmojiFontManager.dylib
+       0x103f50000 -        0x103f57fff EmojiPortPE.dylib arm64  <1b666899-c46f-3a65-a7de-fd4fdab011c4> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/EmojiPortPE.dylib
+       0x103f64000 -        0x103f77fff libEmojiLibrary.dylib arm64  <aa1e08ec-f5e5-3e0d-ab84-b0985cc00960> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/libEmojiLibrary.dylib
+       0x103f98000 -        0x103fbbfff EmojiAttributes.dylib arm64  <f02695f9-6dcc-3638-83c8-49173590fb08> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/EmojiPort/EmojiAttributes.dylib
+       0x103fd0000 -        0x103fd7fff libundirect.dylib arm64  <cbf1d16d-605d-321a-a457-81f45f7bc8d3> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/libundirect.dylib
+       0x10401c000 -        0x104023fff EmojiResources.dylib arm64  <cc9aeb21-dc52-3c27-88f9-f6bc0d8b0374> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/EmojiPort/EmojiResources.dylib
+       0x104048000 -        0x10404ffff EmojiPortPEReal.dylib arm64  <65bab496-0fb8-3784-be7c-8047d894b351> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/EmojiPort/EmojiPortPEReal.dylib
+       0x104068000 -        0x10406bfff EncoreUIKit16.dylib arm64  <551216e7-ff4c-34e4-ae1f-bcbcb00d5545> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/EncoreUIKit16.dylib
+       0x104078000 -        0x1040f3fff FLEXList.dylib arm64  <2061bb87-4c1c-35e4-bd4d-3bff367f864c> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/FLEXList.dylib
+       0x10410c000 -        0x10420ffff FLEXFramework arm64  <d1ee98d5-217a-3b52-9372-58a99c703e70> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/Library/Frameworks/FLEXFramework.framework/FLEXFramework
+       0x10426c000 -        0x104273fff FLEXing.dylib arm64  <e33f97f0-ec61-3a37-8546-1808dce40e7f> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/FLEXing.dylib
+       0x104280000 -        0x104383fff libFLEX.dylib arm64  <7591c78f-f428-32e4-b410-9bb2275bb097> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/libFLEX.dylib
+       0x1043dc000 -        0x1043e7fff Flora.dylib arm64  <e7d923e3-b080-33ab-bb2c-69a24a305022> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/Flora.dylib
+       0x1043f8000 -        0x104413fff libgcuniversal.dylib arm64  <415982c1-cd95-325e-8bc8-7be605ba7dd7> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/libgcuniversal.dylib
+       0x104424000 -        0x10442bfff libsandy.dylib arm64  <11bb7cb9-4d0b-30bd-9f61-bf2f5ba9b0d1> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/libsandy.dylib
+       0x104438000 -        0x104443fff libobjc-trampolines.dylib arm64  <1ab75847-bb2d-36f9-999a-72dd61f86b85> /private/preboot/Cryptexes/OS/usr/lib/libobjc-trampolines.dylib
+       0x10445c000 -        0x1044bffff Lynx.dylib arm64  <0c8092bf-8280-3b31-9f53-d91d3b41a279> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/Lynx.dylib
+       0x1044e0000 -        0x1044ebfff PanCake.dylib arm64  <97ffedbd-5113-318c-93ce-abd0bcb1a516> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/PanCake.dylib
+       0x1044f4000 -        0x104507fff Polyfills.dylib arm64  <b0850098-ea2d-3bf7-be34-1938ab594ead> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/Polyfills.dylib
+       0x104514000 -        0x10451ffff Spectrum.dylib arm64  <663cdd7b-50d0-3844-b739-d9e81cfbe63a> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/Spectrum.dylib
+       0x10452c000 -        0x104533fff StageDaemon.dylib arm64  <669e921e-c156-3a86-bf99-5e39266c4ffb> /private/preboot/99002AEDEE189C955D2D70D6205FBE30409683577922FD1FEA908163024FEF4EE12A4B7D3A002131B60F1E9DB7636160/dopamine-BRWKV2/procursus/usr/lib/TweakInject/StageDaemon.dylib
+       0x1ce150000 -        0x1ce185ff7 libsystem_kernel.dylib arm64  <2e54c705-1974-30d2-b371-81fd168f8d76> /usr/lib/system/libsystem_kernel.dylib
+       0x19292c000 -        0x192cfafff CoreFoundation arm64  <55b9ba28-4c5c-3fe7-9c47-4983337d6e83> /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+       0x1caa74000 -        0x1caa7cfff GraphicsServices arm64  <bd39268b-dd51-3b91-a12d-a4a75a6e2308> /System/Library/PrivateFrameworks/GraphicsServices.framework/GraphicsServices
+       0x1948c7000 -        0x195fdbfff UIKitCore arm64  <1242978a-2c2c-3781-8d6c-9777edce2804> /System/Library/PrivateFrameworks/UIKitCore.framework/UIKitCore
+       0x1dd6d9000 -        0x1dd6e9fff libsystem_pthread.dylib arm64  <78c98f18-5985-3be3-bc4b-f2a3a34ae906> /usr/lib/system/libsystem_pthread.dylib
+       0x18ccb6000 -        0x18d4fefff Foundation arm64  <dce5e587-2a0d-34cf-8245-23e1b12936a9> /System/Library/Frameworks/Foundation.framework/Foundation
+       0x199784000 -        0x1997fdfff libsystem_c.dylib arm64  <03790d81-54d2-37b0-ad53-2615960b3c22> /usr/lib/system/libsystem_c.dylib
+       0x1a0242000 -        0x1a02c3fff libc++.1.dylib arm64  <07f1fd58-7392-34ff-8d56-ae101ebc175a> /usr/lib/libc++.1.dylib
+       0x1dd60b000 -        0x1dd624fff libc++abi.dylib arm64  <1816eba1-e14e-393e-9a1d-0a0d45d846e9> /usr/lib/libc++abi.dylib
+       0x18bbfc000 -        0x18bc36d7f libobjc.A.dylib arm64  <ed021f8f-14a1-3308-9130-23e1a30aaf4a> /usr/lib/libobjc.A.dylib
+       0x199678000 -        0x1996fbfff libdispatch.dylib arm64  <b51e7cdb-abc9-35af-b8bb-2dce23bc4d6e> /usr/lib/system/libdispatch.dylib
+       0x1938fc000 -        0x193c93fff CFNetwork arm64  <62f20f83-c142-3bc3-83c8-ad47bfc9297f> /System/Library/Frameworks/CFNetwork.framework/CFNetwork

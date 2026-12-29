@@ -9,6 +9,7 @@ import {
 	TurboModuleRegistry,
 	View,
 } from 'react-native'
+import { mp4ToGifSupported, probeMp4ToGifSupport } from '../../native'
 import { findComponent } from '../../patches/componentFinder'
 import { DiscordTokenProvider } from '../../utils/discordTokens'
 import type { ComponentType, ReactNode } from 'react'
@@ -114,11 +115,12 @@ const PRESETS: {
 	},
 ]
 
-function useRandomVideoUri() {
+function useRandomVideoUri(enabled: boolean) {
 	const [uri, setUri] = useState<string>()
 	const [status, setStatus] = useState<'loading' | 'empty' | 'error'>('loading')
 
 	useEffect(() => {
+		if (!enabled) return
 		let mounted = true
 		const loadRandomVideo = async () => {
 			try {
@@ -157,7 +159,7 @@ function useRandomVideoUri() {
 		return () => {
 			mounted = false
 		}
-	}, [])
+	}, [enabled])
 
 	return { uri, status }
 }
@@ -168,7 +170,20 @@ function Mp4ToGifPreviewContent({ settings }: { settings: Settings }) {
 		useState<ComponentType<NativeImageCarouselTileProps>>()
 	const [AttachmentRow, setAttachmentRow] =
 		useState<ComponentType<NativeImageCarouselRowProps>>()
-	const randomVideo = useRandomVideoUri()
+	const [supported, setSupported] = useState<boolean | null>(
+		mp4ToGifSupported ? null : false,
+	)
+	const randomVideo = useRandomVideoUri(supported === true)
+
+	useEffect(() => {
+		let mounted = true
+		void probeMp4ToGifSupport().then(value => {
+			if (mounted) setSupported(value)
+		})
+		return () => {
+			mounted = false
+		}
+	}, [])
 
 	useEffect(() => {
 		const cancelTileLookup = findComponent('ImageCarouselTile', component =>
@@ -182,6 +197,16 @@ function Mp4ToGifPreviewContent({ settings }: { settings: Settings }) {
 			cancelRowLookup()
 		}
 	}, [])
+
+	if (supported === false) {
+		return (
+			<View style={{ paddingHorizontal: Tokens.default.space.PX_16 }}>
+				<Text variant="body-sm/medium" color="text-muted">
+					Device unsupported.
+				</Text>
+			</View>
+		)
+	}
 
 	const attachment =
 		AttachmentTile && randomVideo.uri ? (
@@ -267,6 +292,20 @@ export function Mp4ToGifSettings({
 	onEnabledChange(value: boolean): void
 	onConfigChange(config: Mp4ToGifConfig): void
 }) {
+	const [supported, setSupported] = useState<boolean | null>(
+		mp4ToGifSupported ? null : false,
+	)
+
+	useEffect(() => {
+		let mounted = true
+		void probeMp4ToGifSupport().then(value => {
+			if (mounted) setSupported(value)
+		})
+		return () => {
+			mounted = false
+		}
+	}, [])
+
 	const {
 		TableRadioGroup,
 		TableRadioRow,
@@ -274,6 +313,22 @@ export function Mp4ToGifSettings({
 		TableSwitchRow,
 		Text,
 	} = Design
+
+	if (supported === false) {
+		return (
+			<TableRowGroup title="Feature settings">
+				<TableSwitchRow
+					label="Enable MP4 to GIF"
+					subLabel="Device unsupported."
+					icon={<TableRowAssetIcon name="ImageIcon" />}
+					value={false}
+					disabled
+					onValueChange={onEnabledChange}
+				/>
+			</TableRowGroup>
+		)
+	}
+
 	const preset =
 		PRESETS.find(item => item.value === config.preset) ?? PRESETS[1]
 	const commit = (next: Mp4ToGifConfig) => onConfigChange(next)

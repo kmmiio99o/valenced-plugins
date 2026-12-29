@@ -24,6 +24,9 @@
 		"android": {
 			"path": "plugin.jar",
 			"class": "dev.zaveqo.cloudsync.CloudSync"
+		},
+		"ios": {
+			"path": "plugin.dylib"
 		}
 	}
 }

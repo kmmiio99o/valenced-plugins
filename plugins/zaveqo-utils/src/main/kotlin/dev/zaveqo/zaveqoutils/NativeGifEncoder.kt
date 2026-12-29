@@ -8,6 +8,13 @@ import java.io.FileOutputStream
 import java.security.MessageDigest
 
 internal object NativeGifEncoder {
+	/** ABIs the bundled libmp4togif.so is built for (keep in sync with build.gradle.kts). */
+	private val supportedAbis = setOf("arm64-v8a", "x86_64")
+
+	/** True when this device can load the bundled encoder. */
+	val isSupportedAbi: Boolean
+		get() = Build.SUPPORTED_ABIS.any { it in supportedAbis }
+
 	private var loaded = false
 
 	@Synchronized
@@ -15,9 +22,8 @@ internal object NativeGifEncoder {
 		if (loaded) return
 		val classLoader = NativeGifEncoder::class.java.classLoader
 			?: error("GIF encoder class loader is unavailable")
-		val abi = Build.SUPPORTED_ABIS.firstOrNull {
-			it == "arm64-v8a" || it == "x86_64"
-		} ?: error("GIF conversion is not supported on this device architecture")
+		val abi = Build.SUPPORTED_ABIS.firstOrNull { it in supportedAbis }
+			?: error("GIF conversion is not supported on this device architecture")
 		val resource = "native/$abi/libmp4togif.so"
 		val bytes = classLoader.getResourceAsStream(resource)?.use { it.readBytes() }
 			?: error("The bundled GIF encoder is missing for $abi")

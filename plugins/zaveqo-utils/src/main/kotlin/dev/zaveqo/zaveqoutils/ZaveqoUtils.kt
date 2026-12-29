@@ -14,6 +14,11 @@ import kotlin.coroutines.resume
 @Suppress("UNUSED")
 val zaveqoUtils = plugin {
 	start {
+		// Lets JS lock the MP4 to GIF settings off on devices whose ABI has
+		// no bundled libmp4togif.so, instead of failing at conversion time.
+		registerNativeAsyncMethod("${manifest.id}.mp4ToGifSupported") {
+			NativeGifEncoder.isSupportedAbi
+		}
 		registerNativeAsyncMethod("${manifest.id}.convertMp4ToGif") { args ->
 			val values = args.asDelegate()
 			val uri by values.string()
