@@ -18,8 +18,12 @@ permissions:
 env:
   # Branch holding the pool. Set the POOL_BRANCH repository variable to move it.
   POOL_BRANCH: ${{ vars.POOL_BRANCH }}
-  # Set the PAGES_BASE_URL repository variable when the pool is served from a custom domain.
+  LEGACY_POOL_BRANCH: ${{ vars.LEGACY_POOL_BRANCH }}
+  LEGACY_POOL_CHECKOUT: ${{ github.workspace }}/published-legacy
+  LEGACY_PLAN: ${{ github.workspace }}/legacy-releases.json
+  # Override either URL only when the corresponding domain uses a non-root path.
   PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
+  LEGACY_PAGES_BASE_URL: ${{ vars.LEGACY_PAGES_BASE_URL }}
   POOL_REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
   PLAN: ${{ github.workspace }}/releases.json
 
@@ -42,22 +46,28 @@ jobs:
       - name: Check out the published pool
         run: .github/scripts/checkout-pool.sh
 
+      - name: Check out the legacy compatibility pool
+        env:
+          POOL_BRANCH: ${{ vars.LEGACY_POOL_BRANCH || 'gh-pages-legacy' }}
+          POOL_CHECKOUT: ${{ github.workspace }}/published-legacy
+        run: .github/scripts/checkout-pool.sh
+
       - name: Plan releases
         id: plan
         run: .github/scripts/plan-releases.sh
 
       - name: Build plugins
-        if: steps.plan.outputs.count != '0'
+        if: steps.plan.outputs.count != '0' || steps.plan.outputs.legacy_count != '0'
         run: ./gradlew --no-daemon packageAllPlugins
         env:
           GITHUB_TOKEN: ${{ secrets.READ_PACKAGES_TOKEN }} # For Gradle to download the API dependency.
 
       - name: Publish to the pool
-        if: steps.plan.outputs.count != '0'
+        if: steps.plan.outputs.count != '0' || steps.plan.outputs.legacy_count != '0'
         run: .github/scripts/publish-pool.sh
 
       - name: Tag and write changelogs
-        if: steps.plan.outputs.count != '0'
+        if: steps.plan.outputs.count != '0' || steps.plan.outputs.legacy_count != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: .github/scripts/tag-releases.sh

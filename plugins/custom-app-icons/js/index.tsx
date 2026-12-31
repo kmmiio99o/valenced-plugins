@@ -1,4 +1,5 @@
 import { Platform } from 'react-native'
+import { configureNativePlugin } from './native'
 import { installAppIconPatches } from './patches/appIcons'
 import { registerSettingsRoutes } from './settings/routes'
 import SettingsPage from './settings/SettingsPage'
@@ -10,6 +11,8 @@ import type { Settings } from './settings/types'
 export default plugin<{ jsonStorage: Settings }>({
 	jsonStorage: { load: true, default: readSettings({}) },
 	async start(api) {
+		const { cleanup, jsonStorage, plugin } = api
+		configureNativePlugin(plugin.manifest.id)
 		// The apply mechanism is Android's ShortcutManager; on iOS there is no
 		// launcher to change (alt icons would need repackaging), so say so and
 		// turn the plugin off immediately instead of leaving it half-working.
@@ -33,7 +36,6 @@ export default plugin<{ jsonStorage: Settings }>({
 			return
 		}
 
-		const { cleanup, jsonStorage } = api
 		if (!jsonStorage.loaded) await jsonStorage.get()
 		initState(api)
 		cleanup(installAppIconPatches())

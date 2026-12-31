@@ -40,7 +40,11 @@ function table(pluginsDir: string): string {
 	if (!existsSync(pluginsDir)) return '_Nothing here yet._'
 
 	const rows = readdirSync(pluginsDir)
-		.filter(name => existsSync(`${pluginsDir}/${name}/manifest.json`))
+		.filter(
+			name =>
+				!name.startsWith('legacy-migration-') &&
+				existsSync(`${pluginsDir}/${name}/manifest.json`),
+		)
 		.map(name => ({
 			name,
 			manifest: JSON.parse(

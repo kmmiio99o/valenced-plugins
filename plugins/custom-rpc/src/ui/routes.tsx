@@ -5,7 +5,7 @@ import {
 import AssetLibraryPage from './pages/AssetLibraryPage'
 import ImageSettingsPage from './pages/ImageSettingsPage'
 
-const PREFIX = 'dev.kmmiio99o.custom.rpc'
+const PREFIX = 'dev.zaveqo.custom.rpc'
 
 export const LARGE_IMAGE_ROUTE = `${PREFIX}.image-large`
 export const SMALL_IMAGE_ROUTE = `${PREFIX}.image-small`

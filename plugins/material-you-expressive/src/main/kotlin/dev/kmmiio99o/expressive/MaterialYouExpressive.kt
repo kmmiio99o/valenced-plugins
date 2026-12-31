@@ -15,7 +15,12 @@ val materialYouExpressive = plugin {
     start {
         avatars = AvatarShapes(dexFinder, initiallyEnabled = true)
 
-        registerNativeAsyncMethod("dev.kmmiio99o.expressive.setAvatarShapes") { args ->
+        val method = if (manifest.id == "dev.kmmiio99o.material-you-expressive") {
+            "dev.kmmiio99o.expressive.setAvatarShapes"
+        } else {
+            "${manifest.id}.setAvatarShapes"
+        }
+        registerNativeAsyncMethod(method) { args ->
             val enabled by args.asDelegate().boolean()
             withContext(Dispatchers.Main) { avatars?.setEnabled(enabled) }
             null

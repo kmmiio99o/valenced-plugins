@@ -49,8 +49,19 @@ jobs:
 
       - name: Generate index from built artifacts
         run: |
-          bun run generate-index \
-            --dist build/dist \
-            --base-url https://valenced.local \
-            --out /tmp/index.json
-          cat /tmp/index.json
+          .github/scripts/generate-filtered-index.sh \
+            build/dist \
+            https://plugins.val.zaveqo.zip \
+            /tmp/index-zaveqo.json \
+            'dev.zaveqo.' \
+            'Zaveqo Plugins Repository' \
+            'Zaveqo plugin repository for Valenced.'
+          .github/scripts/generate-filtered-index.sh \
+            build/dist \
+            https://plugins.val.kmmiio99o.dev \
+            /tmp/index-legacy.json \
+            'dev.kmmiio99o.' \
+            'kmmiio99o Plugins Repository' \
+            'Compatibility releases for existing Valenced plugin installs.'
+          jq -e 'all(.plugins | keys[]; startswith("dev.zaveqo."))' /tmp/index-zaveqo.json
+          jq -e 'all(.plugins | keys[]; startswith("dev.kmmiio99o."))' /tmp/index-legacy.json

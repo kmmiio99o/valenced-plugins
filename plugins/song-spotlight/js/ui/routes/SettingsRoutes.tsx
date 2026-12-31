@@ -7,7 +7,7 @@ import ServerSettings from '../settings/server/ServerSettings'
 import type { PluginApi } from '@valenced/plugins/types'
 import type { SongSpotlightSettings } from '../../types'
 
-export const SERVER_SETTINGS_ROUTE = 'dev.kmmiio99o.song-spotlight.server'
+export const SERVER_SETTINGS_ROUTE = 'dev.zaveqo.song-spotlight.server'
 
 export function registerSettingsRoutes(
 	cleanup: PluginApi<{ jsonStorage: SongSpotlightSettings }>['cleanup'],

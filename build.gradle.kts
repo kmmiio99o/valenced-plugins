@@ -60,6 +60,24 @@ data class PluginDef(
 )
 
 val pluginRoots = listOf("plugins", "themes")
+val compatibilityPluginSources = mapOf(
+    "legacy-migration-custom-app-icons" to "plugins/custom-app-icons",
+    "legacy-migration-custom-rpc" to "plugins/custom-rpc",
+    "legacy-migration-material-you-expressive" to "plugins/material-you-expressive",
+    "legacy-migration-message-context-menu" to "plugins/message-context-menu",
+    "legacy-migration-song-spotlight" to "plugins/song-spotlight",
+)
+val compatibilityNativeSources = mapOf(
+    "legacy-migration-custom-app-icons" to "../custom-app-icons/src/main/kotlin",
+    "legacy-migration-material-you-expressive" to "../material-you-expressive/src/main/kotlin",
+)
+val migrationPluginSources = setOf(
+    "legacy-migration-custom-app-icons",
+    "legacy-migration-custom-rpc",
+    "legacy-migration-material-you-expressive",
+    "legacy-migration-message-context-menu",
+    "legacy-migration-song-spotlight",
+)
 
 val pluginDefs = pluginRoots.flatMap { file(it).listFiles().orEmpty().sortedBy(File::getName) }
     .filter(File::isDirectory)
@@ -171,7 +189,12 @@ configure(subprojects.filter { project -> pluginRoots.any { project.path.startsW
             targetCompatibility = JavaVersion.toVersion(javaVer)
         }
         sourceSets {
-            named("main") { kotlin.directories += "src/main/kotlin" }
+            named("main") {
+                kotlin.directories += "src/main/kotlin"
+                compatibilityNativeSources[project.name]?.let {
+                    kotlin.directories += it
+                }
+            }
         }
     }
 
@@ -322,6 +345,14 @@ val buildJsTasks = pluginDefs.filter { it.scriptName != null }.associate { def -
         inputs.property("dev", jsDev)
         // Everything this plugin's bundle can be built from.
         inputs.files(fileTree(def.dir) { exclude("build/**", "src/**") }).withPropertyName("sources")
+        compatibilityPluginSources[name]?.let { source ->
+            inputs.files(fileTree(source) { exclude("build/**", "src/**") })
+                .withPropertyName("compatibilitySources")
+        }
+        if (name in migrationPluginSources) {
+            inputs.files(fileTree("plugins/migration") { exclude("build/**") })
+                .withPropertyName("migrationSources")
+        }
         outputs.dir(File(def.dir, "build/js")).withPropertyName("bundle")
 
         doLast {

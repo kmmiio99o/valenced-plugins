@@ -1,7 +1,7 @@
 import { setGuildShapesEnabled } from './components/screens'
 import { patchComponents } from './discord/patches/components'
 import { patchRadii } from './discord/patches/radii'
-import { setAvatarShapes } from './native/avatarShapes'
+import { configureNativePlugin, setAvatarShapes } from './native/avatarShapes'
 import SettingsPage from './settings'
 import { readSettings } from './settings/types'
 import type { Settings } from './settings/types'
@@ -20,6 +20,7 @@ export default plugin<{ jsonStorage: Settings }>({
 		cleanup(patchComponents(settings, error => self.reportError(error)))
 	},
 	async start({ cleanup, jsonStorage, plugin: self }) {
+		configureNativePlugin(self.manifest.id)
 		if (!jsonStorage.loaded) await jsonStorage.get()
 		const initialSettings = readSettings(jsonStorage.cache)
 		let avatarShapes = initialSettings.avatarShapes

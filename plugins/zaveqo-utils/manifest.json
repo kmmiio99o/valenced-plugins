@@ -10,9 +10,6 @@
 		"valenced.api": {
 			"version": ">=1 <2"
 		},
-		"valenced.api.hidden": {
-			"optional": true
-		},
 		"dev.zaveqo.toast-api": {
 			"version": ">=1 <2"
 		},

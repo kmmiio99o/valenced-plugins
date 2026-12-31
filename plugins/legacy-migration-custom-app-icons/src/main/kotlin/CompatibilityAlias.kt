@@ -1,0 +1,3 @@
+package dev.zaveqo.migrationcompat
+
+internal object CustomAppIconsCompatibilityAlias

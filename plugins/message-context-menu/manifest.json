@@ -1,6 +1,6 @@
 {
 	"format": 1,
-	"id": "dev.kmmiio99o.imessage-context-menu",
+	"id": "dev.zaveqo.imessage-context-menu",
 	"name": "Message Context Menu",
 	"description": "Replaces Discord's message long-press sheet with an anchored chat-style menu.",
 	"author": "zaveqo <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://zaveqo.zip \"Website\") (https://github.com/kmmiio99o \"GitHub\")",

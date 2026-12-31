@@ -18,8 +18,10 @@ permissions:
 env:
   # Branch holding the pool. Set the POOL_BRANCH repository variable to move it.
   POOL_BRANCH: ${{ vars.POOL_BRANCH }}
-  # Set the PAGES_BASE_URL repository variable when the pool is served from a custom domain.
+  LEGACY_POOL_BRANCH: ${{ vars.LEGACY_POOL_BRANCH }}
+  LEGACY_POOL_CHECKOUT: ${{ github.workspace }}/published-legacy
   PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
+  LEGACY_PAGES_BASE_URL: ${{ vars.LEGACY_PAGES_BASE_URL }}
   POOL_REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
 
 jobs:
@@ -36,5 +38,15 @@ jobs:
           REQUIRE_POOL: 1 # There is nothing to regenerate from without one.
         run: .github/scripts/checkout-pool.sh
 
-      - name: Regenerate and publish index.json
+      - name: Check out the legacy compatibility pool
+        env:
+          POOL_BRANCH: ${{ vars.LEGACY_POOL_BRANCH || 'gh-pages-legacy' }}
+          POOL_CHECKOUT: ${{ github.workspace }}/published-legacy
+          REQUIRE_POOL: 1
+        run: .github/scripts/checkout-pool.sh
+
+      - name: Regenerate and publish Zaveqo index
         run: .github/scripts/regenerate-index.sh
+
+      - name: Regenerate and publish legacy index
+        run: .github/scripts/regenerate-legacy-index.sh

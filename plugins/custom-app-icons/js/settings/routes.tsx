@@ -7,7 +7,7 @@ import SettingsPage from './SettingsPage'
 import type { PluginApi } from '@valenced/plugins/types'
 import type { Settings } from './types'
 
-const ROUTE = 'dev.kmmiio99o.custom-app-icons.settings'
+const ROUTE = 'dev.zaveqo.custom-app-icons.settings'
 
 export function registerSettingsRoutes(
 	cleanup: PluginApi<{ jsonStorage: Settings }>['cleanup'],
