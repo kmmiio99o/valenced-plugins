@@ -1,0 +1,24 @@
+{
+	"format": 1,
+	"id": "dev.kmmiio99o.custom-app-icons",
+	"name": "Custom App Icons",
+	"description": "Use your own images as Discord's app icon. Custom icons show up in Discord's App Icon picker and can be applied to the home screen.",
+	"icon": "ImageIcon",
+	"author": "zaveqo <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://zaveqo.zip \"Website\") (https://github.com/kmmiio99o \"GitHub\")",
+	"version": "0.1.0",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": ">=358.15"
+		}
+	},
+	"dist": {
+		"script": "index.js",
+		"android": {
+			"path": "plugin.jar",
+			"class": "dev.kmmiio99o.customappicons.CustomAppIcons"
+		}
+	}
+}
