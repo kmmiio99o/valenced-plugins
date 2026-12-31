@@ -1,38 +1,34 @@
 {
   "format": 1,
-  "name": "kmmiio99o Plugins Repository",
-  "description": "kmmiio99o plugin repository from Valenced.",
+  "name": "Zaveqo Plugins Repository",
+  "description": "Zaveqo plugin repository for Valenced.",
   "icon": "StarOutlineIcon",
   "plugins": {
-    "dev.kmmiio99o.cloud.sync": {
-      "name": "CloudSync",
-      "description": "Sync and back up your plugins, themes, and settings to the cloud.",
-      "author": "kmmiio99o <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://kmmiio99o.dev \"Website\") (https://github.com/kmmiio99o \"GitHub\") (https://toasts.val.kmmiio99o.dev/ \"Documentation\")",
-      "icon": "CloudIcon",
+    "dev.zaveqo.custom-app-icons": {
+      "name": "Custom App Icons",
+      "description": "Use your own images as Discord's app icon. Custom icons show up in Discord's App Icon picker and can be applied to the home screen.",
+      "author": "zaveqo <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://zaveqo.zip \"Website\") (https://github.com/kmmiio99o \"GitHub\")",
+      "icon": "ImageIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "0.1.0"
       },
       "versions": {
-        "1.0.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.cloud.sync@1.0.0.zip",
-          "sha256": "24986b5da1cd6b4f7ed2ee56ce9bec0efdcb4b3d819758390e0d57f147b451f6",
-          "size": 23132,
+        "0.1.0": {
+          "url": "https://plugins.val.zaveqo.zip/pool/dev.zaveqo.custom-app-icons@0.1.0.zip",
+          "sha256": "75055c7226f502cd86f0093489b2197c1a0a0e09190b4fd097695cd96eb84c2f",
+          "size": 16258,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
             },
             "discord": {
-              "version": "*"
-            },
-            "rosie.toast-api": {
-              "version": "*",
-              "optional": true
+              "version": ">=358.15"
             }
           }
         }
       }
     },
-    "dev.kmmiio99o.custom.rpc": {
+    "dev.zaveqo.custom.rpc": {
       "name": "Custom RPC",
       "description": "Set a fully custom Rich Presence activity on your profile.",
       "author": "zaveqo <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://zaveqo.zip \"Website\") (https://github.com/kmmiio99o \"GitHub\")",
@@ -41,466 +37,10 @@
         "latest": "1.1.3"
       },
       "versions": {
-        "1.0.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.custom.rpc@1.0.0.zip",
-          "sha256": "626f97ed80b2950d31ae648b2d7773fa194195161933539d7f735557a8fd04cc",
-          "size": 12605,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.1.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.custom.rpc@1.1.0.zip",
-          "sha256": "0e587165fc7a6856a22ced15029751c86d7894a9abca89f1846e260ce90ef200",
-          "size": 12780,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.1.1": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.custom.rpc@1.1.1.zip",
-          "sha256": "402bd8802fe7089098cc7cf3970d1c27afb11fb518dad5a64a677c4188dbc466",
-          "size": 13076,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.1.2": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.custom.rpc@1.1.2.zip",
-          "sha256": "a4c16743e190bd5c15dc08db7ed4d73bc75d3d46d1dbfbae423b0399abeb8e82",
-          "size": 13397,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
         "1.1.3": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.custom.rpc@1.1.3.zip",
-          "sha256": "bc80fcf20ccd4b10308d31a2f4266e0319acb4a44658e0bee24afb2b4dc6ef21",
-          "size": 13426,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        }
-      }
-    },
-    "dev.kmmiio99o.expression-utils": {
-      "name": "Expression Utils",
-      "description": "Adds useful actions to custom emoji and sticker sheets, including cloning expressions to servers you manage.",
-      "author": "zaveqo <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://zaveqo.zip \"Website\") (https://github.com/kmmiio99o \"GitHub\")",
-      "contributors": [
-        "Livie <755950362342457384>"
-      ],
-      "icon": "EmojiSmilingFaceWithHeartsIcon",
-      "channels": {
-        "latest": "1.3.0"
-      },
-      "versions": {
-        "1.0.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.expression-utils@1.0.0.zip",
-          "sha256": "0cc4cf839c1afe26b7414fb51a01d18be2f0f4c72ac7e52c9c5fcfb897973f22",
-          "size": 26652,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.0.1": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.expression-utils@1.0.1.zip",
-          "sha256": "a43e89a2868a0625a1f91a916871d869d0b5339b0f057c402af6ab12eef09b49",
-          "size": 26756,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.0.2": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.expression-utils@1.0.2.zip",
-          "sha256": "c9bd44a619ebf0f6ba215b6ce2600e87568a2b8b945c8e822ff10610a67c6a17",
-          "size": 26132,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.0.3": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.expression-utils@1.0.3.zip",
-          "sha256": "148394e3d9d1a30c76b106d3f80f09afdcc3fb44891555da169374cf70341a07",
-          "size": 26219,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.0.4": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.expression-utils@1.0.4.zip",
-          "sha256": "1f6fbe691989bc398e4fb32b1c56e03c06d34d1be512c97d4ce3e403eeeb1359",
-          "size": 26227,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.0.5": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.expression-utils@1.0.5.zip",
-          "sha256": "db5f0fe9bbf2e8a0fcddfb825adb745c26022d7263450b026032e47018aadd5c",
-          "size": 26262,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.0.6": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.expression-utils@1.0.6.zip",
-          "sha256": "fbd81a3dd8f813c6f60256c3dcf8b7df52ad6da7b1a91beac28630d6508200e6",
-          "size": 24093,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.1.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.expression-utils@1.1.0.zip",
-          "sha256": "e059cfe92087b1293e9b5044e54dd0e0a20a8737adc538b3ff26aa655d851f9c",
-          "size": 25125,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.2.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.expression-utils@1.2.0.zip",
-          "sha256": "5d1409a1bbaf55a02f33257785ec7affbc3007acf4f600f81fc01a5a906e6de8",
-          "size": 26539,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.2.1": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.expression-utils@1.2.1.zip",
-          "sha256": "f080e24530761233f70d7cd64d0a47946a53c28b6665566ebc90e8bebcd23a69",
-          "size": 26566,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.3.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.expression-utils@1.3.0.zip",
-          "sha256": "66b11525fda290eaae19b8ede041a42fcde647c909340abc9fcfd15196f1ac64",
-          "size": 28324,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        }
-      }
-    },
-    "dev.kmmiio99o.imessage-context-menu": {
-      "name": "Message Context Menu",
-      "description": "Replaces Discord's message long-press sheet with an anchored chat-style menu.",
-      "author": "kmmiio99o <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://kmmiio99o.dev \"Website\") (https://github.com/kmmiio99o \"GitHub\")",
-      "icon": "ChatPlusIcon",
-      "channels": {
-        "latest": "1.1.2"
-      },
-      "versions": {
-        "1.1.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.imessage-context-menu@1.1.0.zip",
-          "sha256": "c4404a8de26ec10dc591e6b3ef747cfd9ef01b50e841d72e8e5e8311d1a62775",
-          "size": 5736,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.1.1": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.imessage-context-menu@1.1.1.zip",
-          "sha256": "b0bdd7aa34a3be1142e206d9981800df6349c8a0ea172cebd069b0a4aa9644fd",
-          "size": 5309,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.1.2": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.imessage-context-menu@1.1.2.zip",
-          "sha256": "631bf40ea3897c5a5b266c820e4ef612b6d01bbad042e2f52465989987e98e38",
-          "size": 5353,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        }
-      }
-    },
-    "dev.kmmiio99o.material-you-expressive": {
-      "name": "Material You Expressive",
-      "description": "Restyles Discord after Material 3 Expressive: rounder shapes, pill buttons, segmented lists, M3 controls and shaped avatars.",
-      "author": "zaveqo <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://zaveqo.zip \"Website\") (https://github.com/kmmiio99o \"GitHub\")",
-      "contributors": [
-        "dim (https://github.com/dim-ghub \"GitHub\") (https://dim.contact \"Website\")"
-      ],
-      "icon": "PaintPaletteIcon",
-      "channels": {
-        "latest": "0.7.2"
-      },
-      "versions": {
-        "0.4.1": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.material-you-expressive@0.4.1.zip",
-          "sha256": "50346527f0e17edf573d6dd80b0eb121ec5b40e1bbb67104cdc71905a123881e",
-          "size": 18936,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": ">=352.2"
-            }
-          }
-        },
-        "0.6.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.material-you-expressive@0.6.0.zip",
-          "sha256": "d910401cb14324513e31a3ac433e8be5ec3141e3230d4207a0dd27c1f340eca3",
-          "size": 22828,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": ">=352.2"
-            }
-          }
-        },
-        "0.6.1": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.material-you-expressive@0.6.1.zip",
-          "sha256": "55588b306de2d684122104c82119e939ea2c3096903022aec950eafac1e259ea",
-          "size": 22659,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": ">=352.2"
-            }
-          }
-        },
-        "0.6.2": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.material-you-expressive@0.6.2.zip",
-          "sha256": "56d7f73b02ca51b05658e6888413c95d80a49715bc5a53d4d8e6bde721ddf8ed",
-          "size": 22663,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": ">=352.2"
-            }
-          }
-        },
-        "0.6.3": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.material-you-expressive@0.6.3.zip",
-          "sha256": "9b4fa8063bfb994601dea3f724570da6c40068b8eb3ccbf7ac95708c93139580",
-          "size": 24881,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": ">=352.2"
-            }
-          }
-        },
-        "0.6.4": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.material-you-expressive@0.6.4.zip",
-          "sha256": "ebb8a898c04c2c8ba48acc0cb95d0aa0ff3d99ba9305d37c3316c99e528af4ca",
-          "size": 25749,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": ">=352.2"
-            }
-          }
-        },
-        "0.7.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.material-you-expressive@0.7.0.zip",
-          "sha256": "38b673c2b3d1dee7e37ac808de3ca5b3650f5c4aca6fa36237e248eeee0b1c2a",
-          "size": 26002,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": ">=358.15"
-            }
-          }
-        },
-        "0.7.1": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.material-you-expressive@0.7.1.zip",
-          "sha256": "ad96859a28933bf046b067241616f66713a70ed00ac34970ee99ee1497ca9b1c",
-          "size": 26984,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": ">=358.15"
-            }
-          }
-        },
-        "0.7.2": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.material-you-expressive@0.7.2.zip",
-          "sha256": "db3091fb89e56a166833b626fa7fd13df4ae76ab6b3c1e64fdd03942cd669762",
-          "size": 26935,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": ">=358.15"
-            }
-          }
-        }
-      }
-    },
-    "dev.kmmiio99o.song-spotlight": {
-      "name": "Song Spotlight",
-      "description": "Show songs on your Discord profile, with previews and link sharing.",
-      "author": "zaveqo <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://zaveqo.zip \"Website\") (https://github.com/kmmiio99o \"GitHub\")",
-      "contributors": [
-        "nexpid <853550207039832084> (https://github.com/nexpid/RevengePlugins \"Original plugin\")"
-      ],
-      "icon": "MusicIcon",
-      "channels": {
-        "latest": "1.0.3"
-      },
-      "versions": {
-        "1.0.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.song-spotlight@1.0.0.zip",
-          "sha256": "5b6782459091ea9e70654b63f8c27ebbf274b49a1f6f0eff1288455b37d106f6",
-          "size": 12133,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.0.1": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.song-spotlight@1.0.1.zip",
-          "sha256": "51e477ecb3692484d850282e98cf5dcb3053378e4c980f11b6e92716563fc232",
-          "size": 12740,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.0.2": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.song-spotlight@1.0.2.zip",
-          "sha256": "99825b3b59ba2664a49a5714b3b1d319a2242be1ceb4231767f09f0c44ab47b2",
-          "size": 12714,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.0.3": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.kmmiio99o.song-spotlight@1.0.3.zip",
-          "sha256": "9fd7786908468456a528dae8448c79a7d2900596649c50bec9c33abf11c20d3e",
-          "size": 12689,
+          "url": "https://plugins.val.zaveqo.zip/pool/dev.zaveqo.custom.rpc@1.1.3.zip",
+          "sha256": "c9a71babcfa384dbef050870dd6c7d21a44dba807c93ab757f19403511901699",
+          "size": 13422,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -525,7 +65,7 @@
       },
       "versions": {
         "1.0.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.zaveqo.emoji-spam@1.0.0.zip",
+          "url": "https://plugins.val.zaveqo.zip/pool/dev.zaveqo.emoji-spam@1.0.0.zip",
           "sha256": "2cbde18a89a2ad2aa2f092d0a275d5cbde37a0eaac498f9c64c90c11454e6640",
           "size": 5357,
           "dependencies": {
@@ -538,9 +78,33 @@
           }
         },
         "1.0.1": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.zaveqo.emoji-spam@1.0.1.zip",
+          "url": "https://plugins.val.zaveqo.zip/pool/dev.zaveqo.emoji-spam@1.0.1.zip",
           "sha256": "787a8de615c947c3ef4b5eb52fe92b73270075b942fa8bef08c86e3c6c9066c7",
           "size": 5354,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
+    "dev.zaveqo.imessage-context-menu": {
+      "name": "Message Context Menu",
+      "description": "Replaces Discord's message long-press sheet with an anchored chat-style menu.",
+      "author": "zaveqo <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://zaveqo.zip \"Website\") (https://github.com/kmmiio99o \"GitHub\")",
+      "icon": "ChatPlusIcon",
+      "channels": {
+        "latest": "1.1.2"
+      },
+      "versions": {
+        "1.1.2": {
+          "url": "https://plugins.val.zaveqo.zip/pool/dev.zaveqo.imessage-context-menu@1.1.2.zip",
+          "sha256": "9803df0a86182d0aee40e99a7e923a3044665cdc288b5a82bb6e110bb36586a8",
+          "size": 5357,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -562,7 +126,7 @@
       },
       "versions": {
         "1.0.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.zaveqo.local-backup@1.0.0.zip",
+          "url": "https://plugins.val.zaveqo.zip/pool/dev.zaveqo.local-backup@1.0.0.zip",
           "sha256": "6fccffeb134c97e1c90e73efc362d5426f820a2497ac85493b9078dadb9d293f",
           "size": 42589,
           "dependencies": {
@@ -581,6 +145,33 @@
         }
       }
     },
+    "dev.zaveqo.material-you-expressive": {
+      "name": "Material You Expressive",
+      "description": "Restyles Discord after Material 3 Expressive: rounder shapes, pill buttons, segmented lists, M3 controls and shaped avatars.",
+      "author": "zaveqo <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://zaveqo.zip \"Website\") (https://github.com/kmmiio99o \"GitHub\")",
+      "contributors": [
+        "dim (https://github.com/dim-ghub \"GitHub\") (https://dim.contact \"Website\")"
+      ],
+      "icon": "PaintPaletteIcon",
+      "channels": {
+        "latest": "0.7.2"
+      },
+      "versions": {
+        "0.7.2": {
+          "url": "https://plugins.val.zaveqo.zip/pool/dev.zaveqo.material-you-expressive@0.7.2.zip",
+          "sha256": "27023398ca58dfd677fc63f169b951b10e9d4d4d114a6cbd658578ff43bd2e53",
+          "size": 27082,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
+            }
+          }
+        }
+      }
+    },
     "dev.zaveqo.midnight-vencord": {
       "name": "Midnight Vencord",
       "description": "A Gruvbox-inspired midnight dark theme.",
@@ -590,7 +181,7 @@
       },
       "versions": {
         "1.0.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.zaveqo.midnight-vencord@1.0.0.zip",
+          "url": "https://plugins.val.zaveqo.zip/pool/dev.zaveqo.midnight-vencord@1.0.0.zip",
           "sha256": "c5858f211588f38eb675dcd42b0ddc986f57345ce96b84ebbb6ab1da8aded1f6",
           "size": 3181,
           "dependencies": {
@@ -619,7 +210,7 @@
       },
       "versions": {
         "1.0.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.zaveqo.plumpy@1.0.0.zip",
+          "url": "https://plugins.val.zaveqo.zip/pool/dev.zaveqo.plumpy@1.0.0.zip",
           "sha256": "13a18b8a686e3abc962a83d2a59ce1e20fe91ef3b70360512947d3478861c05c",
           "size": 13149831,
           "dependencies": {
@@ -636,6 +227,33 @@
         }
       }
     },
+    "dev.zaveqo.song-spotlight": {
+      "name": "Song Spotlight",
+      "description": "Show songs on your Discord profile, with previews and link sharing.",
+      "author": "zaveqo <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://zaveqo.zip \"Website\") (https://github.com/kmmiio99o \"GitHub\")",
+      "contributors": [
+        "nexpid <853550207039832084> (https://github.com/nexpid/RevengePlugins \"Original plugin\")"
+      ],
+      "icon": "MusicIcon",
+      "channels": {
+        "latest": "1.0.3"
+      },
+      "versions": {
+        "1.0.3": {
+          "url": "https://plugins.val.zaveqo.zip/pool/dev.zaveqo.song-spotlight@1.0.3.zip",
+          "sha256": "85b89a36de1362734867130c1c38f09e40b5c005520f468c0aedf07a772cdca0",
+          "size": 12684,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
     "dev.zaveqo.zaveqo-utils": {
       "name": "ZaveqoUtils",
       "description": "Small quality-of-life improvements for Discord's mobile app.",
@@ -646,7 +264,7 @@
       },
       "versions": {
         "1.0.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.zaveqo.zaveqo-utils@1.0.0.zip",
+          "url": "https://plugins.val.zaveqo.zip/pool/dev.zaveqo.zaveqo-utils@1.0.0.zip",
           "sha256": "35251c289a06dc843d2e9db0fb19ba47b32153fcf3c1fb8409ae287a8efef6f6",
           "size": 8579,
           "dependencies": {
@@ -662,7 +280,7 @@
           }
         },
         "1.1.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.zaveqo.zaveqo-utils@1.1.0.zip",
+          "url": "https://plugins.val.zaveqo.zip/pool/dev.zaveqo.zaveqo-utils@1.1.0.zip",
           "sha256": "94924105ff37968866c03124df34af033782280536ce2463f3ef8c26af4480c4",
           "size": 14203,
           "dependencies": {
@@ -681,7 +299,7 @@
           }
         },
         "1.1.1": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.zaveqo.zaveqo-utils@1.1.1.zip",
+          "url": "https://plugins.val.zaveqo.zip/pool/dev.zaveqo.zaveqo-utils@1.1.1.zip",
           "sha256": "beed28421dc730b9f7d9889eb9b0d3e5c7a5fc757a71e20034dd5a30a4e5a08e",
           "size": 14168,
           "dependencies": {
@@ -700,7 +318,7 @@
           }
         },
         "1.2.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.zaveqo.zaveqo-utils@1.2.0.zip",
+          "url": "https://plugins.val.zaveqo.zip/pool/dev.zaveqo.zaveqo-utils@1.2.0.zip",
           "sha256": "a3c09e2b4a56c16fb1775fcefb1c42ceac7142f62d06f8d7e85df8ac2e099920",
           "size": 18692,
           "dependencies": {
@@ -719,7 +337,7 @@
           }
         },
         "1.4.0": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.zaveqo.zaveqo-utils@1.4.0.zip",
+          "url": "https://plugins.val.zaveqo.zip/pool/dev.zaveqo.zaveqo-utils@1.4.0.zip",
           "sha256": "03401b17cca567c7de8f2b22cf04c2eacd3390249ec2ec78671528fb915b6b2c",
           "size": 209793,
           "dependencies": {
@@ -738,7 +356,7 @@
           }
         },
         "1.4.1": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.zaveqo.zaveqo-utils@1.4.1.zip",
+          "url": "https://plugins.val.zaveqo.zip/pool/dev.zaveqo.zaveqo-utils@1.4.1.zip",
           "sha256": "e40251dc8716d19ce229cf84d7d45b96c8811b95f6829baa9843aa0447a9f656",
           "size": 209872,
           "dependencies": {
@@ -757,7 +375,7 @@
           }
         },
         "1.4.2": {
-          "url": "https://kmmiio99o.github.io/valenced-plugins/pool/dev.zaveqo.zaveqo-utils@1.4.2.zip",
+          "url": "https://plugins.val.zaveqo.zip/pool/dev.zaveqo.zaveqo-utils@1.4.2.zip",
           "sha256": "7f4c9405b2920cebe6d1f23a64fb6f8adbfb0fa1d2305628ff1490bb11690654",
           "size": 209902,
           "dependencies": {
